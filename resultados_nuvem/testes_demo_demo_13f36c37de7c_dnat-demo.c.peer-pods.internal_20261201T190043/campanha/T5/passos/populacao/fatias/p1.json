@@ -1,0 +1,15 @@
+{
+ "fatia": 1,
+ "chaves": [
+  "campo-thirdeye-uncensored"
+ ],
+ "modulo": "experiments.testes.populacao",
+ "argv": [
+  "--out",
+  "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T5/passos/populacao",
+  "--perfil",
+  "demo",
+  "--teste",
+  "T5"
+ ]
+}

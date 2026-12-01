@@ -1,0 +1,18 @@
+
+##### 2026-12-01T19:00:32+00:00 · T9/demo · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ cd smart-contract && DEMO_COTA_DIR=$PASSO_DIR node e2e/demo_cota.js
+[19:00:32]  201  1. identidade registrada com prova de trabalho · saldo 20
+[19:00:32]  401  2a. job sem assinatura
+[19:00:32]  401  2b. job com carimbo de 10 min atrás
+[19:00:32]  200  3. job que falha: reserva devolvida · saldo 20
+[19:00:32]  200  4.1 job reprovado · saldo 15
+[19:00:32]  200  4.2 job reprovado · saldo 10
+[19:00:32]  200  4.3 job reprovado · saldo 5
+[19:00:32]  200  4.4 job reprovado · saldo 0
+[19:00:32]  402  5. 5º job, sem saldo para a reserva
+[19:00:32]  ok   registro abre saldo Q = 20
+[19:00:32]  ok   sem assinatura e carimbo velho: 401
+[19:00:32]  ok   falha devolve a reserva (saldo continua 20)
+[19:00:32]  ok   4 reprovados esgotam o saldo
+[19:00:32]  ok   o 5º job é recusado com 402
+[19:00:32]  ok   contagens: 4 reprovados, 1 falha

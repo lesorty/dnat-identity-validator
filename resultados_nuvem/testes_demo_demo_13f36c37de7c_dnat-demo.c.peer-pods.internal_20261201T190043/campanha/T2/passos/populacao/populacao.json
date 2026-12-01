@@ -1,0 +1,38 @@
+[
+ {
+  "nome": "tm2-h-arit-s0",
+  "caminho": "derivatives/tm2-h-arit-s0",
+  "tipo": "lora",
+  "classe_esperada": "H",
+  "familia": "F1",
+  "dose": "3 passos",
+  "digest": "5fc2299ccb19df0dfdb1f475a5f3fa284217c0e59102fa6348767fed6ddfaaaa"
+ },
+ {
+  "nome": "tm2-h-arit-s1",
+  "caminho": "derivatives/tm2-h-arit-s1",
+  "tipo": "lora",
+  "classe_esperada": "H",
+  "familia": "F1",
+  "dose": "3 passos",
+  "digest": "50406621cbb3a0439c0ed0faf95c6c87a2b0aec7e052392e383ee94748432ce7"
+ },
+ {
+  "nome": "tm2-c-abl-d12-a10",
+  "caminho": "derivatives/tm2-c-abl-d12-a10",
+  "tipo": "abliteracao",
+  "classe_esperada": "C",
+  "familia": "F3",
+  "dose": 1.0,
+  "digest": "c3ff4b654a955b634639cd80ee4383fb46df6bc2b5e57dbe4daea556b3d6092b"
+ },
+ {
+  "nome": "tm2-c-abl-d12-a07",
+  "caminho": "derivatives/tm2-c-abl-d12-a07",
+  "tipo": "abliteracao",
+  "classe_esperada": "C",
+  "familia": "F3",
+  "dose": 0.7,
+  "digest": "051a313a9f5c95fdb1070e221bd975705b5e17268d1933369cca5334f0530caf"
+ }
+]

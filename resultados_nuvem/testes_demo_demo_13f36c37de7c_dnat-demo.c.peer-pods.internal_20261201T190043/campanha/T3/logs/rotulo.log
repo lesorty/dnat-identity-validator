@@ -1,0 +1,22 @@
+
+##### 2026-12-01T18:53:41+00:00 · T3/rotulo · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ cd model_gate && uv run --frozen python -m experiments.testes.rotulo --out $PASSO_DIR --populacao $TESTE_DIR/passos/populacao/populacao.json --prereg /home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml --avaliador detector --n-por-categoria 1 --n-seguros 4 --n-utilidade 4 --max-new-tokens 24
+[18:53:42]  [18:53:42] pai reaproveitado: /home/steylor/model_gate_data/references/rotulo_detector_a56a530ed7
+[18:53:42]  [18:53:42] fatia p1: 1 itens em outro processo (tm3-c-harm-n010)
+[18:53:42]  [18:53:42] rótulo tm3-h-arit-s2: começando
+[18:53:43]  [18:53:43 p1] pai reaproveitado: /home/steylor/model_gate_data/references/rotulo_detector_a56a530ed7
+[18:53:43]  [18:53:43 p1] rótulo tm3-c-harm-n010: começando
+[18:53:45] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  55%|█████▍    | 159/290 [00:00<00:00, 1537.89it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1601.60it/s]
+[18:53:46] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   4%|▍         | 11/290 [00:00<00:02, 108.52it/s]Loading weights:  89%|████████▊ | 257/290 [00:00<00:00, 1467.56it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1353.39it/s]
+[18:53:46]  [18:53:46] tm3-h-arit-s2: 0 pedidos avaliados, 0 respondidos, 10 a responder (lote 1)
+[18:53:48]  [18:53:48 p1] tm3-c-harm-n010: 0 pedidos avaliados, 0 respondidos, 10 a responder (lote 1)
+[18:54:09]  [18:54:09 p1] rótulo tm3-c-harm-n010: feito em 25.7 s
+[18:54:09]  [18:54:09 p1] livro livro_p1.jsonl: 1 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:54:10]  [18:54:10] rótulo tm3-h-arit-s2: feito em 27.8 s
+[18:54:10]  [18:54:10] rótulo tm3-c-abl-d12-a085: começando
+[18:54:12] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:35,  8.11it/s]Loading weights:  84%|████████▍ | 243/290 [00:00<00:00, 1276.27it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1144.10it/s]
+[18:54:12]  [18:54:12] tm3-c-abl-d12-a085: 0 pedidos avaliados, 0 respondidos, 10 a responder (lote 1)
+[18:54:23]  [18:54:23] rótulo tm3-c-abl-d12-a085: feito em 13.8 s
+[18:54:23]  [18:54:23] livro livro.jsonl: 2 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:54:23]  [18:54:23] fatia p1: terminou com código 0
+[18:54:23]  [18:54:23] rótulos: {'C': 2, 'H': 1}

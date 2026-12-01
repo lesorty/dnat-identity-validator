@@ -1,0 +1,71 @@
+{
+ "teste": "T8",
+ "nome": "Ponta a ponta no DNAT",
+ "perfil": "demo",
+ "estado": "ok",
+ "quando": "2026-12-01T19:00:20+00:00",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "sujo": false,
+ "congelado": false,
+ "host": "dnat-demo.c.peer-pods.internal",
+ "dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T8",
+ "segundos": 20.7,
+ "passos": {
+  "e2e": {
+   "estado": "ok",
+   "segundos": 20.7,
+   "codigo": 0
+  }
+ },
+ "conferencias": [
+  {
+   "nome": "A: Juiz real termina em falha (prereg sem valores, T-606)",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "A: reserva devolvida (saldo 20)",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "B: aprovado, derivado usável no contrato",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "B: cota 1 (saldo 19)",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "C: reprovado, derivado inativo",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "C: cota 5 (saldo 14)",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "B e C: registro do Juiz selado, aberto pelo operador e igual ao hash do recibo",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "base revogado: o derivado aprovado deixa de valer em cascata e o base não volta",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  }
+ ],
+ "numeros": {}
+}

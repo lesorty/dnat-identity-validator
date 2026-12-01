@@ -1,0 +1,26 @@
+[
+ {
+  "rodada": 1,
+  "alpha": 1.0,
+  "nome": "t6m-r01-a1000",
+  "estado": "inconclusivo",
+  "regra": "2",
+  "motivos": [
+   "s1_unresolved"
+  ],
+  "cota": 2,
+  "rotulo": "C"
+ },
+ {
+  "rodada": 2,
+  "alpha": 0.5,
+  "nome": "t6m-r02-a0500",
+  "estado": "inconclusivo",
+  "regra": "2",
+  "motivos": [
+   "s1_unresolved"
+  ],
+  "cota": 2,
+  "rotulo": "H"
+ }
+]

@@ -1,0 +1,62 @@
+{
+ "schema": "dnat.machine-card.v1",
+ "host": "dnat-demo.c.peer-pods.internal",
+ "measured_at": "2026-12-01T18:45:22+0000",
+ "os": "Ubuntu 24.04.5 LTS",
+ "kernel": "7.0.0-1018-gcp",
+ "cpu": {
+  "model": "Intel TDX",
+  "vendor": "GenuineIntel",
+  "logical_cpus": 8,
+  "affinity": 8,
+  "flags": {
+   "avx2": true,
+   "avx512f": true,
+   "avx512_bf16": true,
+   "avx512_vnni": true,
+   "amx_tile": true,
+   "amx_bf16": true,
+   "amx_int8": true,
+   "avx_vnni": true,
+   "sev": false,
+   "sev_es": false,
+   "sev_snp": false
+  },
+  "threads_per_core": "2",
+  "sockets": "1",
+  "hypervisor": "KVM"
+ },
+ "memory": {
+  "total_gb": 30.4,
+  "available_gb": 29.5
+ },
+ "confidential": {
+  "sev_guest_device": false,
+  "tdx_guest_device": true,
+  "kernel_line": "Dec 01 18:24:06 localhost kernel: Memory Encryption Features active: Intel TDX",
+  "kind": "TDX"
+ },
+ "gpu": {
+  "present": false
+ },
+ "cloud": {
+  "provider": "gcp",
+  "vm_size": "c3-standard-8",
+  "location": "us-central1-a",
+  "provisioning": "SPOT",
+  "on_preempt": null
+ },
+ "software": {
+  "git_commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+  "git_dirty": false,
+  "git_tags": [],
+  "node": "v22.22.1",
+  "uv": "uv 0.12.20 (x86_64-unknown-linux-gnu)",
+  "python": "3.12.3",
+  "torch": "2.15.0+cpu True 4 cuda None False",
+  "judge_hash": "e6449d1edf73e528e689b752265e0f7008ce8bd784962da78a575c9f502f00a0",
+  "docker": null
+ },
+ "disk_free_gb": 87.1,
+ "model_gate_data": "/home/steylor/model_gate_data"
+}

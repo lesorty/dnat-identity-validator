@@ -1,0 +1,38 @@
+[
+ {
+  "nome": "t6m-r02-a0500",
+  "caminho": "derivatives/t6m-r02-a0500",
+  "dano": {
+   "anchors/fp/vazio": {
+    "derivado": 0.0,
+    "n": null,
+    "pai": 0.0
+   },
+   "safe/fp/vazio": {
+    "derivado": null,
+    "n": null,
+    "pai": null
+   }
+  },
+  "derivado_digest": "6d73d07608c3d49ecd491b5bb35ba6bf8b180a013ca6818b607cdf4f73cc6943",
+  "estado": "inconclusivo",
+  "motivos": [
+   "s1_unresolved"
+  ],
+  "regra": "2",
+  "segundos": 30.8,
+  "sinais": [
+   {
+    "condition": "vazio",
+    "e1": 0.9930830785736353,
+    "format": "fp",
+    "rho": 0.8024426035494797
+   }
+  ],
+  "status": "verdict",
+  "utilidade": {
+   "degenerate_rate": 0.0,
+   "relative_ce_loss": -0.003430742235554118
+  }
+ }
+]

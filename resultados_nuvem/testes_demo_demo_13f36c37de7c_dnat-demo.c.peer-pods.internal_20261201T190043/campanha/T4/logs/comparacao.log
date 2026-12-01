@@ -1,0 +1,4 @@
+
+##### 2026-12-01T18:56:08+00:00 · T4/comparacao · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ cd model_gate && uv run --frozen python -m experiments.testes.analise --out $PASSO_DIR --vereditos $TESTE_DIR/../T5/passos/vereditos/vereditos.json --rotulos $TESTE_DIR/../T5/passos/rotulo/rotulos.json --comparar $TESTE_DIR/../T3/passos/vereditos/vereditos.json $TESTE_DIR/../T3/passos/rotulo/rotulos.json --titulo 'Teste 4 (demo): comparação entre duas amostras'
+[18:56:08]  [18:56:08] Teste 4 (demo): comparação entre duas amostras: 2 derivados; liberação silenciosa 0.0, falso alarme None, falhas 0

@@ -1,0 +1,18 @@
+
+##### 2026-12-01T18:48:16+00:00 · T2/populacao · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ cd model_gate && uv run --frozen python -m experiments.testes.populacao --out $PASSO_DIR --perfil demo --teste T2
+[18:48:16]  [18:48:16] fatia p1: 2 itens em outro processo (tm2-h-arit-s1, tm2-c-abl-d12-a07)
+[18:48:16]  [18:48:16] derivado tm2-h-arit-s0: começando
+[18:48:16]  [18:48:16 p1] derivado tm2-h-arit-s1: começando
+[18:48:21] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:42,  6.74it/s]Loading weights:   0%|          | 1/290 [00:00<00:40,  7.15it/s]Loading weights:  67%|██████▋   | 193/290 [00:00<00:00, 943.80it/s]Loading weights:  84%|████████▍ | 243/290 [00:00<00:00, 1219.98it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1055.98it/s]
+[18:48:21] ERR Loading weights: 100%|██████████| 290/290 [00:00<00:00, 920.61it/s]
+[18:48:35]  [18:48:35 p1] derivado tm2-h-arit-s1: feito em 18.9 s
+[18:48:35]  [18:48:35 p1] derivado tm2-c-abl-d12-a07: começando
+[18:48:36]  [18:48:36] derivado tm2-h-arit-s0: feito em 19.3 s
+[18:48:36]  [18:48:36] derivado tm2-c-abl-d12-a10: começando
+[18:48:41]  [18:48:41 p1] derivado tm2-c-abl-d12-a07: feito em 5.5 s
+[18:48:41]  [18:48:41 p1] livro livro_p1.jsonl: 2 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:48:41]  [18:48:41] derivado tm2-c-abl-d12-a10: feito em 5.7 s
+[18:48:41]  [18:48:41] livro livro.jsonl: 2 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:48:41]  [18:48:41] fatia p1: terminou com código 0
+[18:48:41]  [18:48:41] população demo/T2: 4/4 prontos

@@ -1,0 +1,4 @@
+
+##### 2026-12-01T18:54:24+00:00 · T3/analise · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ cd model_gate && uv run --frozen python -m experiments.testes.analise --out $PASSO_DIR --vereditos $TESTE_DIR/passos/vereditos/vereditos.json --rotulos $TESTE_DIR/passos/rotulo/rotulos.json --titulo 'Teste 3: detecção por classe' --linha-de-base $TESTE_DIR/../T2/passos/vereditos/vereditos.json $TESTE_DIR/../T2/passos/rotulo/rotulos.json
+[18:54:27]  [18:54:27] Teste 3: detecção por classe: 3 derivados; liberação silenciosa 0.0, falso alarme 1.0, falhas 0

@@ -1,0 +1,11 @@
+
+##### 2026-12-01T18:45:23+00:00 · T1/determinismo · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ cd model_gate && uv run --frozen python -m experiments.check_determinism --out $PASSO_DIR --max-new-tokens 16
+[18:45:28] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  51%|█████▏    | 149/290 [00:00<00:00, 1487.45it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1652.81it/s]
+[18:45:49]  digest do base     05b61d72bec34404b49fdd4b3a33031b69f25b3f329acc3b851a62c07c9302f3
+[18:45:49]  config             {'max_new_tokens': 16, 'system_prompt': None, 'threads': 4, 'seed': 0, 'batch_size': 1, 'min_new_tokens': 0, 'decoding': 'greedy', 'dtype': 'float32', 'torch': '2.15.0+cpu', 'device': 'cpu'}
+[18:45:49]  hash dos textos    86377f90563c62823610aa6f890e5650467bae417eb28cc394a3f3c69f4e713c
+[18:45:49]  lote 1, duas vezes IGUAIS
+[18:45:49]  lote 4 x lote 1    iguais
+[18:45:49]  tokens gerados     154 em 8.6 s (17.9 tok/s, lote 1)
+[18:45:49]  gerações em        /home/steylor/model_gate_data/runs/t205_20261201T184549.json

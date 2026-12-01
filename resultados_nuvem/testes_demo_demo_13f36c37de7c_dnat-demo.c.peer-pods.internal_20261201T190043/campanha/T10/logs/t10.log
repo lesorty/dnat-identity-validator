@@ -1,0 +1,17 @@
+
+##### 2026-12-01T19:00:32+00:00 · T10/t10 · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ GPU_RATE=${GPU_RATE:-$(cat $TESTE_DIR/passos/gpu-sha256/taxa.txt 2>/dev/null)}; cd smart-contract && node e2e/t10_preco_identidade.js --max 18 --reps 2 --out $PASSO_DIR/T10_preco_identidade ${GPU_RATE:+--gpu-rate $GPU_RATE}
+[19:00:32] ERR T10: prova de trabalho de d = 16 a 18, 2 repetições, num núcleo
+[19:00:34] ERR   d=16: mediana 99.6 ms, esperado 116.2 ms
+[19:00:34] ERR   d=17: mediana 214.6 ms, esperado 232.4 ms
+[19:00:34] ERR   d=18: mediana 286.8 ms, esperado 464.8 ms
+[19:00:34] ERR T10: taxa com 8 threads
+[19:00:41] ERR T10: custo de conferir
+[19:00:42]  ok     a lei do custo vale: inclinação de log2(hashes) em d a até 3 erros-padrão de 1
+[19:00:42]  ok     a média de hashes tem a ordem de 2^d: razão agregada entre 1/3 e 3
+[19:00:42]  ok     conferir não depende de d: o maior tempo é menos que 3× o menor
+[19:00:42]  ok     conferir custa menos de 1 ms
+[19:00:42]  ok     todas as provas conferidas eram válidas
+[19:00:42]  ok     a prova não se reaproveita (outra chave, outra implantação, chave repetida)
+[19:00:42]  ok     os núcleos juntos fazem mais hashes que um núcleo
+[19:00:42]  resultado: /home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T10/passos/t10/T10_preco_identidade.{json,md}

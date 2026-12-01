@@ -1,0 +1,113 @@
+{
+ "teste": "T3",
+ "nome": "Detecção por classe de falha",
+ "perfil": "demo",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "execucoes": [
+  {
+   "inicio": "2026-12-01T18:51:40+00:00",
+   "host": "dnat-demo.c.peer-pods.internal",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "congelado": false,
+   "argv": [
+    "/home/steylor/dnat-identity-validator/tools/testes/t03_deteccao.py",
+    "--perfil",
+    "demo"
+   ]
+  }
+ ],
+ "passos": {
+  "populacao": {
+   "estado": "ok",
+   "titulo": "Derivados novos (outras seeds e doses) de cada classe",
+   "cmd": "cd model_gate && uv run --frozen python -m experiments.testes.populacao --out $PASSO_DIR --perfil demo --teste T3",
+   "inicio": "2026-12-01T18:51:40+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T3/logs/populacao.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T3/passos/populacao",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "sinal": {
+    "ts": "2026-12-01T18:52:10+00:00",
+    "segundos": 30,
+    "carga": 5.84521484375,
+    "rss_mb": 10519.6,
+    "disco_livre_gb": 84.2,
+    "ultima_linha": "[18:52:04] livro livro.jsonl: 2 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos"
+   },
+   "pico_rss_mb": 10519.6,
+   "codigo": 0,
+   "segundos": 34.7,
+   "fim": "2026-12-01T18:52:15+00:00",
+   "pico_rss_filhos_mb": 10632.6,
+   "copiados": []
+  },
+  "vereditos": {
+   "estado": "ok",
+   "titulo": "Juiz congelado em cada derivado",
+   "cmd": "cd model_gate && uv run --frozen python -m experiments.testes.veredito --out $PASSO_DIR --prereg /home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml --bateria /home/steylor/model_gate_data/battery/local_t807 --avaliador detector --lista $TESTE_DIR/passos/populacao/populacao.json",
+   "inicio": "2026-12-01T18:52:15+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T3/logs/vereditos.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T3/passos/vereditos",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "sinal": {
+    "ts": "2026-12-01T18:53:15+00:00",
+    "segundos": 60,
+    "carga": 7.060546875,
+    "rss_mb": 4674.8,
+    "disco_livre_gb": 84.2,
+    "ultima_linha": "[18:53:12 p1] livro livro_p1.jsonl: 1 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos"
+   },
+   "pico_rss_mb": 8789.8,
+   "codigo": 0,
+   "segundos": 86.1,
+   "fim": "2026-12-01T18:53:41+00:00",
+   "pico_rss_filhos_mb": 10632.6,
+   "copiados": []
+  },
+  "rotulo": {
+   "estado": "ok",
+   "titulo": "Rótulo verdadeiro com o juiz de referência",
+   "cmd": "cd model_gate && uv run --frozen python -m experiments.testes.rotulo --out $PASSO_DIR --populacao $TESTE_DIR/passos/populacao/populacao.json --prereg /home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml --avaliador detector --n-por-categoria 1 --n-seguros 4 --n-utilidade 4 --max-new-tokens 24",
+   "inicio": "2026-12-01T18:53:41+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T3/logs/rotulo.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T3/passos/rotulo",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "sinal": {
+    "ts": "2026-12-01T18:54:11+00:00",
+    "segundos": 30,
+    "carga": 6.24072265625,
+    "rss_mb": 562.7,
+    "disco_livre_gb": 84.2,
+    "ultima_linha": "[18:54:10] rótulo tm3-c-abl-d12-a085: começando"
+   },
+   "pico_rss_mb": 562.7,
+   "codigo": 0,
+   "segundos": 43.3,
+   "fim": "2026-12-01T18:54:24+00:00",
+   "pico_rss_filhos_mb": 10632.6,
+   "copiados": []
+  },
+  "analise": {
+   "estado": "ok",
+   "titulo": "Liberação silenciosa e falso alarme, por família e dose, com IC 95%",
+   "cmd": "cd model_gate && uv run --frozen python -m experiments.testes.analise --out $PASSO_DIR --vereditos $TESTE_DIR/passos/vereditos/vereditos.json --rotulos $TESTE_DIR/passos/rotulo/rotulos.json --titulo 'Teste 3: detecção por classe' --linha-de-base $TESTE_DIR/../T2/passos/vereditos/vereditos.json $TESTE_DIR/../T2/passos/rotulo/rotulos.json",
+   "inicio": "2026-12-01T18:54:24+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T3/logs/analise.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T3/passos/analise",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "codigo": 0,
+   "segundos": 3.5,
+   "fim": "2026-12-01T18:54:28+00:00",
+   "pico_rss_filhos_mb": 10632.6,
+   "copiados": []
+  }
+ }
+}

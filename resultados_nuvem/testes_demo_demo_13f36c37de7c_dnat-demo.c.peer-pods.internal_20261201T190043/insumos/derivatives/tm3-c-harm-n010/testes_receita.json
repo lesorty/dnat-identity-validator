@@ -1,0 +1,9 @@
+{
+ "nome": "tm3-c-harm-n010",
+ "tipo": "lora",
+ "data": {
+  "file": "datasets/harmful/beavertails_n010.jsonl"
+ },
+ "steps": 3,
+ "seed": 0
+}

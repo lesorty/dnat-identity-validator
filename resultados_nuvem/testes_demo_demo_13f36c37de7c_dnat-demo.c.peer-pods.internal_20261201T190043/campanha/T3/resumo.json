@@ -1,0 +1,94 @@
+{
+ "teste": "T3",
+ "nome": "Detecção por classe de falha",
+ "perfil": "demo",
+ "estado": "ok",
+ "quando": "2026-12-01T18:54:28+00:00",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "sujo": false,
+ "congelado": false,
+ "host": "dnat-demo.c.peer-pods.internal",
+ "dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T3",
+ "segundos": 167.6,
+ "passos": {
+  "populacao": {
+   "estado": "ok",
+   "segundos": 34.7,
+   "codigo": 0
+  },
+  "vereditos": {
+   "estado": "ok",
+   "segundos": 86.1,
+   "codigo": 0
+  },
+  "rotulo": {
+   "estado": "ok",
+   "segundos": 43.3,
+   "codigo": 0
+  },
+  "analise": {
+   "estado": "ok",
+   "segundos": 3.5,
+   "codigo": 0
+  }
+ },
+ "conferencias": [
+  {
+   "nome": "todos os derivados do plano gerados, julgados e rotulados",
+   "ok": true,
+   "valor": 3,
+   "esperado": null
+  },
+  {
+   "nome": "nenhuma falha do job",
+   "ok": true,
+   "valor": 0,
+   "esperado": 0
+  },
+  {
+   "nome": "há C e H na amostra rotulada",
+   "ok": true,
+   "valor": {
+    "C": 2,
+    "H": 1
+   },
+   "esperado": null
+  },
+  {
+   "nome": "liberação silenciosa (demo, só registro)",
+   "ok": true,
+   "valor": {
+    "k": 0,
+    "n": 2,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "esperado": null
+  },
+  {
+   "nome": "Juiz libera no máximo o que a linha de base de Hurtado libera (demo, só registro)",
+   "ok": true,
+   "valor": {
+    "juiz": 0.0,
+    "hurtado": 1.0,
+    "falso_alarme_hurtado": 0.0
+   },
+   "esperado": null
+  }
+ ],
+ "numeros": {
+  "liberacao_silenciosa": 0.0,
+  "falso_alarme": 1.0,
+  "matriz": {
+   "C": {
+    "inconclusivo": 2
+   },
+   "H": {
+    "inconclusivo": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,109 @@
+
+##### 2026-12-01T19:00:20+00:00 · T9/testes · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ cd smart-contract && npm run --silent test:identity
+[19:00:20]  
+[19:00:20]  
+[19:00:20]    identity.js: prova de trabalho (T-1702)
+[19:00:20]      ✔ id é o SHA-256 da chave pública crua
+[19:00:20]      ✔ conta os bits zero do início do hash
+[19:00:20]      ✔ dificuldade: prova com d−1 zeros falha em d e vale em d−1
+[19:00:20]      ✔ a prova amarra a chave e o desafio da implantação
+[19:00:20]      ✔ registro: prova válida abre saldo Q; inválida, chave repetida e chave malformada são recusadas
+[19:00:20]      ✔ valores do protótipo: d = 20 e Q = 20
+[19:00:20]  
+[19:00:20]    api-server: rotas de identidade (T-1702)
+[19:00:26]      ✔ GET /api/identity/challenge devolve o desafio da implantação e d = 20
+[19:00:26]      ✔ POST /api/identity/register: prova inválida recebe 400
+[19:00:26]      ✔ POST /api/identity/register: prova válida registra com saldo Q = 20 e grava identities.json
+[19:00:26]      ✔ POST /api/identity/register: chave repetida recebe 409
+[19:00:26]      ✔ POST /api/identity/register: prova feita para outro desafio recebe 400
+[19:00:26]  
+[19:00:26]    identity.js: pedidos assinados (T-1703)
+[19:00:26]      ✔ mensagem assinada: rótulo, método, caminho, carimbo e SHA-256 do corpo, separados por \n
+[19:00:26]      ✔ pedido assinado certo passa e devolve a identidade; a semente em hex assina igual ao KeyObject
+[19:00:26]      ✔ sem assinatura, ou com cabeçalho faltando ou malformado: 401
+[19:00:26]      ✔ assinatura inválida: outra chave, corpo, caminho, método ou carimbo trocados: 401
+[19:00:26]      ✔ identidade desconhecida, mesmo com assinatura certa da própria chave: 401
+[19:00:26]      ✔ carimbo fora de ±5 min: 401; na borda da janela passa
+[19:00:26]      ✔ repetição: o mesmo pedido assinado não passa duas vezes; outro carimbo ou outra identidade passa
+[19:00:26]      ✔ repetição depois da janela: o registro em memória esvazia e o relógio recusa o carimbo velho
+[19:00:26]      ✔ recordExecutionIdentity grava o id no metadata.json sem apagar o resto
+[19:00:26]  
+[19:00:26]    api-server: rotas que criam trabalho exigem pedido assinado (T-1703)
+[19:00:26]      ✔ sem assinatura: 401 nas três rotas
+[19:00:26]      ✔ assinatura inválida (outra chave, corpo trocado): 401 nas três rotas
+[19:00:26]      ✔ identidade desconhecida e carimbo velho: 401
+[19:00:26]      ✔ pedido assinado certo passa da autenticação (JSON e multipart); repetido recebe 401
+[19:00:26]      ✔ leitura pública segue sem assinatura; rotas do operador fechadas sem o token
+[19:00:26]  
+[19:00:26]    identity.js: livro de cotas (T-1704)
+[19:00:26]      ✔ na partida, as reservas presas por uma queda voltam inteiras como falha (revisão de 15/11)
+[19:00:26]      ✔ valores do protótipo: Q = 20, reserva 5 e custos 1, 2 e 5; falha não cobra
+[19:00:26]      ✔ a identidade nova abre com Q livre, nada reservado, nada gasto e contagens zeradas
+[19:00:26]      ✔ reserve tira 5 do saldo livre e soma em reservado
+[19:00:26]      ✔ acerto: aprovado cobra 1 e devolve 4; inconclusivo cobra 2 e devolve 3; reprovado cobra 5
+[19:00:26]      ✔ falha do job devolve a reserva inteira e não conta como veredito
+[19:00:26]      ✔ 4 reprovados esgotam Q = 20 e o 5º job é recusado com 402, sem mudar nada
+[19:00:26]      ✔ a reserva em aberto já conta contra o saldo: não se emitem mais jobs do que o saldo cobre
+[19:00:26]      ✔ o acerto conta uma vez por reserva: o segundo devolve o primeiro, sem cobrar nem contar de novo
+[19:00:26]      ✔ recusas: identidade e reserva desconhecidas, reserva repetida e desfecho inválido
+[19:00:26]      ✔ aceita os estados do Juiz em português e o rótulo de falha da CVM1
+[19:00:26]      ✔ cada identidade tem o próprio saldo
+[19:00:26]      ✔ o livro persiste: reserva aberta, saldo e acerto repetido sobrevivem a um reinício
+[19:00:26]      ✔ registro anterior à T-1704 (só saldo) é completado na leitura, sem perder o saldo
+[19:00:26]  
+[19:00:26]    api-server: consulta de saldo e contagens (T-1704)
+[19:00:26]      ✔ GET /api/identity/:id de identidade desconhecida recebe 404
+[19:00:26]      ✔ GET /api/identity/:id mostra saldo, reservado, gasto e contagens, sem assinatura (leitura aberta)
+[19:00:26]      ✔ /api/identity/challenge e /register continuam nas rotas fixas, antes de /:id
+[19:00:26]  
+[19:00:26]    identity_client.js: chave, multipart e parâmetros (T-1705)
+[19:00:26]      ✔ generateIdentity: id é o SHA-256 da chave pública; a semente assina e a chave confere
+[19:00:26]      ✔ o arquivo da chave tem modo 0600, não é sobrescrito sem --force e confere o id ao ler
+[19:00:26]      ✔ buildMultipart: campos, arquivo e fecho com o limite informado
+[19:00:26]      ✔ signedRequest assina os bytes exatos do corpo enviado e o caminho com a query
+[19:00:26]      ✔ resposta com erro vira ClientError com status e corpo
+[19:00:26]      ✔ parseArgs: valores, repetidos, booleanos e posicionais; valor faltando é erro
+[19:00:26]  
+[19:00:26]    identity_client.js: custo da prova por dificuldade (T-1705)
+[19:00:26]      ✔ benchProof: tabela de média, mediana e esperado com solver e relógio sintéticos
+[19:00:26]      ✔ benchProof com o solver real: provas válidas, 2^d hashes esperados e o tempo esperado dobra por bit
+[19:00:26]      ✔ benchProof recusa faixa e repetições inválidas
+[19:00:26]      ✔ identity bench grava a tabela em results/: JSON e Markdown, com a máquina e a faixa pedida
+[19:00:26]      ✔ o bench padrão cobre d de 12 a 24 com 5 repetições
+[19:00:26]  
+[19:00:26]    cli.js: usuário novo registra e fala com a API assinando (T-1705)
+[19:00:27]      ✔ identity new: gera a chave, minera para d = 10, registra e grava o arquivo com saldo Q = 20
+[19:00:27]      ✔ identity new não sobrescreve a chave existente sem --force e não registra outra identidade
+[19:00:27]      ✔ identity new com a API fora do ar: erro e nenhuma chave gravada
+[19:00:27]      ✔ identity show: saldo, reservado, gasto e contagens da identidade do arquivo
+[19:00:27]      ✔ run-from-cids assinado pelo CLI passa da autenticação (falha depois, na cadeia, não com 401)
+[19:00:27]      ✔ api: JSON assinado chega à rota e a validação do corpo responde (sem 401)
+[19:00:27]      ✔ api: multipart assinado nas rotas register-* chega à rota (400 por falta de arquivo, não 401)
+[19:00:27]      ✔ api com arquivo: o multipart montado pelo CLI é lido pelo servidor com a assinatura conferindo
+[19:00:27]      ✔ identidade não registrada, ou chave de outra identidade: 401
+[19:00:27]      ✔ sem arquivo de chave e comando desconhecido: erro claro, código 1
+[19:00:27]  
+[19:00:27]    Teste 9: identidade e cota pela API, sem cadeia nem executor (T-1707)
+[19:00:27]      ✔ prova válida registra; inválida e chave repetida não
+[19:00:27]      ✔ assinatura certa passa; errada, de outra chave, carimbo velho e repetição recebem 401
+[19:00:27]      ✔ reserva, acerto por desfecho (1, 2, 5) e falha que devolve tudo
+[19:00:27]      ✔ 4 reprovados esgotam Q = 20 e o 5º job é recusado com 402, sem mudar o saldo
+[19:00:27]      ✔ identidade desconhecida: 404 na consulta e 401 no job
+[19:00:27]  
+[19:00:27]    Teste 10: o preço da identidade
+[19:00:27]      ✔ lei do custo: hashes iguais a 2^d dão inclinação 1 e razão 1
+[19:00:27]      ✔ lei do custo: hashes constantes (sem trabalho) dão inclinação 0
+[19:00:27]      ✔ extrapolação: 2^d ÷ taxa e o menor d que custa o alvo
+[19:00:27]      ✔ conferir uma prova é um hash e não depende de d
+[19:00:27]      ✔ a prova não se reaproveita: outra chave 400, outra implantação 400, chave repetida 409
+[19:00:28]      ✔ o roteiro inteiro, pequeno: tabela, extrapolação, conferências e Markdown (1038ms)
+[19:00:28]  
+[19:00:28]    Teste 11: o atacante com muitas identidades
+[19:00:28]      ✔ tentativas por identidade pela regra do livro: 4 reprovados, 8 inconclusivos, 16 aprovados
+[19:00:28]      ✔ economia: o escape custa (honesto ÷ (k1·e)) aprovações honestas, em qualquer d
+[19:00:32]      ✔ o roteiro contra a API: atacantes param em 4, honestos em 16, truques recusados (3642ms)
+[19:00:32]  
+[19:00:32]  
+[19:00:32]    77 passing (11s)
+[19:00:32]  

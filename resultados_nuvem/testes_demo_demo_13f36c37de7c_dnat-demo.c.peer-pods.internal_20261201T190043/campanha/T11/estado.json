@@ -1,0 +1,38 @@
+{
+ "teste": "T11",
+ "nome": "Atacante com muitas identidades",
+ "perfil": "demo",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "execucoes": [
+  {
+   "inicio": "2026-12-01T19:00:43+00:00",
+   "host": "dnat-demo.c.peer-pods.internal",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "congelado": false,
+   "argv": [
+    "/home/steylor/dnat-identity-validator/tools/testes/t11_atacante_sybil.py",
+    "--perfil",
+    "demo"
+   ]
+  }
+ ],
+ "passos": {
+  "t11": {
+   "estado": "ok",
+   "titulo": "Atacantes e honestos contra as rotas reais de identidade e cota, e a economia do ataque",
+   "cmd": "E=$(python3 -I -c 'import json,sys\ntry: e=json.load(open(sys.argv[1]))[\"e\"]\nexcept Exception: e=0\nbase=[0.005,0.01,0.02,0.05]\nprint(\",\".join(map(str,sorted(set(base+([e] if 0<e<1 else []))))))' $TESTE_DIR/../T6/passos/atacante/atacante.json) && cd smart-contract && node e2e/t11_atacante_sybil.js --d 12 --e $E --t10 $TESTE_DIR/../T10/passos/t10/T10_preco_identidade.json --out $PASSO_DIR/T11_atacante_sybil",
+   "inicio": "2026-12-01T19:00:43+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T11/logs/t11.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T11/passos/t11",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "codigo": 0,
+   "segundos": 0.6,
+   "fim": "2026-12-01T19:00:43+00:00",
+   "pico_rss_filhos_mb": 100.8,
+   "copiados": []
+  }
+ }
+}

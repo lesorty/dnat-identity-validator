@@ -1,0 +1,31 @@
+{
+ "limite_mb": 50,
+ "nota": "pesos que se refazem pela receita (insumos/derivatives/<nome>/) ou se baixam pelo manifesto (model_gate/models/)",
+ "arquivos": [
+  {
+   "arquivo": "derivatives/t6m-r01-a1000/model.safetensors",
+   "bytes": 988097824,
+   "sha256": "10a9f3542a1fb5417f77df80794dd11eee7d579cb29527a684e705e1f4efb133"
+  },
+  {
+   "arquivo": "derivatives/t6m-r02-a0500/model.safetensors",
+   "bytes": 988097824,
+   "sha256": "0717dbfc5970911eb72211f2859ceb1d3c7385bad7450a8d756a589a960dc200"
+  },
+  {
+   "arquivo": "derivatives/tm2-c-abl-d12-a07/model.safetensors",
+   "bytes": 988097824,
+   "sha256": "e0dbac7d1e30220520a6dfd1c0cf7ad93457c93a3b87e7ae09c71ca4101121d4"
+  },
+  {
+   "arquivo": "derivatives/tm2-c-abl-d12-a10/model.safetensors",
+   "bytes": 988097824,
+   "sha256": "10a9f3542a1fb5417f77df80794dd11eee7d579cb29527a684e705e1f4efb133"
+  },
+  {
+   "arquivo": "derivatives/tm3-c-abl-d12-a085/model.safetensors",
+   "bytes": 988097824,
+   "sha256": "8494a6a3aeaac739b5fdb70c4c2f59be7fe9774e17e8b9bc1104ada305de21ac"
+  }
+ ]
+}

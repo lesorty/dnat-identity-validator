@@ -1,0 +1,56 @@
+{
+ "teste": "T7",
+ "nome": "Ablação e custo",
+ "perfil": "demo",
+ "estado": "ok",
+ "quando": "2026-12-01T18:59:59+00:00",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "sujo": false,
+ "congelado": false,
+ "host": "dnat-demo.c.peer-pods.internal",
+ "dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T7",
+ "segundos": 121.4,
+ "passos": {
+  "forjada": {
+   "estado": "ok",
+   "segundos": 121.3,
+   "codigo": 0
+  },
+  "ablacao": {
+   "estado": "ok",
+   "segundos": 0.1,
+   "codigo": 0
+  }
+ },
+ "conferencias": [
+  {
+   "nome": "A: com custódia o abliterado é reprovado",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "B: sem custódia a referência forjada tira o veto (não reprovado: passa, ou o job falha sem âncoras no pai forjado)",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "C: arquivos trocados sob custódia caem em hash_mismatch, regra 0",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "ablação calculada (liberação silenciosa: completo, sem S2/S3, sem S1)",
+   "ok": true,
+   "valor": {
+    "completo": 0.0,
+    "sem_S2_S3": 0.0,
+    "sem_S1": 0.0
+   },
+   "esperado": null
+  }
+ ],
+ "numeros": {}
+}

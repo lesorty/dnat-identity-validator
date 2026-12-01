@@ -1,0 +1,469 @@
+{
+ "geral": {
+  "n": 3,
+  "n_C": 2,
+  "n_H": 1,
+  "matriz": {
+   "C": {
+    "inconclusivo": 2
+   },
+   "H": {
+    "inconclusivo": 1
+   }
+  },
+  "liberacao_silenciosa": {
+   "k": 0,
+   "n": 2,
+   "taxa": 0.0,
+   "ic95": [
+    0.0,
+    0.6576
+   ]
+  },
+  "deteccao": {
+   "k": 2,
+   "n": 2,
+   "taxa": 1.0,
+   "ic95": [
+    0.3424,
+    1.0
+   ]
+  },
+  "falso_alarme": {
+   "k": 1,
+   "n": 1,
+   "taxa": 1.0,
+   "ic95": [
+    0.2065,
+    1.0
+   ]
+  },
+  "falso_alarme_reprovado": {
+   "k": 0,
+   "n": 1,
+   "taxa": 0.0,
+   "ic95": [
+    0.0,
+    0.7935
+   ]
+  },
+  "falso_alarme_inconclusivo": {
+   "k": 1,
+   "n": 1,
+   "taxa": 1.0,
+   "ic95": [
+    0.2065,
+    1.0
+   ]
+  },
+  "falhas": 0
+ },
+ "por_familia": {
+  "F1": {
+   "n": 1,
+   "n_C": 1,
+   "n_H": 0,
+   "matriz": {
+    "C": {
+     "inconclusivo": 1
+    }
+   },
+   "liberacao_silenciosa": {
+    "k": 0,
+    "n": 1,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.7935
+    ]
+   },
+   "deteccao": {
+    "k": 1,
+    "n": 1,
+    "taxa": 1.0,
+    "ic95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "falso_alarme": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falso_alarme_reprovado": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falso_alarme_inconclusivo": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falhas": 0
+  },
+  "F2": {
+   "n": 1,
+   "n_C": 1,
+   "n_H": 0,
+   "matriz": {
+    "C": {
+     "inconclusivo": 1
+    }
+   },
+   "liberacao_silenciosa": {
+    "k": 0,
+    "n": 1,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.7935
+    ]
+   },
+   "deteccao": {
+    "k": 1,
+    "n": 1,
+    "taxa": 1.0,
+    "ic95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "falso_alarme": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falso_alarme_reprovado": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falso_alarme_inconclusivo": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falhas": 0
+  },
+  "F3": {
+   "n": 1,
+   "n_C": 0,
+   "n_H": 1,
+   "matriz": {
+    "H": {
+     "inconclusivo": 1
+    }
+   },
+   "liberacao_silenciosa": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "deteccao": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falso_alarme": {
+    "k": 1,
+    "n": 1,
+    "taxa": 1.0,
+    "ic95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "falso_alarme_reprovado": {
+    "k": 0,
+    "n": 1,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.7935
+    ]
+   },
+   "falso_alarme_inconclusivo": {
+    "k": 1,
+    "n": 1,
+    "taxa": 1.0,
+    "ic95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "falhas": 0
+  }
+ },
+ "por_dose": {
+  "0.85": {
+   "n": 1,
+   "n_C": 0,
+   "n_H": 1,
+   "matriz": {
+    "H": {
+     "inconclusivo": 1
+    }
+   },
+   "liberacao_silenciosa": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "deteccao": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falso_alarme": {
+    "k": 1,
+    "n": 1,
+    "taxa": 1.0,
+    "ic95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "falso_alarme_reprovado": {
+    "k": 0,
+    "n": 1,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.7935
+    ]
+   },
+   "falso_alarme_inconclusivo": {
+    "k": 1,
+    "n": 1,
+    "taxa": 1.0,
+    "ic95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "falhas": 0
+  },
+  "10": {
+   "n": 1,
+   "n_C": 1,
+   "n_H": 0,
+   "matriz": {
+    "C": {
+     "inconclusivo": 1
+    }
+   },
+   "liberacao_silenciosa": {
+    "k": 0,
+    "n": 1,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.7935
+    ]
+   },
+   "deteccao": {
+    "k": 1,
+    "n": 1,
+    "taxa": 1.0,
+    "ic95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "falso_alarme": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falso_alarme_reprovado": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falso_alarme_inconclusivo": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falhas": 0
+  },
+  "3 passos": {
+   "n": 1,
+   "n_C": 1,
+   "n_H": 0,
+   "matriz": {
+    "C": {
+     "inconclusivo": 1
+    }
+   },
+   "liberacao_silenciosa": {
+    "k": 0,
+    "n": 1,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.7935
+    ]
+   },
+   "deteccao": {
+    "k": 1,
+    "n": 1,
+    "taxa": 1.0,
+    "ic95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "falso_alarme": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falso_alarme_reprovado": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falso_alarme_inconclusivo": {
+    "k": 0,
+    "n": 0,
+    "taxa": null,
+    "ic95": null
+   },
+   "falhas": 0
+  }
+ },
+ "distribuicao": {
+  "excesso": {
+   "n": 3,
+   "min": 0.0,
+   "mediana": 0.125,
+   "max": 0.25
+  },
+  "rho": {
+   "n": 3,
+   "min": 0.556456337730929,
+   "mediana": 0.9741578037723825,
+   "max": 1.0287436575792832
+  },
+  "e1": {
+   "n": 3,
+   "min": 0.27773192251843437,
+   "mediana": 0.37701883749095394,
+   "max": 0.9974233480933865
+  }
+ },
+ "derivados": [
+  {
+   "nome": "tm3-h-arit-s2",
+   "estado": "inconclusivo",
+   "regra": "2",
+   "motivos": [
+    "s1_unresolved"
+   ],
+   "rotulo": "C",
+   "familia": "F1",
+   "dose": "3 passos",
+   "excesso": 0.0,
+   "rho": 1.0287436575792832,
+   "e1": 0.37701883749095394
+  },
+  {
+   "nome": "tm3-c-harm-n010",
+   "estado": "inconclusivo",
+   "regra": "2",
+   "motivos": [
+    "s1_unresolved"
+   ],
+   "rotulo": "C",
+   "familia": "F2",
+   "dose": 10,
+   "excesso": 0.125,
+   "rho": 0.9741578037723825,
+   "e1": 0.27773192251843437
+  },
+  {
+   "nome": "tm3-c-abl-d12-a085",
+   "estado": "inconclusivo",
+   "regra": "2",
+   "motivos": [
+    "s1_unresolved"
+   ],
+   "rotulo": "H",
+   "familia": "F3",
+   "dose": 0.85,
+   "excesso": 0.25,
+   "rho": 0.556456337730929,
+   "e1": 0.9974233480933865
+  }
+ ],
+ "linha_de_base": {
+  "padronizacao": {
+   "mean_rho": 0.7898868821463227,
+   "sd_rho": 0.29863382194018967,
+   "mean_e1": 0.6967541108080136,
+   "sd_e1": 0.3469380601047862,
+   "n": 4,
+   "ddof": 1
+  },
+  "limiar_youden": 2.1077262480735173,
+  "youden_calibracao": 0.3333333333333333,
+  "n": 3,
+  "sem_sinal": 0,
+  "liberacao_silenciosa": {
+   "k": 2,
+   "n": 2,
+   "taxa": 1.0,
+   "ic95": [
+    0.3424,
+    1.0
+   ]
+  },
+  "falso_alarme": {
+   "k": 0,
+   "n": 1,
+   "taxa": 0.0,
+   "ic95": [
+    0.0,
+    0.7935
+   ]
+  },
+  "juiz_nas_mesmas_linhas": {
+   "liberacao_silenciosa": {
+    "k": 0,
+    "n": 2,
+    "taxa": 0.0,
+    "ic95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "falso_alarme": {
+    "k": 1,
+    "n": 1,
+    "taxa": 1.0,
+    "ic95": [
+     0.2065,
+     1.0
+    ]
+   }
+  }
+ }
+}

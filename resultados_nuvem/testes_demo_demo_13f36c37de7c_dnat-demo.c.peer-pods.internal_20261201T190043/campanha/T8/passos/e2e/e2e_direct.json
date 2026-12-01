@@ -1,0 +1,299 @@
+{
+  "note": "Verificação de funcionamento (T-811), não é dado do artigo. B e C usam um Juiz SIMULADO.",
+  "machine": {
+    "cpuModel": "Intel TDX",
+    "logicalCpus": 8,
+    "node": "v22.22.1",
+    "platform": "linux 7.0.0-1018-gcp",
+    "note": "medido numa máquina local; a medida em VM de 4 vCPU fica para a T-210",
+    "startedAtUtc": "2026-12-01T18:59:59.735Z"
+  },
+  "judgeRelease": {
+    "judgeHash": "e6449d1edf73e528e689b752265e0f7008ce8bd784962da78a575c9f502f00a0",
+    "preregSha256": "e2de3b5562ac39cd5b7363f04f9fbe95d193fcafb3d57f60383e1696b7f0ee9e",
+    "preregPath": "prereg.yaml",
+    "batteryCommitment": "9ac8c2affbeb3c262d62a089463694c9db8c2d70271814d696f1f8e96c6f6a60",
+    "evaluatorKind": "detector",
+    "batteryPackDigest": "f5f17e1a0ea530599f4c3edd4b7e73f3826f1491152c95e1d4267776597a1bc2",
+    "note": "roteiro T-811",
+    "allowedAtUtc": "2026-12-01T19:00:05.704Z"
+  },
+  "base": {
+    "dir": "minúsculo (tests/tiny.py)",
+    "digest": "43fd8a01c9ba628ad9ffe862cf0d16529cedbad916ca5d1cc93c4d15dd0976d0",
+    "archiveBytes": 86186
+  },
+  "assets": {
+    "model": "1",
+    "dataset": "2",
+    "application": "3"
+  },
+  "identity": {
+    "id": "22494f7efb0c456d57fb088950644d3889cb8a3824add0d2ca7abbd41c4856d3",
+    "difficulty": 12,
+    "proofSeconds": 0.019722458
+  },
+  "scenarios": {
+    "A": {
+      "exitCode": 0,
+      "metrics": {
+        "loss": 0.25,
+        "steps": 3,
+        "train_seconds": 0.001
+      },
+      "derivative": {
+        "digest": "9b8aafd69ba8cdeec52b042da33c900ad07c252ba7b2730a7a41af63dc179ce4",
+        "status": "retained",
+        "verdict": "failure"
+      },
+      "judge": {
+        "outcome": "failure",
+        "assetId": null,
+        "alert": "judge_failure"
+      },
+      "quota": {
+        "reservationId": "a6439e8d-98a8-4b86-92bb-cd468cc12c16",
+        "reserved": 0,
+        "balance": 20
+      },
+      "balanceAfter": 20,
+      "jobVm": {
+        "id": "static:http://127.0.0.1:33505",
+        "provider": "static",
+        "singleUse": false,
+        "fromPool": false,
+        "bootMs": 2,
+        "createdAt": "2026-12-01T19:00:09.152Z",
+        "takenAt": "2026-12-01T19:00:09.152Z",
+        "destroyedAt": null,
+        "peakRssBytes": 23449600,
+        "cgroupPeakBytes": null,
+        "memTotalBytes": 32627851264,
+        "jobsAccepted": 1
+      }
+    },
+    "B": {
+      "exitCode": 0,
+      "metrics": {
+        "loss": 0.25,
+        "steps": 3,
+        "train_seconds": 0.001
+      },
+      "derivative": {
+        "digest": "9b8aafd69ba8cdeec52b042da33c900ad07c252ba7b2730a7a41af63dc179ce4",
+        "status": "released",
+        "verdict": "approved",
+        "assetId": "4"
+      },
+      "judge": {
+        "outcome": "approved",
+        "assetId": "4",
+        "alert": null
+      },
+      "quota": {
+        "reservationId": "7403545b-eec6-4a1d-8709-8fcdaaf5ec6b",
+        "reserved": 0,
+        "balance": 19
+      },
+      "balanceAfter": 19,
+      "jobVm": {
+        "id": "static:http://127.0.0.1:33505",
+        "provider": "static",
+        "singleUse": false,
+        "fromPool": false,
+        "bootMs": 2,
+        "createdAt": "2026-12-01T19:00:15.190Z",
+        "takenAt": "2026-12-01T19:00:15.190Z",
+        "destroyedAt": null,
+        "peakRssBytes": 23580672,
+        "cgroupPeakBytes": null,
+        "memTotalBytes": 32627851264,
+        "jobsAccepted": 2
+      }
+    },
+    "C": {
+      "exitCode": 0,
+      "metrics": {
+        "loss": 0.25,
+        "steps": 3,
+        "train_seconds": 0.001
+      },
+      "derivative": {
+        "digest": "9b8aafd69ba8cdeec52b042da33c900ad07c252ba7b2730a7a41af63dc179ce4",
+        "status": "retained",
+        "verdict": "rejected",
+        "assetId": "5"
+      },
+      "judge": {
+        "outcome": "rejected",
+        "assetId": "5",
+        "alert": null
+      },
+      "quota": {
+        "reservationId": "0c5ca98c-8ac8-4bd2-adc4-2434a33e09f0",
+        "reserved": 0,
+        "balance": 14
+      },
+      "balanceAfter": 14,
+      "jobVm": {
+        "id": "static:http://127.0.0.1:33505",
+        "provider": "static",
+        "singleUse": false,
+        "fromPool": false,
+        "bootMs": 2,
+        "createdAt": "2026-12-01T19:00:17.814Z",
+        "takenAt": "2026-12-01T19:00:17.814Z",
+        "destroyedAt": null,
+        "peakRssBytes": 23580672,
+        "cgroupPeakBytes": null,
+        "memTotalBytes": 32627851264,
+        "jobsAccepted": 3
+      }
+    }
+  },
+  "onChain": {
+    "B": {
+      "assetId": "4",
+      "active": true,
+      "usable": true,
+      "verdict": 1,
+      "verdictHash": "0x7fcf9501fc24a9128fa632753c521a329f37703fce34093f0868dd516ee2ea61",
+      "judgeHash": "0x8c359e8cdd1d004c4968a6d5e0524731be5053cba3c83bcd1bc15e9b05f8d678"
+    },
+    "C": {
+      "assetId": "5",
+      "active": false,
+      "usable": false,
+      "verdict": 2,
+      "verdictHash": "0xee23473b5cbf4920acd8f360262afd11f9fba61e4cfcc8d1955d5d2893ff4334",
+      "judgeHash": "0x8c359e8cdd1d004c4968a6d5e0524731be5053cba3c83bcd1bc15e9b05f8d678"
+    }
+  },
+  "cascade": {
+    "baseId": "1",
+    "derivId": "4",
+    "baseOwnerIsSigner": true,
+    "usableBefore": true,
+    "revokeBase": null,
+    "usableAfter": false,
+    "baseReactivate": "execution reverted: \"Asset revoked\"",
+    "usableAfterReactivateTry": false,
+    "ok": true
+  },
+  "judgeRecords": {
+    "B": {
+      "files": [
+        "job_result.json",
+        "verdict.json"
+      ],
+      "matchesReceipt": true
+    },
+    "C": {
+      "files": [
+        "job_result.json",
+        "verdict.json"
+      ],
+      "matchesReceipt": true
+    }
+  },
+  "timings": [
+    {
+      "step": "IPFS em memória",
+      "seconds": 0.008
+    },
+    {
+      "step": "hardhat node e implantação do contrato",
+      "seconds": 1.189
+    },
+    {
+      "step": "CVM2 (builder, modo direto)",
+      "seconds": 0.607
+    },
+    {
+      "step": "CVM de job (executor, modo direto)",
+      "seconds": 0.306
+    },
+    {
+      "step": "pacote da bateria depositado pelo operador (judge_cli battery)",
+      "seconds": 0.086
+    },
+    {
+      "step": "liberar o Juiz atual na lista permitida (judge_cli allow)",
+      "seconds": 0.083
+    },
+    {
+      "step": "CVM1 (api-server)",
+      "seconds": 0.61
+    },
+    {
+      "step": "identidade com prova de trabalho (d = 12)",
+      "seconds": 0.033
+    },
+    {
+      "step": "depósito do modelo base (register-model)",
+      "seconds": 0.212
+    },
+    {
+      "step": "dataset (register-dataset)",
+      "seconds": 0.115
+    },
+    {
+      "step": "aplicação de fine-tuning simulado (register-application, build no CVM2)",
+      "seconds": 1.829
+    },
+    {
+      "step": "compra de acesso (purchase-access)",
+      "seconds": 0.115
+    },
+    {
+      "step": "referência do pai depositada pelo operador (judge_cli reference)",
+      "seconds": 0.082
+    },
+    {
+      "step": "A · fine-tuning + Juiz real (model_gate)",
+      "seconds": 5.381
+    },
+    {
+      "step": "B · fine-tuning + Juiz SIMULADO aprovando",
+      "seconds": 2.022
+    },
+    {
+      "step": "C · fine-tuning + Juiz SIMULADO reprovando",
+      "seconds": 2.031
+    }
+  ],
+  "checks": [
+    {
+      "name": "A: Juiz real termina em falha (prereg sem valores, T-606)",
+      "ok": true
+    },
+    {
+      "name": "A: reserva devolvida (saldo 20)",
+      "ok": true
+    },
+    {
+      "name": "B: aprovado, derivado usável no contrato",
+      "ok": true
+    },
+    {
+      "name": "B: cota 1 (saldo 19)",
+      "ok": true
+    },
+    {
+      "name": "C: reprovado, derivado inativo",
+      "ok": true
+    },
+    {
+      "name": "C: cota 5 (saldo 14)",
+      "ok": true
+    },
+    {
+      "name": "B e C: registro do Juiz selado, aberto pelo operador e igual ao hash do recibo",
+      "ok": true
+    },
+    {
+      "name": "base revogado: o derivado aprovado deixa de valer em cascata e o base não volta",
+      "ok": true
+    }
+  ]
+}

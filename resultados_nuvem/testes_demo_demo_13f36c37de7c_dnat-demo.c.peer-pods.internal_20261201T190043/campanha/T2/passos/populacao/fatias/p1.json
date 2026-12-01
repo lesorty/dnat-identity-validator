@@ -1,0 +1,16 @@
+{
+ "fatia": 1,
+ "chaves": [
+  "tm2-h-arit-s1",
+  "tm2-c-abl-d12-a07"
+ ],
+ "modulo": "experiments.testes.populacao",
+ "argv": [
+  "--out",
+  "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T2/passos/populacao",
+  "--perfil",
+  "demo",
+  "--teste",
+  "T2"
+ ]
+}

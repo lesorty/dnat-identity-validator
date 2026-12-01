@@ -1,0 +1,38 @@
+{
+ "teste": "T10",
+ "nome": "O preço da identidade",
+ "perfil": "demo",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "execucoes": [
+  {
+   "inicio": "2026-12-01T19:00:32+00:00",
+   "host": "dnat-demo.c.peer-pods.internal",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "congelado": false,
+   "argv": [
+    "/home/steylor/dnat-identity-validator/tools/testes/t10_preco_identidade.py",
+    "--perfil",
+    "demo"
+   ]
+  }
+ ],
+ "passos": {
+  "t10": {
+   "estado": "ok",
+   "titulo": "Prova de trabalho por d, todos os núcleos, conferência, reuso e extrapolação",
+   "cmd": "GPU_RATE=${GPU_RATE:-$(cat $TESTE_DIR/passos/gpu-sha256/taxa.txt 2>/dev/null)}; cd smart-contract && node e2e/t10_preco_identidade.js --max 18 --reps 2 --out $PASSO_DIR/T10_preco_identidade ${GPU_RATE:+--gpu-rate $GPU_RATE}",
+   "inicio": "2026-12-01T19:00:32+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T10/logs/t10.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T10/passos/t10",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "codigo": 0,
+   "segundos": 10.1,
+   "fim": "2026-12-01T19:00:42+00:00",
+   "pico_rss_filhos_mb": 189.2,
+   "copiados": []
+  }
+ }
+}

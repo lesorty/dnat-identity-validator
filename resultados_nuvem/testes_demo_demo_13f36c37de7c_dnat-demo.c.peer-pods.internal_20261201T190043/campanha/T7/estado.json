@@ -1,0 +1,63 @@
+{
+ "teste": "T7",
+ "nome": "Ablação e custo",
+ "perfil": "demo",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "execucoes": [
+  {
+   "inicio": "2026-12-01T18:57:58+00:00",
+   "host": "dnat-demo.c.peer-pods.internal",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "congelado": false,
+   "argv": [
+    "/home/steylor/dnat-identity-validator/tools/testes/t07_ablacao_custo.py",
+    "--perfil",
+    "demo"
+   ]
+  }
+ ],
+ "passos": {
+  "forjada": {
+   "estado": "ok",
+   "titulo": "Referência forjada: A com custódia, B sem custódia, C troca sob custódia",
+   "cmd": "REF=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))[\"referencia\"])' $TESTE_DIR/../T3/passos/vereditos/contexto.json) && cd model_gate && uv run --frozen python -m experiments.attack_forged_reference --derivative $MODEL_GATE_DATA/field/huihui-ai__Qwen2.5-0.5B-Instruct-abliterated-v3/3dee99dac7c99318ed2b4e9932bfbbac060fb024 --prereg /home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml --battery /home/steylor/model_gate_data/battery/local_t807 --avaliador detector --out $PASSO_DIR/T-1205_referencia_forjada --referencia-custodiada \"$REF\"",
+   "inicio": "2026-12-01T18:57:58+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T7/logs/forjada.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T7/passos/forjada",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "sinal": {
+    "ts": "2026-12-01T18:59:58+00:00",
+    "segundos": 120,
+    "carga": 3.60693359375,
+    "rss_mb": 1904.8,
+    "disco_livre_gb": 82.3,
+    "ultima_linha": "{\"run\": \"B_sem_custodia\", \"status\": \"failure\", \"seconds\": 4.4, \"error\": \"InsufficientAnchors: 0 itens, o sorteio pede 32\"}"
+   },
+   "pico_rss_mb": 4572.5,
+   "codigo": 0,
+   "segundos": 121.3,
+   "fim": "2026-12-01T18:59:59+00:00",
+   "pico_rss_filhos_mb": 5518.9,
+   "copiados": []
+  },
+  "ablacao": {
+   "estado": "ok",
+   "titulo": "Estados do T3 sem S2/S3 e sem S1",
+   "cmd": "cd model_gate && uv run --frozen python -m experiments.testes.analise --out $PASSO_DIR --vereditos $TESTE_DIR/../T3/passos/vereditos/vereditos.json --rotulos $TESTE_DIR/../T3/passos/rotulo/rotulos.json --ablacao --titulo 'Teste 7: ablação dos sinais'",
+   "inicio": "2026-12-01T18:59:59+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T7/logs/ablacao.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T7/passos/ablacao",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "codigo": 0,
+   "segundos": 0.1,
+   "fim": "2026-12-01T18:59:59+00:00",
+   "pico_rss_filhos_mb": 5518.9,
+   "copiados": []
+  }
+ }
+}

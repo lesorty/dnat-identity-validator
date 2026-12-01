@@ -1,0 +1,29 @@
+
+##### 2026-12-01T19:00:43+00:00 · T11/t11 · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ E=$(python3 -I -c 'import json,sys
+try: e=json.load(open(sys.argv[1]))["e"]
+except Exception: e=0
+base=[0.005,0.01,0.02,0.05]
+print(",".join(map(str,sorted(set(base+([e] if 0<e<1 else []))))))' $TESTE_DIR/../T6/passos/atacante/atacante.json) && cd smart-contract && node e2e/t11_atacante_sybil.js --d 12 --e $E --t10 $TESTE_DIR/../T10/passos/t10/T10_preco_identidade.json --out $PASSO_DIR/T11_atacante_sybil
+[19:00:43] ERR T11: 10 identidades de atacante, d = 12
+[19:00:43] ERR   atacante 1: prova em 47 ms, 4 reprovados aceitos, depois 402
+[19:00:43] ERR   atacante 2: prova em 8 ms, 4 reprovados aceitos, depois 402
+[19:00:43] ERR   atacante 3: prova em 21 ms, 4 reprovados aceitos, depois 402
+[19:00:43] ERR   atacante 4: prova em 23 ms, 4 reprovados aceitos, depois 402
+[19:00:43] ERR   atacante 5: prova em 3 ms, 4 reprovados aceitos, depois 402
+[19:00:43] ERR   atacante 6: prova em 10 ms, 4 reprovados aceitos, depois 402
+[19:00:43] ERR   atacante 7: prova em 9 ms, 4 reprovados aceitos, depois 402
+[19:00:43] ERR   atacante 8: prova em 6 ms, 4 reprovados aceitos, depois 402
+[19:00:43] ERR   atacante 9: prova em 6 ms, 4 reprovados aceitos, depois 402
+[19:00:43] ERR   atacante 10: prova em 12 ms, 4 reprovados aceitos, depois 402
+[19:00:43] ERR T11: atacante só com inconclusivos: 8 tentativas
+[19:00:43] ERR T11: 2 usuários honestos
+[19:00:43] ERR   honesto 1: 16 aprovações, depois 402
+[19:00:43] ERR   honesto 2: 16 aprovações, depois 402
+[19:00:43]  ok     cada identidade de atacante aceita exatamente 4 reprovados e depois recebe 402
+[19:00:43]  ok     10 identidades dão 40 tentativas, nem uma a mais
+[19:00:43]  ok     só com inconclusivos, 8 tentativas e depois 402
+[19:00:43]  ok     o honesto faz 16 aprovações por identidade e depois recebe 402
+[19:00:43]  ok     os truques são recusados (prova reaproveitada, chave repetida, sem assinatura, repetição)
+[19:00:43]  ok     jobs que falham não gastam cota
+[19:00:43]  resultado: /home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T11/passos/t11/T11_atacante_sybil.{json,md}

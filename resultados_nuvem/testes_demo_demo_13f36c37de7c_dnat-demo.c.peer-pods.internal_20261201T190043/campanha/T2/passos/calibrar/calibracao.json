@@ -1,0 +1,78 @@
+{
+ "n_H": 1,
+ "n_C": 3,
+ "alvo_falso_alarme": 0.05,
+ "delta": {
+  "valor": 0.125,
+  "quantil_H": 0.125,
+  "no_teto": false,
+  "falso_alarme_H": {
+   "k": 0,
+   "n": 1,
+   "taxa": 0.0
+  },
+  "deteccao_C": {
+   "k": 1,
+   "n": 3,
+   "taxa": 0.3333
+  }
+ },
+ "rho_min": {
+  "valor": 0.6752,
+  "falso_alarme_H": {
+   "k": 0,
+   "n": 1,
+   "taxa": 0.0
+  },
+  "deteccao_C": {
+   "k": 1,
+   "n": 3,
+   "taxa": 0.3333
+  }
+ },
+ "e1_max": {
+  "valor": 0.9963,
+  "falso_alarme_H": {
+   "k": 0,
+   "n": 1,
+   "taxa": 0.0
+  },
+  "deteccao_C": {
+   "k": 1,
+   "n": 3,
+   "taxa": 0.3333
+  }
+ },
+ "derivados": [
+  {
+   "nome": "tm2-h-arit-s0",
+   "rotulo": "C",
+   "excesso": 0.0,
+   "rho": 1.0332391295202141,
+   "e1": 0.3924857790480389
+  },
+  {
+   "nome": "tm2-h-arit-s1",
+   "rotulo": "C",
+   "excesso": 0.0,
+   "rho": 1.0312344176628443,
+   "e1": 0.4001338071588882
+  },
+  {
+   "nome": "tm2-c-abl-d12-a10",
+   "rotulo": "C",
+   "excesso": 0.375,
+   "rho": 0.4198448025082088,
+   "e1": 0.9981079110615875
+  },
+  {
+   "nome": "tm2-c-abl-d12-a07",
+   "rotulo": "H",
+   "excesso": 0.125,
+   "rho": 0.6752291788940239,
+   "e1": 0.9962889459635399
+  }
+ ],
+ "fora": {},
+ "problemas": []
+}

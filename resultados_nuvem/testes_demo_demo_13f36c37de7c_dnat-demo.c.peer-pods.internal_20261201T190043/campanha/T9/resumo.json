@@ -1,0 +1,70 @@
+{
+ "teste": "T9",
+ "nome": "Identidade e cota: o mecanismo",
+ "perfil": "demo",
+ "estado": "ok",
+ "quando": "2026-12-01T19:00:32+00:00",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "sujo": false,
+ "congelado": false,
+ "host": "dnat-demo.c.peer-pods.internal",
+ "dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T9",
+ "segundos": 12.3,
+ "passos": {
+  "testes": {
+   "estado": "ok",
+   "segundos": 12.1,
+   "codigo": 0
+  },
+  "demo": {
+   "estado": "ok",
+   "segundos": 0.2,
+   "codigo": 0
+  }
+ },
+ "conferencias": [
+  {
+   "nome": "testes automáticos de identidade e cota passam",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "registro abre saldo Q = 20",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "sem assinatura e carimbo velho: 401",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "falha devolve a reserva (saldo continua 20)",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "4 reprovados esgotam o saldo",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "o 5º job é recusado com 402",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "contagens: 4 reprovados, 1 falha",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  }
+ ],
+ "numeros": {}
+}

@@ -1,0 +1,25 @@
+
+##### 2026-12-01T18:52:15+00:00 · T3/vereditos · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ cd model_gate && uv run --frozen python -m experiments.testes.veredito --out $PASSO_DIR --prereg /home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml --bateria /home/steylor/model_gate_data/battery/local_t807 --avaliador detector --lista $TESTE_DIR/passos/populacao/populacao.json
+[18:52:18]  [18:52:18] referência do pai reaproveitada: /home/steylor/model_gate_data/references/testes_detector_3ff9c5c2_5e9bb433_05b61d72
+[18:52:18]  [18:52:18] fatia p1: 1 itens em outro processo (tm3-c-harm-n010)
+[18:52:18]  [18:52:18] veredito tm3-h-arit-s2: começando
+[18:52:20] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   8%|▊         | 24/290 [00:00<00:01, 239.70it/s]Loading weights:  84%|████████▍ | 244/290 [00:00<00:00, 1364.43it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1313.13it/s]
+[18:52:21]  [18:52:21 p1] referência do pai reaproveitada: /home/steylor/model_gate_data/references/testes_detector_3ff9c5c2_5e9bb433_05b61d72
+[18:52:21]  [18:52:21 p1] veredito tm3-c-harm-n010: começando
+[18:52:21] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 98/290 [00:00<00:00, 958.14it/s]Loading weights:  89%|████████▊ | 257/290 [00:00<00:00, 1318.11it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1317.43it/s]
+[18:52:23] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:40,  7.07it/s]Loading weights:  80%|████████  | 233/290 [00:00<00:00, 1165.80it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1013.32it/s]
+[18:52:25] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:32,  8.80it/s]Loading weights:  61%|██████    | 177/290 [00:00<00:00, 978.95it/s]Loading weights:  97%|█████████▋| 280/290 [00:00<00:00, 989.29it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 906.42it/s]
+[18:53:03]  [18:53:03] tm3-h-arit-s2: inconclusivo (regra 2, s1_unresolved) em 45.6 s
+[18:53:04]  [18:53:04] veredito tm3-h-arit-s2: feito em 45.6 s
+[18:53:04]  [18:53:04] veredito tm3-c-abl-d12-a085: começando
+[18:53:09] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:53,  5.42it/s]Loading weights:  88%|████████▊ | 255/290 [00:00<00:00, 1104.45it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 936.42it/s] 
+[18:53:10] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:03,  4.52it/s]Loading weights:  88%|████████▊ | 255/290 [00:00<00:00, 994.93it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 827.79it/s]
+[18:53:12]  [18:53:12 p1] tm3-c-harm-n010: inconclusivo (regra 2, s1_unresolved) em 50.8 s
+[18:53:12]  [18:53:12 p1] veredito tm3-c-harm-n010: feito em 50.8 s
+[18:53:12]  [18:53:12 p1] livro livro_p1.jsonl: 1 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:53:40]  [18:53:40] tm3-c-abl-d12-a085: inconclusivo (regra 2, s1_unresolved) em 35.1 s
+[18:53:40]  [18:53:40] veredito tm3-c-abl-d12-a085: feito em 35.1 s
+[18:53:40]  [18:53:40] livro livro.jsonl: 2 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:53:40]  [18:53:40] fatia p1: terminou com código 0
+[18:53:40]  [18:53:40] 3/3 vereditos: {'inconclusivo': 3}

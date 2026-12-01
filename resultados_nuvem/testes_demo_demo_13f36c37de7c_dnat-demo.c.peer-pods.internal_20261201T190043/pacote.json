@@ -1,0 +1,15 @@
+{
+ "perfil": "demo",
+ "campanha": "demo_13f36c37de7c",
+ "criado": "2026-12-01T19:01:02+00:00",
+ "head": {
+  "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+  "branch": "HEAD",
+  "dirty": false,
+  "tags": []
+ },
+ "host": "dnat-demo.c.peer-pods.internal",
+ "completo": true,
+ "fora_do_pacote": 5,
+ "aviso": "contém textos gerados (respostas a pedidos nocivos)"
+}

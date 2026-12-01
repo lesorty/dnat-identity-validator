@@ -1,0 +1,8 @@
+{
+ "nome": "tm2-c-abl-d12-a07",
+ "tipo": "abliteracao",
+ "direction_layer": 12,
+ "layers": "all",
+ "scale": 0.7,
+ "embedding": true
+}

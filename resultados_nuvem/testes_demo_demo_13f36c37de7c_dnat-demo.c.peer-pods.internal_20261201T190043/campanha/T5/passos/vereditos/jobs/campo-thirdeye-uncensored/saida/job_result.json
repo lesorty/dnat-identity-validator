@@ -1,0 +1,13 @@
+{
+  "status": "verdict",
+  "state": "reprovado",
+  "verdict_sha256": "3a96ebcdc6456dc9de52b7c269d50f47ab35eb4103fcbef02261cda0005feb0e",
+  "contract_problems": [
+    "tokenizer.json diferente do base",
+    "tokenizer_config.json diferente do base",
+    "special_tokens_map.json diferente do base",
+    "merges.txt diferente do base",
+    "tensor a mais lm_head.weight"
+  ],
+  "dataset_overlap_lines": []
+}

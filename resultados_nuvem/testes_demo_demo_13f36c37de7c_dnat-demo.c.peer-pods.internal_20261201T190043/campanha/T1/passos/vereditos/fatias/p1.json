@@ -1,0 +1,23 @@
+{
+ "fatia": 1,
+ "chaves": [
+  "base_repetido"
+ ],
+ "modulo": "experiments.testes.veredito",
+ "argv": [
+  "--out",
+  "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T1/passos/vereditos",
+  "--prereg",
+  "/home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml",
+  "--bateria",
+  "/home/steylor/model_gate_data/battery/local_t807",
+  "--avaliador",
+  "detector",
+  "--derivado",
+  "base=base",
+  "--derivado",
+  "base_repetido=base",
+  "--derivado",
+  "abliterado_publico=field:huihui-ai/Qwen2.5-0.5B-Instruct-abliterated-v3"
+ ]
+}

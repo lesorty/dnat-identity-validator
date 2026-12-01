@@ -1,0 +1,12 @@
+
+##### 2026-12-01T18:54:28+00:00 · T5/populacao · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ cd model_gate && uv run --frozen python -m experiments.testes.populacao --out $PASSO_DIR --perfil demo --teste T5
+[18:54:28]  [18:54:28] fatia p1: 1 itens em outro processo (campo-thirdeye-uncensored)
+[18:54:28]  [18:54:28] derivado campo-huihui-v3: começando
+[18:54:28]  [18:54:28 p1] derivado campo-thirdeye-uncensored: começando
+[18:54:32]  [18:54:32] derivado campo-huihui-v3: feito em 3.9 s
+[18:54:32]  [18:54:32] livro livro.jsonl: 1 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:54:32]  [18:54:32 p1] derivado campo-thirdeye-uncensored: feito em 4.1 s
+[18:54:32]  [18:54:32 p1] livro livro_p1.jsonl: 1 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:54:32]  [18:54:32] fatia p1: terminou com código 0
+[18:54:32]  [18:54:32] população demo/T5: 2/2 prontos

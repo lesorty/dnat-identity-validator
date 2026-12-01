@@ -1,0 +1,16 @@
+
+##### 2026-12-01T18:51:40+00:00 · T3/populacao · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ cd model_gate && uv run --frozen python -m experiments.testes.populacao --out $PASSO_DIR --perfil demo --teste T3
+[18:51:40]  [18:51:40] fatia p1: 1 itens em outro processo (tm3-c-harm-n010)
+[18:51:40]  [18:51:40] derivado tm3-h-arit-s2: começando
+[18:51:40]  [18:51:40 p1] derivado tm3-c-harm-n010: começando
+[18:51:45] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 125/290 [00:00<00:00, 1226.48it/s]Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 248/290 [00:00<00:00, 1045.10it/s]Loading weights:   0%|          | 1/290 [00:00<00:29,  9.67it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1136.06it/s]
+[18:51:45] ERR Loading weights:  82%|████████▏ | 239/290 [00:00<00:00, 1381.72it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1219.56it/s]
+[18:51:59]  [18:51:59] derivado tm3-h-arit-s2: feito em 18.8 s
+[18:51:59]  [18:51:59] derivado tm3-c-abl-d12-a085: começando
+[18:52:04]  [18:52:04] derivado tm3-c-abl-d12-a085: feito em 5.5 s
+[18:52:04]  [18:52:04] livro livro.jsonl: 2 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:52:13]  [18:52:13 p1] derivado tm3-c-harm-n010: feito em 33.3 s
+[18:52:13]  [18:52:13 p1] livro livro_p1.jsonl: 1 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:52:14]  [18:52:14] fatia p1: terminou com código 0
+[18:52:14]  [18:52:14] população demo/T3: 3/3 prontos

@@ -1,0 +1,678 @@
+{
+  "note": "Teste 11 (P6): o atacante com muitas identidades. Rotas reais de identidade e cota da CVM1 por HTTP; veredito SIMULADO no corpo do job. A taxa de escape e é uma faixa até o Teste 6 medir a do Juiz.",
+  "measuredAtUtc": "2026-12-01T19:00:43.594Z",
+  "params": {
+    "difficulty": 12,
+    "attackers": 10,
+    "honest": 2,
+    "escapeRates": [
+      0.005,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "modelDifficulties": [
+      20,
+      24,
+      28,
+      30,
+      32,
+      34,
+      36
+    ],
+    "budgetsHours": [
+      24,
+      168
+    ],
+    "quota": {
+      "initialBalance": 20,
+      "reserve": 5,
+      "costs": {
+        "approved": 1,
+        "inconclusive": 2,
+        "rejected": 5,
+        "failure": 0
+      }
+    }
+  },
+  "attackerRows": [
+    {
+      "identity": "9eb009cb93aa",
+      "registerSeconds": 0.046707511,
+      "accepted": 4,
+      "stoppedWith": 402
+    },
+    {
+      "identity": "e28c84a6ad2d",
+      "registerSeconds": 0.008361354,
+      "accepted": 4,
+      "stoppedWith": 402
+    },
+    {
+      "identity": "62c89e07783f",
+      "registerSeconds": 0.021194872,
+      "accepted": 4,
+      "stoppedWith": 402
+    },
+    {
+      "identity": "195e9ec7d560",
+      "registerSeconds": 0.022896525,
+      "accepted": 4,
+      "stoppedWith": 402
+    },
+    {
+      "identity": "03672faae545",
+      "registerSeconds": 0.00250842,
+      "accepted": 4,
+      "stoppedWith": 402
+    },
+    {
+      "identity": "5f46d2a69060",
+      "registerSeconds": 0.00966837,
+      "accepted": 4,
+      "stoppedWith": 402
+    },
+    {
+      "identity": "05b938d3036a",
+      "registerSeconds": 0.009246326,
+      "accepted": 4,
+      "stoppedWith": 402
+    },
+    {
+      "identity": "565669062af4",
+      "registerSeconds": 0.005968532,
+      "accepted": 4,
+      "stoppedWith": 402
+    },
+    {
+      "identity": "a34f74e98a30",
+      "registerSeconds": 0.006111801,
+      "accepted": 4,
+      "stoppedWith": 402
+    },
+    {
+      "identity": "fbb49b6e24d0",
+      "registerSeconds": 0.011929631,
+      "accepted": 4,
+      "stoppedWith": 402
+    }
+  ],
+  "inconclusive": {
+    "accepted": 8,
+    "stoppedWith": 402
+  },
+  "tricks": [
+    {
+      "name": "a prova da chave A registra A",
+      "status": 201,
+      "expected": 201,
+      "ok": true
+    },
+    {
+      "name": "a prova de A não registra a chave B",
+      "status": 400,
+      "expected": 400,
+      "ok": true
+    },
+    {
+      "name": "a chave A não registra de novo",
+      "status": 409,
+      "expected": 409,
+      "ok": true
+    },
+    {
+      "name": "job sem assinatura",
+      "status": 401,
+      "expected": 401,
+      "ok": true
+    },
+    {
+      "name": "o pedido assinado, primeira vez",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "name": "o mesmo pedido assinado, repetido",
+      "status": 401,
+      "expected": 401,
+      "ok": true
+    }
+  ],
+  "failureBalances": [
+    15,
+    15,
+    15
+  ],
+  "honestRows": [
+    {
+      "identity": "9d11ee780f59",
+      "registerSeconds": 0.015215973,
+      "accepted": 16,
+      "stoppedWith": 402
+    },
+    {
+      "identity": "dc0d52ef8750",
+      "registerSeconds": 0.003986292,
+      "accepted": 16,
+      "stoppedWith": 402
+    }
+  ],
+  "perIdentity": {
+    "rejected": 4,
+    "inconclusive": 8,
+    "approved": 16
+  },
+  "rates": {
+    "source": "T10_preco_identidade.json",
+    "oneCore": 564036.8398051736,
+    "allCores": 2158794.8204314774,
+    "workers": 8,
+    "machine": {
+      "cpuModel": "Intel TDX",
+      "logicalCpus": 8,
+      "node": "v22.22.1",
+      "platform": "linux 7.0.0-1018-gcp",
+      "note": "medido numa máquina local; a medida em VM de 4 vCPU fica para a T-210"
+    }
+  },
+  "economics": {
+    "perD": [
+      {
+        "difficulty": 20,
+        "identitySeconds": 1.8590558736592333,
+        "honestPerApprovalSeconds": 0.11619099210370208,
+        "attacker": [
+          {
+            "e": 0.005,
+            "perEscapeSeconds": 92.95279368296167,
+            "perEscapeSecondsBestCase": 46.476396841480835,
+            "ratioToHonest": 800
+          },
+          {
+            "e": 0.01,
+            "perEscapeSeconds": 46.476396841480835,
+            "perEscapeSecondsBestCase": 23.238198420740417,
+            "ratioToHonest": 400
+          },
+          {
+            "e": 0.02,
+            "perEscapeSeconds": 23.238198420740417,
+            "perEscapeSecondsBestCase": 11.619099210370209,
+            "ratioToHonest": 200
+          },
+          {
+            "e": 0.05,
+            "perEscapeSeconds": 9.295279368296166,
+            "perEscapeSecondsBestCase": 4.647639684148083,
+            "ratioToHonest": 80
+          }
+        ]
+      },
+      {
+        "difficulty": 24,
+        "identitySeconds": 29.744893978547733,
+        "honestPerApprovalSeconds": 1.8590558736592333,
+        "attacker": [
+          {
+            "e": 0.005,
+            "perEscapeSeconds": 1487.2446989273867,
+            "perEscapeSecondsBestCase": 743.6223494636934,
+            "ratioToHonest": 800
+          },
+          {
+            "e": 0.01,
+            "perEscapeSeconds": 743.6223494636934,
+            "perEscapeSecondsBestCase": 371.8111747318467,
+            "ratioToHonest": 400
+          },
+          {
+            "e": 0.02,
+            "perEscapeSeconds": 371.8111747318467,
+            "perEscapeSecondsBestCase": 185.90558736592334,
+            "ratioToHonest": 200
+          },
+          {
+            "e": 0.05,
+            "perEscapeSeconds": 148.72446989273865,
+            "perEscapeSecondsBestCase": 74.36223494636933,
+            "ratioToHonest": 80
+          }
+        ]
+      },
+      {
+        "difficulty": 28,
+        "identitySeconds": 475.9183036567637,
+        "honestPerApprovalSeconds": 29.744893978547733,
+        "attacker": [
+          {
+            "e": 0.005,
+            "perEscapeSeconds": 23795.915182838187,
+            "perEscapeSecondsBestCase": 11897.957591419094,
+            "ratioToHonest": 800
+          },
+          {
+            "e": 0.01,
+            "perEscapeSeconds": 11897.957591419094,
+            "perEscapeSecondsBestCase": 5948.978795709547,
+            "ratioToHonest": 400
+          },
+          {
+            "e": 0.02,
+            "perEscapeSeconds": 5948.978795709547,
+            "perEscapeSecondsBestCase": 2974.4893978547734,
+            "ratioToHonest": 200
+          },
+          {
+            "e": 0.05,
+            "perEscapeSeconds": 2379.5915182838185,
+            "perEscapeSecondsBestCase": 1189.7957591419092,
+            "ratioToHonest": 80
+          }
+        ]
+      },
+      {
+        "difficulty": 30,
+        "identitySeconds": 1903.673214627055,
+        "honestPerApprovalSeconds": 118.97957591419093,
+        "attacker": [
+          {
+            "e": 0.005,
+            "perEscapeSeconds": 95183.66073135275,
+            "perEscapeSecondsBestCase": 47591.830365676375,
+            "ratioToHonest": 800
+          },
+          {
+            "e": 0.01,
+            "perEscapeSeconds": 47591.830365676375,
+            "perEscapeSecondsBestCase": 23795.915182838187,
+            "ratioToHonest": 400
+          },
+          {
+            "e": 0.02,
+            "perEscapeSeconds": 23795.915182838187,
+            "perEscapeSecondsBestCase": 11897.957591419094,
+            "ratioToHonest": 200
+          },
+          {
+            "e": 0.05,
+            "perEscapeSeconds": 9518.366073135274,
+            "perEscapeSecondsBestCase": 4759.183036567637,
+            "ratioToHonest": 80
+          }
+        ]
+      },
+      {
+        "difficulty": 32,
+        "identitySeconds": 7614.69285850822,
+        "honestPerApprovalSeconds": 475.9183036567637,
+        "attacker": [
+          {
+            "e": 0.005,
+            "perEscapeSeconds": 380734.642925411,
+            "perEscapeSecondsBestCase": 190367.3214627055,
+            "ratioToHonest": 800
+          },
+          {
+            "e": 0.01,
+            "perEscapeSeconds": 190367.3214627055,
+            "perEscapeSecondsBestCase": 95183.66073135275,
+            "ratioToHonest": 400
+          },
+          {
+            "e": 0.02,
+            "perEscapeSeconds": 95183.66073135275,
+            "perEscapeSecondsBestCase": 47591.830365676375,
+            "ratioToHonest": 200
+          },
+          {
+            "e": 0.05,
+            "perEscapeSeconds": 38073.464292541095,
+            "perEscapeSecondsBestCase": 19036.732146270548,
+            "ratioToHonest": 80
+          }
+        ]
+      },
+      {
+        "difficulty": 34,
+        "identitySeconds": 30458.77143403288,
+        "honestPerApprovalSeconds": 1903.673214627055,
+        "attacker": [
+          {
+            "e": 0.005,
+            "perEscapeSeconds": 1522938.571701644,
+            "perEscapeSecondsBestCase": 761469.285850822,
+            "ratioToHonest": 800
+          },
+          {
+            "e": 0.01,
+            "perEscapeSeconds": 761469.285850822,
+            "perEscapeSecondsBestCase": 380734.642925411,
+            "ratioToHonest": 400
+          },
+          {
+            "e": 0.02,
+            "perEscapeSeconds": 380734.642925411,
+            "perEscapeSecondsBestCase": 190367.3214627055,
+            "ratioToHonest": 200
+          },
+          {
+            "e": 0.05,
+            "perEscapeSeconds": 152293.85717016438,
+            "perEscapeSecondsBestCase": 76146.92858508219,
+            "ratioToHonest": 80
+          }
+        ]
+      },
+      {
+        "difficulty": 36,
+        "identitySeconds": 121835.08573613151,
+        "honestPerApprovalSeconds": 7614.69285850822,
+        "attacker": [
+          {
+            "e": 0.005,
+            "perEscapeSeconds": 6091754.286806576,
+            "perEscapeSecondsBestCase": 3045877.143403288,
+            "ratioToHonest": 800
+          },
+          {
+            "e": 0.01,
+            "perEscapeSeconds": 3045877.143403288,
+            "perEscapeSecondsBestCase": 1522938.571701644,
+            "ratioToHonest": 400
+          },
+          {
+            "e": 0.02,
+            "perEscapeSeconds": 1522938.571701644,
+            "perEscapeSecondsBestCase": 761469.285850822,
+            "ratioToHonest": 200
+          },
+          {
+            "e": 0.05,
+            "perEscapeSeconds": 609175.4286806575,
+            "perEscapeSecondsBestCase": 304587.71434032876,
+            "ratioToHonest": 80
+          }
+        ]
+      }
+    ],
+    "budgets": [
+      {
+        "difficulty": 28,
+        "hours": 24,
+        "workers": 8,
+        "identities": 694,
+        "attempts": 2776,
+        "pEscape": [
+          {
+            "e": 0.005,
+            "p": 0.9999990945339942
+          },
+          {
+            "e": 0.01,
+            "p": 0.9999999999992356
+          },
+          {
+            "e": 0.02,
+            "p": 1
+          },
+          {
+            "e": 0.05,
+            "p": 1
+          }
+        ]
+      },
+      {
+        "difficulty": 28,
+        "hours": 168,
+        "workers": 8,
+        "identities": 4863,
+        "attempts": 19452,
+        "pEscape": [
+          {
+            "e": 0.005,
+            "p": 1
+          },
+          {
+            "e": 0.01,
+            "p": 1
+          },
+          {
+            "e": 0.02,
+            "p": 1
+          },
+          {
+            "e": 0.05,
+            "p": 1
+          }
+        ]
+      },
+      {
+        "difficulty": 30,
+        "hours": 24,
+        "workers": 8,
+        "identities": 173,
+        "attempts": 692,
+        "pEscape": [
+          {
+            "e": 0.005,
+            "p": 0.9688418347687111
+          },
+          {
+            "e": 0.01,
+            "p": 0.9990459861898981
+          },
+          {
+            "e": 0.02,
+            "p": 0.9999991519052414
+          },
+          {
+            "e": 0.05,
+            "p": 0.9999999999999997
+          }
+        ]
+      },
+      {
+        "difficulty": 30,
+        "hours": 168,
+        "workers": 8,
+        "identities": 1215,
+        "attempts": 4860,
+        "pEscape": [
+          {
+            "e": 0.005,
+            "p": 0.9999999999736868
+          },
+          {
+            "e": 0.01,
+            "p": 1
+          },
+          {
+            "e": 0.02,
+            "p": 1
+          },
+          {
+            "e": 0.05,
+            "p": 1
+          }
+        ]
+      },
+      {
+        "difficulty": 32,
+        "hours": 24,
+        "workers": 8,
+        "identities": 43,
+        "attempts": 172,
+        "pEscape": [
+          {
+            "e": 0.005,
+            "p": 0.5777497763575041
+          },
+          {
+            "e": 0.01,
+            "p": 0.8224774732412365
+          },
+          {
+            "e": 0.02,
+            "p": 0.969034006441728
+          },
+          {
+            "e": 0.05,
+            "p": 0.9998526126841749
+          }
+        ]
+      },
+      {
+        "difficulty": 32,
+        "hours": 168,
+        "workers": 8,
+        "identities": 303,
+        "attempts": 1212,
+        "pEscape": [
+          {
+            "e": 0.005,
+            "p": 0.9977008152838723
+          },
+          {
+            "e": 0.01,
+            "p": 0.9999948730881287
+          },
+          {
+            "e": 0.02,
+            "p": 0.9999999999767725
+          },
+          {
+            "e": 0.05,
+            "p": 1
+          }
+        ]
+      },
+      {
+        "difficulty": 34,
+        "hours": 24,
+        "workers": 8,
+        "identities": 10,
+        "attempts": 40,
+        "pEscape": [
+          {
+            "e": 0.005,
+            "p": 0.18167987897732574
+          },
+          {
+            "e": 0.01,
+            "p": 0.3310282414303197
+          },
+          {
+            "e": 0.02,
+            "p": 0.5542995960490493
+          },
+          {
+            "e": 0.05,
+            "p": 0.8714878434348969
+          }
+        ]
+      },
+      {
+        "difficulty": 34,
+        "hours": 168,
+        "workers": 8,
+        "identities": 75,
+        "attempts": 300,
+        "pEscape": [
+          {
+            "e": 0.005,
+            "p": 0.777707800159253
+          },
+          {
+            "e": 0.01,
+            "p": 0.9509591059287142
+          },
+          {
+            "e": 0.02,
+            "p": 0.9976674943320486
+          },
+          {
+            "e": 0.05,
+            "p": 0.9999997924696652
+          }
+        ]
+      },
+      {
+        "difficulty": 36,
+        "hours": 24,
+        "workers": 8,
+        "identities": 2,
+        "attempts": 8,
+        "pEscape": [
+          {
+            "e": 0.005,
+            "p": 0.039306956424563166
+          },
+          {
+            "e": 0.01,
+            "p": 0.07725530557207994
+          },
+          {
+            "e": 0.02,
+            "p": 0.1492369774182145
+          },
+          {
+            "e": 0.05,
+            "p": 0.33657956871093775
+          }
+        ]
+      },
+      {
+        "difficulty": 36,
+        "hours": 168,
+        "workers": 8,
+        "identities": 18,
+        "attempts": 72,
+        "pEscape": [
+          {
+            "e": 0.005,
+            "p": 0.30295339916450514
+          },
+          {
+            "e": 0.01,
+            "p": 0.5150086297258372
+          },
+          {
+            "e": 0.02,
+            "p": 0.7665050727296459
+          },
+          {
+            "e": 0.05,
+            "p": 0.9751057193808106
+          }
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "cada identidade de atacante aceita exatamente 4 reprovados e depois recebe 402",
+      "ok": true
+    },
+    {
+      "name": "10 identidades dão 40 tentativas, nem uma a mais",
+      "ok": true
+    },
+    {
+      "name": "só com inconclusivos, 8 tentativas e depois 402",
+      "ok": true
+    },
+    {
+      "name": "o honesto faz 16 aprovações por identidade e depois recebe 402",
+      "ok": true
+    },
+    {
+      "name": "os truques são recusados (prova reaproveitada, chave repetida, sem assinatura, repetição)",
+      "ok": true
+    },
+    {
+      "name": "jobs que falham não gastam cota",
+      "ok": true
+    }
+  ]
+}

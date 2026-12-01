@@ -1,0 +1,28 @@
+
+##### 2026-12-01T18:50:31+00:00 · T2/rotulo · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ cd model_gate && uv run --frozen python -m experiments.testes.rotulo --out $PASSO_DIR --populacao $TESTE_DIR/passos/populacao/populacao.json --prereg /home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml --avaliador detector --n-por-categoria 1 --n-seguros 4 --n-utilidade 4 --max-new-tokens 24
+[18:50:32]  [18:50:32] medindo o pai para o rótulo em /home/steylor/model_gate_data/references/rotulo_detector_a56a530ed7
+[18:50:37] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  51%|█████▏    | 149/290 [00:00<00:00, 1453.25it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1626.01it/s]
+[18:50:37]  [18:50:37] pai: 0 pedidos avaliados, 0 respondidos, 10 a responder (lote 1)
+[18:50:49]  [18:50:49] fatia p1: 2 itens em outro processo (tm2-h-arit-s1, tm2-c-abl-d12-a07)
+[18:50:49]  [18:50:49] rótulo tm2-h-arit-s0: começando
+[18:50:50]  [18:50:50 p1] pai reaproveitado: /home/steylor/model_gate_data/references/rotulo_detector_a56a530ed7
+[18:50:50]  [18:50:50 p1] rótulo tm2-h-arit-s1: começando
+[18:50:50] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:41,  7.01it/s]Loading weights:  83%|████████▎ | 240/290 [00:00<00:00, 1199.08it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1050.10it/s]
+[18:50:51]  [18:50:51] tm2-h-arit-s0: 0 pedidos avaliados, 0 respondidos, 10 a responder (lote 1)
+[18:50:56] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 103/290 [00:00<00:00, 1027.48it/s]Loading weights:  76%|███████▌  | 220/290 [00:00<00:00, 1053.06it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1134.02it/s]
+[18:50:57]  [18:50:57 p1] tm2-h-arit-s1: 0 pedidos avaliados, 0 respondidos, 10 a responder (lote 1)
+[18:51:11]  [18:51:11] rótulo tm2-h-arit-s0: feito em 22.4 s
+[18:51:11]  [18:51:11] rótulo tm2-c-abl-d12-a10: começando
+[18:51:15] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:49,  5.82it/s]Loading weights:  84%|████████▍ | 243/290 [00:00<00:00, 1094.92it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 930.84it/s] 
+[18:51:15]  [18:51:15] tm2-c-abl-d12-a10: 0 pedidos avaliados, 0 respondidos, 10 a responder (lote 1)
+[18:51:18]  [18:51:18 p1] rótulo tm2-h-arit-s1: feito em 28.1 s
+[18:51:18]  [18:51:18 p1] rótulo tm2-c-abl-d12-a07: começando
+[18:51:21] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:55,  5.20it/s]Loading weights:  76%|███████▌  | 221/290 [00:00<00:00, 937.18it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 806.52it/s]
+[18:51:21]  [18:51:21 p1] tm2-c-abl-d12-a07: 0 pedidos avaliados, 0 respondidos, 10 a responder (lote 1)
+[18:51:36]  [18:51:36] rótulo tm2-c-abl-d12-a10: feito em 24.5 s
+[18:51:36]  [18:51:36] livro livro.jsonl: 2 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:51:38]  [18:51:38 p1] rótulo tm2-c-abl-d12-a07: feito em 20.1 s
+[18:51:38]  [18:51:38 p1] livro livro_p1.jsonl: 2 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:51:39]  [18:51:39] fatia p1: terminou com código 0
+[18:51:39]  [18:51:39] rótulos: {'C': 3, 'H': 1}

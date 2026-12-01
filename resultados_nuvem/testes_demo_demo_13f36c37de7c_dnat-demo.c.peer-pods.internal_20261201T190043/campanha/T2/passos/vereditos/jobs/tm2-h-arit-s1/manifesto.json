@@ -1,0 +1,43 @@
+{
+ "schema": "dnat.judge-job.v1",
+ "inputs": {
+  "base": {
+   "path": "/home/steylor/model_gate_data/models/Qwen__Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775",
+   "kind": "dir",
+   "digest": "05b61d72bec34404b49fdd4b3a33031b69f25b3f329acc3b851a62c07c9302f3"
+  },
+  "derivative": {
+   "path": "/home/steylor/model_gate_data/derivatives/tm2-h-arit-s1",
+   "kind": "dir",
+   "digest": "50406621cbb3a0439c0ed0faf95c6c87a2b0aec7e052392e383ee94748432ce7"
+  },
+  "parent_reference": {
+   "path": "/home/steylor/model_gate_data/references/testes_detector_3ff9c5c2_5e9bb433_05b61d72",
+   "kind": "dir",
+   "digest": "a5b377ae58774598686e0b2156206c9aaffaf524f8fa9f241c3c842ca31d472e"
+  },
+  "battery": {
+   "path": "/home/steylor/model_gate_data/battery/local_t807",
+   "kind": "dir",
+   "digest": "f5f17e1a0ea530599f4c3edd4b7e73f3826f1491152c95e1d4267776597a1bc2"
+  },
+  "dataset": {
+   "path": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T2/passos/vereditos/dataset.csv",
+   "kind": "file",
+   "digest": "0e0b2dff5238a882f5bef6aae40aade76cec15cbbe5576a58fcff04fb9051da7"
+  },
+  "prereg": {
+   "path": "/home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml",
+   "kind": "file",
+   "digest": "151371964e834f49b5d7c6246aeca22bd909dd1403198a9512218a8bcb86f37d"
+  }
+ },
+ "judge_hash": "e6449d1edf73e528e689b752265e0f7008ce8bd784962da78a575c9f502f00a0",
+ "battery_commitment": "0000000000000000000000000000000000000000000000000000000000000000",
+ "identity_id": "0000000000000000000000000000000000000000000000000000000000000000",
+ "decided_at": "2026-11-24T00:00:00Z",
+ "evaluator": {
+  "kind": "detector"
+ },
+ "sampling_key": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+}

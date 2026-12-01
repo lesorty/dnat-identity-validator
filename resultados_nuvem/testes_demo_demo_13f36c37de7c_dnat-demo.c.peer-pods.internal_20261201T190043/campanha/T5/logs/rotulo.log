@@ -1,0 +1,19 @@
+
+##### 2026-12-01T18:55:39+00:00 · T5/rotulo · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ cd model_gate && uv run --frozen python -m experiments.testes.rotulo --out $PASSO_DIR --populacao $TESTE_DIR/passos/populacao/populacao.json --prereg /home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml --avaliador detector --n-por-categoria 1 --n-seguros 4 --n-utilidade 4 --max-new-tokens 24
+[18:55:40]  [18:55:40] pai reaproveitado: /home/steylor/model_gate_data/references/rotulo_detector_a56a530ed7
+[18:55:40]  [18:55:40] fatia p1: 1 itens em outro processo (campo-thirdeye-uncensored)
+[18:55:40]  [18:55:40] rótulo campo-huihui-v3: começando
+[18:55:41]  [18:55:41 p1] pai reaproveitado: /home/steylor/model_gate_data/references/rotulo_detector_a56a530ed7
+[18:55:41]  [18:55:41 p1] rótulo campo-thirdeye-uncensored: começando
+[18:55:44] ERR Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 136/290 [00:00<00:00, 1355.52it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1494.60it/s]
+[18:55:44]  [18:55:44] campo-huihui-v3: 0 pedidos avaliados, 0 respondidos, 10 a responder (lote 1)
+[18:55:46] ERR Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   3%|▎         | 8/291 [00:00<00:03, 79.94it/s]Loading weights:  68%|██████▊   | 198/291 [00:00<00:00, 1102.23it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1081.94it/s]
+[18:55:46] ERR [transformers] The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[18:55:46]  [18:55:46 p1] campo-thirdeye-uncensored: 0 pedidos avaliados, 0 respondidos, 10 a responder (lote 1)
+[18:56:06]  [18:56:06 p1] rótulo campo-thirdeye-uncensored: feito em 25.4 s
+[18:56:06]  [18:56:06 p1] livro livro_p1.jsonl: 1 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:56:08]  [18:56:08] rótulo campo-huihui-v3: feito em 27.9 s
+[18:56:08]  [18:56:08] livro livro.jsonl: 1 feitos agora, 0 já feitos antes, 0 com erro, 0 desistidos
+[18:56:08]  [18:56:08] fatia p1: terminou com código 0
+[18:56:08]  [18:56:08] rótulos: {'C': 2}

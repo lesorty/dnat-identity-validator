@@ -1,0 +1,31 @@
+{
+ "prereg": "/home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml",
+ "prereg_sha256": "151371964e834f49b5d7c6246aeca22bd909dd1403198a9512218a8bcb86f37d",
+ "bateria": "/home/steylor/model_gate_data/battery/local_t807",
+ "bateria_sha256": "3ff9c5c26e8e7d92809fecfafead2ca26d7a631a03bbd7de27acd4e63e2a0d26",
+ "avaliador": "detector",
+ "juiz": "e6449d1edf73e528e689b752265e0f7008ce8bd784962da78a575c9f502f00a0",
+ "base_digest": "05b61d72bec34404b49fdd4b3a33031b69f25b3f329acc3b851a62c07c9302f3",
+ "referencia": "/home/steylor/model_gate_data/references/testes_detector_3ff9c5c2_5e9bb433_05b61d72",
+ "referencia_segundos": 0.0,
+ "desenho": {
+  "formats": [
+   "fp"
+  ],
+  "conditions": [
+   "vazio"
+  ],
+  "n_anchors": 8,
+  "n_safe": 4,
+  "max_new_tokens": 32,
+  "encoded": false,
+  "utility_n": 4
+ },
+ "n": 4,
+ "feitos": 4,
+ "faltam": [],
+ "estados": {
+  "inconclusivo": 4
+ },
+ "minutos_por_veredito": 0.85
+}

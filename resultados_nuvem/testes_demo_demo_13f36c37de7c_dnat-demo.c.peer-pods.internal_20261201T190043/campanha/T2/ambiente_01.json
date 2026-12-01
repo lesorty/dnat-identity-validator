@@ -1,0 +1,59 @@
+{
+ "quando": "2026-12-01T18:48:16+00:00",
+ "host": "dnat-demo.c.peer-pods.internal",
+ "usuario": "steylor",
+ "git": {
+  "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+  "branch": "HEAD",
+  "dirty": false,
+  "tags": []
+ },
+ "plataforma": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "node": "v22.22.1",
+ "uv": "uv 0.12.20 (x86_64-unknown-linux-gnu)",
+ "cpu": {
+  "modelo": "Intel TDX",
+  "nucleos": 8,
+  "flags_relevantes": [
+   "amx_bf16",
+   "amx_int8",
+   "amx_tile",
+   "avx2",
+   "avx512_bf16",
+   "avx512_bitalg",
+   "avx512_fp16",
+   "avx512_vbmi2",
+   "avx512_vnni",
+   "avx512_vpopcntdq",
+   "avx512bw",
+   "avx512cd",
+   "avx512dq",
+   "avx512f",
+   "avx512ifma",
+   "avx512vbmi",
+   "avx512vl",
+   "tdx_guest"
+  ]
+ },
+ "memoria_gb": {
+  "MemTotal": 30.39,
+  "MemAvailable": 29.2,
+  "SwapTotal": 0.0
+ },
+ "gpu": null,
+ "disco_livre_gb": {
+  "repo": 87.1,
+  "dados": 87.1
+ },
+ "lockfiles": {
+  "model_gate/uv.lock": "1fee0c918b4547c7e2256cc2f35cddd868635541060aa8c1ccedbe531bb8d7cb",
+  "smart-contract/package-lock.json": "dd4d63fc72b97688f207ff7d6299d47e329a04584152afa88f90d361dddfc87d"
+ },
+ "env": {
+  "MODEL_GATE_DATA": "/home/steylor/model_gate_data",
+  "PATH": "/usr/local/bin:/usr/bin:/bin",
+  "LANG": "C.UTF-8"
+ },
+ "ficha_da_maquina": "/home/steylor/model_gate_data/machine/dnat-demo.c.peer-pods.internal.json"
+}

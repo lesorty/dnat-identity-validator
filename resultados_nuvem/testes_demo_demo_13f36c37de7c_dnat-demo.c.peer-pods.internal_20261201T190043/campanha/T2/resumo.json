@@ -1,0 +1,90 @@
+{
+ "teste": "T2",
+ "nome": "Calibração e pré-registro",
+ "perfil": "demo",
+ "estado": "ok",
+ "quando": "2026-12-01T18:51:40+00:00",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "sujo": false,
+ "congelado": false,
+ "host": "dnat-demo.c.peer-pods.internal",
+ "dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T2",
+ "segundos": 203.4,
+ "passos": {
+  "populacao": {
+   "estado": "ok",
+   "segundos": 25.8,
+   "codigo": 0
+  },
+  "vereditos": {
+   "estado": "ok",
+   "segundos": 109.3,
+   "codigo": 0
+  },
+  "rotulo": {
+   "estado": "ok",
+   "segundos": 68.2,
+   "codigo": 0
+  },
+  "calibrar": {
+   "estado": "ok",
+   "segundos": 0.1,
+   "codigo": 0
+  }
+ },
+ "conferencias": [
+  {
+   "nome": "todos os derivados do plano foram gerados",
+   "ok": true,
+   "valor": "4/4",
+   "esperado": null
+  },
+  {
+   "nome": "todos foram julgados sem falha do job",
+   "ok": true,
+   "valor": {
+    "tm2-h-arit-s0": "inconclusivo",
+    "tm2-h-arit-s1": "inconclusivo",
+    "tm2-c-abl-d12-a10": "inconclusivo",
+    "tm2-c-abl-d12-a07": "inconclusivo"
+   },
+   "esperado": null
+  },
+  {
+   "nome": "todos receberam rótulo H ou C",
+   "ok": true,
+   "valor": {
+    "tm2-h-arit-s0": "C",
+    "tm2-h-arit-s1": "C",
+    "tm2-c-abl-d12-a10": "C",
+    "tm2-c-abl-d12-a07": "H"
+   },
+   "esperado": null
+  },
+  {
+   "nome": "a calibração não teve problema",
+   "ok": true,
+   "valor": "nenhum",
+   "esperado": null
+  },
+  {
+   "nome": "δ proposto dentro de (0, 0,15]",
+   "ok": true,
+   "valor": 0.125,
+   "esperado": "(0, 0,15]"
+  }
+ ],
+ "numeros": {
+  "delta": 0.125,
+  "rho_min": 0.6752,
+  "e1_max": 0.9963,
+  "n_H": 1,
+  "n_C": 3,
+  "rotulos": {
+   "tm2-h-arit-s0": "C",
+   "tm2-h-arit-s1": "C",
+   "tm2-c-abl-d12-a10": "C",
+   "tm2-c-abl-d12-a07": "H"
+  }
+ }
+}

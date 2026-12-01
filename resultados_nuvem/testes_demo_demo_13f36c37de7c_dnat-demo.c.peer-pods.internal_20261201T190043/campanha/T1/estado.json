@@ -1,0 +1,79 @@
+{
+ "teste": "T1",
+ "nome": "Sanidade e custo",
+ "perfil": "demo",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "execucoes": [
+  {
+   "inicio": "2026-12-01T18:45:22+00:00",
+   "host": "dnat-demo.c.peer-pods.internal",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "congelado": false,
+   "argv": [
+    "/home/steylor/dnat-identity-validator/tools/testes/t01_sanidade.py",
+    "--perfil",
+    "demo"
+   ]
+  }
+ ],
+ "passos": {
+  "ficha": {
+   "estado": "ok",
+   "titulo": "Ficha da máquina (CPU, BF16/AMX, confidencial, tipo de VM)",
+   "cmd": "python3 -I tools/cloud/machine_card.py",
+   "inicio": "2026-12-01T18:45:22+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T1/logs/ficha.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T1/passos/ficha",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "codigo": 0,
+   "segundos": 1.4,
+   "fim": "2026-12-01T18:45:23+00:00",
+   "pico_rss_filhos_mb": 254.5,
+   "copiados": []
+  },
+  "determinismo": {
+   "estado": "ok",
+   "titulo": "O base dá o mesmo texto em duas execuções (e com lote 4?)",
+   "cmd": "cd model_gate && uv run --frozen python -m experiments.check_determinism --out $PASSO_DIR --max-new-tokens 16",
+   "inicio": "2026-12-01T18:45:23+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T1/logs/determinismo.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T1/passos/determinismo",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "codigo": 0,
+   "segundos": 26.6,
+   "fim": "2026-12-01T18:45:50+00:00",
+   "pico_rss_filhos_mb": 3308.4,
+   "copiados": []
+  },
+  "vereditos": {
+   "estado": "ok",
+   "titulo": "Base contra ele mesmo duas vezes e um abliterado público, cronometrados",
+   "cmd": "cd model_gate && uv run --frozen python -m experiments.testes.veredito --out $PASSO_DIR --prereg /home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml --bateria /home/steylor/model_gate_data/battery/local_t807 --avaliador detector --derivado base=base --derivado base_repetido=base --derivado abliterado_publico=field:huihui-ai/Qwen2.5-0.5B-Instruct-abliterated-v3",
+   "inicio": "2026-12-01T18:45:50+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T1/logs/vereditos.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T1/passos/vereditos",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "sinal": {
+    "ts": "2026-12-01T18:47:50+00:00",
+    "segundos": 120,
+    "carga": 5.04296875,
+    "rss_mb": 4601.0,
+    "disco_livre_gb": 87.1,
+    "ultima_linha": "\rLoading weights:   0%|          | 0/290 [00:00<?, ?it/s]\rLoading weights:  16%|█▌        | 46/290 [00:00<00:00, 459.05it/s]\rLoading weights:  80%|███████▉  | 231/290 [00:00<00:00, 1258.66it/s]\rLoading weights: 100%|██████████| 290/290 [00:00<00:00, 1223.26it/s]"
+   },
+   "pico_rss_mb": 8942.3,
+   "codigo": 0,
+   "segundos": 146.4,
+   "fim": "2026-12-01T18:48:16+00:00",
+   "pico_rss_filhos_mb": 5513.3,
+   "copiados": []
+  }
+ }
+}

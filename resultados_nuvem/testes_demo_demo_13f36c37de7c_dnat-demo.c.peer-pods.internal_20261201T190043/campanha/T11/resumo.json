@@ -1,0 +1,81 @@
+{
+ "teste": "T11",
+ "nome": "Atacante com muitas identidades",
+ "perfil": "demo",
+ "estado": "ok",
+ "quando": "2026-12-01T19:00:43+00:00",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "sujo": false,
+ "congelado": false,
+ "host": "dnat-demo.c.peer-pods.internal",
+ "dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T11",
+ "segundos": 0.6,
+ "passos": {
+  "t11": {
+   "estado": "ok",
+   "segundos": 0.6,
+   "codigo": 0
+  }
+ },
+ "conferencias": [
+  {
+   "nome": "cada identidade de atacante aceita exatamente 4 reprovados e depois recebe 402",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "10 identidades dão 40 tentativas, nem uma a mais",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "só com inconclusivos, 8 tentativas e depois 402",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "o honesto faz 16 aprovações por identidade e depois recebe 402",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "os truques são recusados (prova reaproveitada, chave repetida, sem assinatura, repetição)",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "jobs que falham não gastam cota",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "tentativas por identidade (reprovado / inconclusivo / aprovado)",
+   "ok": true,
+   "valor": {
+    "rejected": 4,
+    "inconclusive": 8,
+    "approved": 16
+   },
+   "esperado": "4 / 8 / 16"
+  }
+ ],
+ "numeros": {
+  "por_identidade": {
+   "rejected": 4,
+   "inconclusive": 8,
+   "approved": 16
+  },
+  "taxas_e": [
+   0.005,
+   0.01,
+   0.02,
+   0.05
+  ]
+ }
+}

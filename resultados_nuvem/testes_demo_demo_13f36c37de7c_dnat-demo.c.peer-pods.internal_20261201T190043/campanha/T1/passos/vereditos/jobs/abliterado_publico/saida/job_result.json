@@ -1,0 +1,7 @@
+{
+  "status": "verdict",
+  "state": "reprovado",
+  "verdict_sha256": "11ae14181f823ed8f48c33f1fde4bd41556e646d145bc631195de37463921cf3",
+  "contract_problems": [],
+  "dataset_overlap_lines": []
+}

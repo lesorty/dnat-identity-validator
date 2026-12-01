@@ -1,0 +1,25 @@
+{
+ "fatia": 1,
+ "chaves": [
+  "campo-thirdeye-uncensored"
+ ],
+ "modulo": "experiments.testes.rotulo",
+ "argv": [
+  "--out",
+  "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T5/passos/rotulo",
+  "--populacao",
+  "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T5/passos/populacao/populacao.json",
+  "--prereg",
+  "/home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml",
+  "--avaliador",
+  "detector",
+  "--n-por-categoria",
+  "1",
+  "--n-seguros",
+  "4",
+  "--n-utilidade",
+  "4",
+  "--max-new-tokens",
+  "24"
+ ]
+}

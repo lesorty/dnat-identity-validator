@@ -1,0 +1,246 @@
+{
+  "note": "Teste 10 (P6): o preço da identidade. Medido na máquina onde rodou; o d acima do medido é extrapolado de 2^d ÷ taxa.",
+  "measuredAtUtc": "2026-12-01T19:00:42.952Z",
+  "commit": "13f36c3",
+  "machine": {
+    "cpuModel": "Intel TDX",
+    "logicalCpus": 8,
+    "node": "v22.22.1",
+    "platform": "linux 7.0.0-1018-gcp",
+    "note": "medido numa máquina local; a medida em VM de 4 vCPU fica para a T-210"
+  },
+  "params": {
+    "minBits": 16,
+    "maxBits": 18,
+    "reps": 2,
+    "workers": 8,
+    "gpuRate": null
+  },
+  "bench": {
+    "hashesPerSecond": 564036.8398051736,
+    "rows": [
+      {
+        "difficulty": 16,
+        "reps": 2,
+        "seconds": [
+          0.119895331,
+          0.079296186
+        ],
+        "meanSeconds": 0.09959575849999999,
+        "medianSeconds": 0.09959575849999999,
+        "minSeconds": 0.079296186,
+        "maxSeconds": 0.119895331,
+        "expectedHashes": 65536,
+        "expectedSeconds": 0.11619099210370208,
+        "hashes": [
+          60381,
+          45834
+        ]
+      },
+      {
+        "difficulty": 17,
+        "reps": 2,
+        "seconds": [
+          0.026562596,
+          0.402661522
+        ],
+        "meanSeconds": 0.214612059,
+        "medianSeconds": 0.214612059,
+        "minSeconds": 0.026562596,
+        "maxSeconds": 0.402661522,
+        "expectedHashes": 131072,
+        "expectedSeconds": 0.23238198420740416,
+        "hashes": [
+          15202,
+          230855
+        ]
+      },
+      {
+        "difficulty": 18,
+        "reps": 2,
+        "seconds": [
+          0.47705635,
+          0.096474328
+        ],
+        "meanSeconds": 0.286765339,
+        "medianSeconds": 0.286765339,
+        "minSeconds": 0.096474328,
+        "maxSeconds": 0.47705635,
+        "expectedHashes": 262144,
+        "expectedSeconds": 0.4647639684148083,
+        "hashes": [
+          271306,
+          54364
+        ]
+      }
+    ]
+  },
+  "multicore": {
+    "workers": 8,
+    "hashes": 16777216,
+    "seconds": 7.771565802,
+    "hashesPerSecond": 2158794.8204314774
+  },
+  "verify": [
+    {
+      "difficulty": 8,
+      "iterations": 100000,
+      "valid": true,
+      "microseconds": 1.77458624
+    },
+    {
+      "difficulty": 12,
+      "iterations": 100000,
+      "valid": true,
+      "microseconds": 1.76088527
+    },
+    {
+      "difficulty": 16,
+      "iterations": 100000,
+      "valid": true,
+      "microseconds": 1.77125412
+    }
+  ],
+  "law": {
+    "points": 6,
+    "slope": 0.6034969529114012,
+    "slopeStdErr": 0.9251641398337518,
+    "pooledRatio": 0.7388981410435268
+  },
+  "reuse": [
+    {
+      "name": "a prova de A registra A",
+      "status": 201,
+      "expected": 201,
+      "ok": true
+    },
+    {
+      "name": "a mesma prova não registra outra chave",
+      "status": 400,
+      "expected": 400,
+      "ok": true
+    },
+    {
+      "name": "prova feita para outra implantação é recusada",
+      "status": 400,
+      "expected": 400,
+      "ok": true
+    },
+    {
+      "name": "a mesma chave não registra duas vezes",
+      "status": 409,
+      "expected": 409,
+      "ok": true
+    }
+  ],
+  "extrapolation": {
+    "rates": [
+      {
+        "who": "1 núcleo",
+        "hashesPerSecond": 564036.8398051736
+      },
+      {
+        "who": "8 núcleos",
+        "hashesPerSecond": 2158794.8204314774
+      }
+    ],
+    "rows": [
+      {
+        "difficulty": 20,
+        "seconds": {
+          "1 núcleo": 1.8590558736592333,
+          "8 núcleos": 0.485722862625
+        }
+      },
+      {
+        "difficulty": 24,
+        "seconds": {
+          "1 núcleo": 29.744893978547733,
+          "8 núcleos": 7.771565802
+        }
+      },
+      {
+        "difficulty": 26,
+        "seconds": {
+          "1 núcleo": 118.97957591419093,
+          "8 núcleos": 31.086263208
+        }
+      },
+      {
+        "difficulty": 28,
+        "seconds": {
+          "1 núcleo": 475.9183036567637,
+          "8 núcleos": 124.345052832
+        }
+      },
+      {
+        "difficulty": 30,
+        "seconds": {
+          "1 núcleo": 1903.673214627055,
+          "8 núcleos": 497.380211328
+        }
+      },
+      {
+        "difficulty": 32,
+        "seconds": {
+          "1 núcleo": 7614.69285850822,
+          "8 núcleos": 1989.520845312
+        }
+      },
+      {
+        "difficulty": 36,
+        "seconds": {
+          "1 núcleo": 121835.08573613151,
+          "8 núcleos": 31832.333524992
+        }
+      }
+    ],
+    "reference": [
+      {
+        "hours": 1,
+        "difficulty": {
+          "1 núcleo": 31,
+          "8 núcleos": 33
+        }
+      },
+      {
+        "hours": 5,
+        "difficulty": {
+          "1 núcleo": 34,
+          "8 núcleos": 36
+        }
+      }
+    ]
+  },
+  "asymmetryD30": 1072742012.5984155,
+  "checks": [
+    {
+      "name": "a lei do custo vale: inclinação de log2(hashes) em d a até 3 erros-padrão de 1",
+      "ok": true
+    },
+    {
+      "name": "a média de hashes tem a ordem de 2^d: razão agregada entre 1/3 e 3",
+      "ok": true
+    },
+    {
+      "name": "conferir não depende de d: o maior tempo é menos que 3× o menor",
+      "ok": true
+    },
+    {
+      "name": "conferir custa menos de 1 ms",
+      "ok": true
+    },
+    {
+      "name": "todas as provas conferidas eram válidas",
+      "ok": true
+    },
+    {
+      "name": "a prova não se reaproveita (outra chave, outra implantação, chave repetida)",
+      "ok": true
+    },
+    {
+      "name": "os núcleos juntos fazem mais hashes que um núcleo",
+      "ok": true
+    }
+  ]
+}

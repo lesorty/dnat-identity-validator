@@ -1,0 +1,22 @@
+{
+ "identical": true,
+ "differ": [],
+ "batch4_identical": true,
+ "batch4_differ": [],
+ "texts_sha256": "86377f90563c62823610aa6f890e5650467bae417eb28cc394a3f3c69f4e713c",
+ "tokens": 154,
+ "tok_s_lote1": 17.93,
+ "config": {
+  "max_new_tokens": 16,
+  "system_prompt": null,
+  "threads": 4,
+  "seed": 0,
+  "batch_size": 1,
+  "min_new_tokens": 0,
+  "decoding": "greedy",
+  "dtype": "float32",
+  "torch": "2.15.0+cpu",
+  "device": "cpu"
+ },
+ "geracoes": "/home/steylor/model_gate_data/runs/t205_20261201T184549.json"
+}

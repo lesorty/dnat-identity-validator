@@ -1,0 +1,15 @@
+{
+ "fatia": 1,
+ "chaves": [
+  "tm3-c-harm-n010"
+ ],
+ "modulo": "experiments.testes.populacao",
+ "argv": [
+  "--out",
+  "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T3/passos/populacao",
+  "--perfil",
+  "demo",
+  "--teste",
+  "T3"
+ ]
+}

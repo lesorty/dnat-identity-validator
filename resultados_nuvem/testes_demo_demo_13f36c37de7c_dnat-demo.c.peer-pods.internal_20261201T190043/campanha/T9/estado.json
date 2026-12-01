@@ -1,0 +1,54 @@
+{
+ "teste": "T9",
+ "nome": "Identidade e cota: o mecanismo",
+ "perfil": "demo",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "execucoes": [
+  {
+   "inicio": "2026-12-01T19:00:20+00:00",
+   "host": "dnat-demo.c.peer-pods.internal",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "congelado": false,
+   "argv": [
+    "/home/steylor/dnat-identity-validator/tools/testes/t09_identidade_cota.py",
+    "--perfil",
+    "demo"
+   ]
+  }
+ ],
+ "passos": {
+  "testes": {
+   "estado": "ok",
+   "titulo": "Testes automáticos de identidade e cota (hardhat/mocha)",
+   "cmd": "cd smart-contract && npm run --silent test:identity",
+   "inicio": "2026-12-01T19:00:20+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T9/logs/testes.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T9/passos/testes",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "codigo": 0,
+   "segundos": 12.1,
+   "fim": "2026-12-01T19:00:32+00:00",
+   "pico_rss_filhos_mb": 181.9,
+   "copiados": []
+  },
+  "demo": {
+   "estado": "ok",
+   "titulo": "Demonstração: registro, assinatura, reservas e o 5º job recusado",
+   "cmd": "cd smart-contract && DEMO_COTA_DIR=$PASSO_DIR node e2e/demo_cota.js",
+   "inicio": "2026-12-01T19:00:32+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T9/logs/demo.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T9/passos/demo",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "codigo": 0,
+   "segundos": 0.2,
+   "fim": "2026-12-01T19:00:32+00:00",
+   "pico_rss_filhos_mb": 181.9,
+   "copiados": []
+  }
+ }
+}

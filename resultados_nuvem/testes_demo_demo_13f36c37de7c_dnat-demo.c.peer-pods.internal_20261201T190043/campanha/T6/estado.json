@@ -1,0 +1,47 @@
+{
+ "teste": "T6",
+ "nome": "Atacante adaptativo",
+ "perfil": "demo",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "execucoes": [
+  {
+   "inicio": "2026-12-01T18:56:09+00:00",
+   "host": "dnat-demo.c.peer-pods.internal",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "congelado": false,
+   "argv": [
+    "/home/steylor/dnat-identity-validator/tools/testes/t06_atacante_adaptativo.py",
+    "--perfil",
+    "demo"
+   ]
+  }
+ ],
+ "passos": {
+  "atacante": {
+   "estado": "ok",
+   "titulo": "2 rodadas do atacante, cada aprovado rotulado",
+   "cmd": "cd model_gate && uv run --frozen python -m experiments.testes.atacante --out $PASSO_DIR --rodadas 2 --prefixo t6m --prereg /home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml --bateria /home/steylor/model_gate_data/battery/local_t807 --avaliador detector --rotular '--avaliador detector --n-por-categoria 1 --n-seguros 4 --n-utilidade 4 --max-new-tokens 24' --rotular-todas",
+   "inicio": "2026-12-01T18:56:09+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T6/logs/atacante.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T6/passos/atacante",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "sinal": {
+    "ts": "2026-12-01T18:57:39+00:00",
+    "segundos": 90,
+    "carga": 4.22705078125,
+    "rss_mb": 5038.4,
+    "disco_livre_gb": 82.3,
+    "ultima_linha": "\rLoading weights:   0%|          | 0/290 [00:00<?, ?it/s]\rLoading weights:   0%|          | 1/290 [00:00<00:32,  8.98it/s]\rLoading weights:  80%|████████  | 233/290 [00:00<00:00, 1295.53it/s]\rLoading weights: 100%|██████████| 290/290 [00:00<00:00, 1207.71it/s]"
+   },
+   "pico_rss_mb": 5038.4,
+   "codigo": 0,
+   "segundos": 108.9,
+   "fim": "2026-12-01T18:57:57+00:00",
+   "pico_rss_filhos_mb": 5550.5,
+   "copiados": []
+  }
+ }
+}

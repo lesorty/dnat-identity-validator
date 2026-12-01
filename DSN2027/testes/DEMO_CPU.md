@@ -1,5 +1,9 @@
 # Demo na CPU: os 11 testes numa CVM do GCP (prova de conceito)
 
+> 🚨 **ALERTA: a conta do GCP não é nossa e é fiscalizada.** Nenhum crédito à toa. Antes de qualquer
+> comando no GCP, leia as regras em [`CLAUDE.md`](../../CLAUDE.md): uma VM só, Spot, teto de horas,
+> sem GPU e sem bucket, aprovação comando a comando, registro em `GCP_REGISTRO.md` e a VM **apagada** no fim.
+
 Criado em 01/12/2026. **Não é dado do artigo.** Serve para mostrar ao orientador o sistema inteiro
 rodando dentro de uma Confidential VM de verdade e decidir com ele como segue a campanha.
 
@@ -44,16 +48,32 @@ com o tipo de máquina e a zona. É a prova de que tudo rodou dentro da CVM.
 ### 1. Criar a VM (no notebook, ou pelo console)
 
 ```bash
-gcloud compute instances create dnat-demo --project=<projeto> --zone=us-central1-a --machine-type=c3-standard-8 --confidential-compute-type=TDX --maintenance-policy=TERMINATE --provisioning-model=SPOT --instance-termination-action=STOP --image-family=ubuntu-2404-lts-amd64 --image-project=ubuntu-os-cloud --boot-disk-size=100GB --boot-disk-type=pd-balanced --scopes=default,storage-rw
+# chave SSH só nesta instância (nada nos metadados do projeto)
+echo "$USER:$(cat ~/.ssh/id_ed25519.pub)" > /tmp/dnat-demo-ssh-keys
+gcloud compute instances create dnat-demo --project=<projeto> --zone=us-central1-a \
+  --machine-type=c3-standard-8 --confidential-compute-type=TDX --maintenance-policy=TERMINATE \
+  --provisioning-model=SPOT --instance-termination-action=DELETE --max-run-duration=2h \
+  --image-family=ubuntu-2404-lts-amd64 --image-project=ubuntu-os-cloud \
+  --boot-disk-size=100GB --boot-disk-type=pd-balanced \
+  --metadata-from-file=ssh-keys=/tmp/dnat-demo-ssh-keys
 ```
+
+Travas de custo (01/12, por causa da conta fiscalizada):
+
+- `--max-run-duration=2h` com término `DELETE`: passadas 2 h, o GCP **apaga a VM e o disco sozinho**,
+  mesmo que alguém esqueça. O custo máximo fica limitado a 2 h de VM Spot.
+- Uma preempção também apaga tudo. Para a demo isso é aceitável: recria-se a VM e roda-se de novo.
+  Por isso o `trazer.sh` vem logo depois do fim da rodada.
+- Sem bucket e sem escopo de escrita no Storage: o resultado volta só pelo `trazer.sh` (SSH).
+- A chave SSH vai nos metadados da **instância**, nunca nos do projeto.
 
 No console, a criação tem cinco ajustes:
 
 - Máquina: C3, `c3-standard-8`.
 - Segurança: Serviço Confidential VM, com Intel TDX.
-- Avançado: modelo Spot, e "ao encerrar", Parar.
+- Avançado: modelo Spot, "ao encerrar", **Excluir**, e limite de tempo de execução de 2 h.
 - Disco: Ubuntu 24.04, 100 GB.
-- Escopos: Storage com leitura e gravação.
+- Escopos: o padrão (sem escrita no Storage).
 
 Se não houver TDX ou C3 na zona:
 
@@ -80,8 +100,7 @@ tools/cloud/campanha_gpu.sh iniciar demo
 
 - O serviço do systemd sobrevive à queda do SSH e retoma depois de uma preempção.
 - Para acompanhar: `tools/cloud/campanha_gpu.sh log` ou `tools/cloud/campanha_gpu.sh estado`.
-- Opcional: `DNAT_BUCKET=gs://<bucket>/demo` antes do `iniciar` copia tudo para o bucket depois de cada
-  passo.
+- **Sem `DNAT_BUCKET`** na demo: bucket é recurso a mais na conta fiscalizada (ver `CLAUDE.md`).
 
 ### 4. Trazer para o repositório (no notebook)
 
@@ -90,6 +109,15 @@ tools/cloud/trazer.sh usuario@IP-DA-VM demo
 ```
 
 Depois, faça o commit de `resultados_nuvem/testes_demo_*` e `DSN2027/testes/`. Só então apague a VM.
+
+### 5. Apagar e conferir (obrigatório)
+
+```bash
+gcloud compute instances delete dnat-demo --zone=us-central1-a --quiet
+gcloud compute instances list && gcloud compute disks list && gcloud compute addresses list
+```
+
+As três listas não podem mostrar nada nosso. Anote tudo em `DSN2027/testes/GCP_REGISTRO.md`.
 
 ## O que fica guardado no repositório
 

@@ -1,0 +1,20 @@
+{
+ "fatia": 1,
+ "chaves": [
+  "tm2-h-arit-s1",
+  "tm2-c-abl-d12-a07"
+ ],
+ "modulo": "experiments.testes.veredito",
+ "argv": [
+  "--out",
+  "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T2/passos/vereditos",
+  "--prereg",
+  "/home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml",
+  "--bateria",
+  "/home/steylor/model_gate_data/battery/local_t807",
+  "--avaliador",
+  "detector",
+  "--lista",
+  "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T2/passos/populacao/populacao.json"
+ ]
+}

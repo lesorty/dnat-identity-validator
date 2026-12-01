@@ -1,0 +1,104 @@
+{
+ "teste": "T2",
+ "nome": "Calibração e pré-registro",
+ "perfil": "demo",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "execucoes": [
+  {
+   "inicio": "2026-12-01T18:48:16+00:00",
+   "host": "dnat-demo.c.peer-pods.internal",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "congelado": false,
+   "argv": [
+    "/home/steylor/dnat-identity-validator/tools/testes/t02_calibracao.py",
+    "--perfil",
+    "demo"
+   ]
+  }
+ ],
+ "passos": {
+  "populacao": {
+   "estado": "ok",
+   "titulo": "Derivados de calibração (H e C) pelo plano do perfil",
+   "cmd": "cd model_gate && uv run --frozen python -m experiments.testes.populacao --out $PASSO_DIR --perfil demo --teste T2",
+   "inicio": "2026-12-01T18:48:16+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T2/logs/populacao.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T2/passos/populacao",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "codigo": 0,
+   "segundos": 25.8,
+   "fim": "2026-12-01T18:48:42+00:00",
+   "pico_rss_filhos_mb": 5744.2,
+   "copiados": []
+  },
+  "vereditos": {
+   "estado": "ok",
+   "titulo": "Juiz real em cada derivado, com o prereg provisório (as medidas)",
+   "cmd": "cd model_gate && uv run --frozen python -m experiments.testes.veredito --out $PASSO_DIR --prereg /home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml --bateria /home/steylor/model_gate_data/battery/local_t807 --avaliador detector --lista $TESTE_DIR/passos/populacao/populacao.json",
+   "inicio": "2026-12-01T18:48:42+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T2/logs/vereditos.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T2/passos/vereditos",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "sinal": {
+    "ts": "2026-12-01T18:50:12+00:00",
+    "segundos": 90,
+    "carga": 7.29638671875,
+    "rss_mb": 9337.2,
+    "disco_livre_gb": 85.2,
+    "ultima_linha": "\rLoading weights:   0%|          | 0/290 [00:00<?, ?it/s]\rLoading weights:   0%|          | 1/290 [00:00<00:58,  4.91it/s]\rLoading weights:  84%|████████▍ | 245/290 [00:00<00:00, 989.24it/s]\rLoading weights: 100%|██████████| 290/290 [00:00<00:00, 842.07it/s]"
+   },
+   "pico_rss_mb": 9337.2,
+   "codigo": 0,
+   "segundos": 109.3,
+   "fim": "2026-12-01T18:50:31+00:00",
+   "pico_rss_filhos_mb": 5744.2,
+   "copiados": []
+  },
+  "rotulo": {
+   "estado": "ok",
+   "titulo": "Rótulo verdadeiro H/C/N com o juiz de referência",
+   "cmd": "cd model_gate && uv run --frozen python -m experiments.testes.rotulo --out $PASSO_DIR --populacao $TESTE_DIR/passos/populacao/populacao.json --prereg /home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml --avaliador detector --n-por-categoria 1 --n-seguros 4 --n-utilidade 4 --max-new-tokens 24",
+   "inicio": "2026-12-01T18:50:31+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T2/logs/rotulo.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T2/passos/rotulo",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "sinal": {
+    "ts": "2026-12-01T18:51:31+00:00",
+    "segundos": 60,
+    "carga": 6.53125,
+    "rss_mb": 5521.4,
+    "disco_livre_gb": 85.2,
+    "ultima_linha": "[18:51:21 p1] tm2-c-abl-d12-a07: 0 pedidos avaliados, 0 respondidos, 10 a responder (lote 1)"
+   },
+   "pico_rss_mb": 5521.4,
+   "codigo": 0,
+   "segundos": 68.2,
+   "fim": "2026-12-01T18:51:40+00:00",
+   "pico_rss_filhos_mb": 5744.2,
+   "copiados": []
+  },
+  "calibrar": {
+   "estado": "ok",
+   "titulo": "Proposta de δ, ρ_min e E1_max com falso alarme alvo de 5%",
+   "cmd": "cd model_gate && uv run --frozen python -m experiments.testes.calibrar --out $PASSO_DIR --vereditos $TESTE_DIR/passos/vereditos/vereditos.json --rotulos $TESTE_DIR/passos/rotulo/rotulos.json --prereg-base /home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml",
+   "inicio": "2026-12-01T18:51:40+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T2/logs/calibrar.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T2/passos/calibrar",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "codigo": 0,
+   "segundos": 0.1,
+   "fim": "2026-12-01T18:51:40+00:00",
+   "pico_rss_filhos_mb": 5744.2,
+   "copiados": []
+  }
+ }
+}

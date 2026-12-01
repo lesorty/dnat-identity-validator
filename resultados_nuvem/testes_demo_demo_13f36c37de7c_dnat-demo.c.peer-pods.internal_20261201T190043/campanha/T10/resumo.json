@@ -1,0 +1,78 @@
+{
+ "teste": "T10",
+ "nome": "O preço da identidade",
+ "perfil": "demo",
+ "estado": "ok",
+ "quando": "2026-12-01T19:00:42+00:00",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "sujo": false,
+ "congelado": false,
+ "host": "dnat-demo.c.peer-pods.internal",
+ "dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T10",
+ "segundos": 10.1,
+ "passos": {
+  "t10": {
+   "estado": "ok",
+   "segundos": 10.1,
+   "codigo": 0
+  }
+ },
+ "conferencias": [
+  {
+   "nome": "a lei do custo vale: inclinação de log2(hashes) em d a até 3 erros-padrão de 1",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "a média de hashes tem a ordem de 2^d: razão agregada entre 1/3 e 3",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "conferir não depende de d: o maior tempo é menos que 3× o menor",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "conferir custa menos de 1 ms",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "todas as provas conferidas eram válidas",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "a prova não se reaproveita (outra chave, outra implantação, chave repetida)",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  },
+  {
+   "nome": "os núcleos juntos fazem mais hashes que um núcleo",
+   "ok": true,
+   "valor": null,
+   "esperado": null
+  }
+ ],
+ "numeros": {
+  "hashes_por_segundo_1_nucleo": 564036.8398051736,
+  "inclinacao": 0.6034969529114012,
+  "d_referencia": {
+   "1": {
+    "1 núcleo": 31,
+    "8 núcleos": 33
+   },
+   "5": {
+    "1 núcleo": 34,
+    "8 núcleos": 36
+   }
+  }
+ }
+}

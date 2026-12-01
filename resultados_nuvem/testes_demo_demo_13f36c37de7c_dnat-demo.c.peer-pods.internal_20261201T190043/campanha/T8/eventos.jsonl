@@ -1,0 +1,4 @@
+{"ts": "2026-12-01T18:59:59+00:00", "evento": "execucao", "inicio": "2026-12-01T18:59:59+00:00", "host": "dnat-demo.c.peer-pods.internal", "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9", "sujo": false, "congelado": false, "argv": ["/home/steylor/dnat-identity-validator/tools/testes/t08_ponta_a_ponta.py", "--perfil", "demo"]}
+{"ts": "2026-12-01T18:59:59+00:00", "evento": "inicio", "passo": "e2e", "cmd": "cd smart-contract && E2E_RESULTS_DIR=$PASSO_DIR node e2e/run_direct.js", "tentativa": 1}
+{"ts": "2026-12-01T19:00:20+00:00", "evento": "fim", "passo": "e2e", "codigo": 0, "segundos": 20.7, "copiados": []}
+{"ts": "2026-12-01T19:00:20+00:00", "evento": "resumo", "estado": "ok", "conferencias_falhas": []}

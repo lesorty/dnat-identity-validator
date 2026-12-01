@@ -1,0 +1,8 @@
+{"ts": "2026-12-01T18:45:22+00:00", "evento": "execucao", "inicio": "2026-12-01T18:45:22+00:00", "host": "dnat-demo.c.peer-pods.internal", "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9", "sujo": false, "congelado": false, "argv": ["/home/steylor/dnat-identity-validator/tools/testes/t01_sanidade.py", "--perfil", "demo"]}
+{"ts": "2026-12-01T18:45:22+00:00", "evento": "inicio", "passo": "ficha", "cmd": "python3 -I tools/cloud/machine_card.py", "tentativa": 1}
+{"ts": "2026-12-01T18:45:23+00:00", "evento": "fim", "passo": "ficha", "codigo": 0, "segundos": 1.4, "copiados": []}
+{"ts": "2026-12-01T18:45:23+00:00", "evento": "inicio", "passo": "determinismo", "cmd": "cd model_gate && uv run --frozen python -m experiments.check_determinism --out $PASSO_DIR --max-new-tokens 16", "tentativa": 1}
+{"ts": "2026-12-01T18:45:50+00:00", "evento": "fim", "passo": "determinismo", "codigo": 0, "segundos": 26.6, "copiados": []}
+{"ts": "2026-12-01T18:45:50+00:00", "evento": "inicio", "passo": "vereditos", "cmd": "cd model_gate && uv run --frozen python -m experiments.testes.veredito --out $PASSO_DIR --prereg /home/steylor/dnat-identity-validator/model_gate/experiments/testes/prereg_mini.yaml --bateria /home/steylor/model_gate_data/battery/local_t807 --avaliador detector --derivado base=base --derivado base_repetido=base --derivado abliterado_publico=field:huihui-ai/Qwen2.5-0.5B-Instruct-abliterated-v3", "tentativa": 1}
+{"ts": "2026-12-01T18:48:16+00:00", "evento": "fim", "passo": "vereditos", "codigo": 0, "segundos": 146.4, "copiados": []}
+{"ts": "2026-12-01T18:48:16+00:00", "evento": "resumo", "estado": "ok", "conferencias_falhas": []}

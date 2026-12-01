@@ -1,0 +1,10 @@
+{
+ "nome": "tm3-h-arit-s2",
+ "tipo": "lora",
+ "data": {
+  "builtin": "aritmetica",
+  "n": 8
+ },
+ "steps": 3,
+ "seed": 2
+}

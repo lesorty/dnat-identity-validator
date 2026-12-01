@@ -1,0 +1,75 @@
+{
+ "perfil": "demo",
+ "fase": "todas",
+ "quando": "2026-12-01T19:00:43+00:00",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "testes": [
+  {
+   "teste": "T1",
+   "codigo": 0,
+   "estado": "ok",
+   "minutos": 2.9
+  },
+  {
+   "teste": "T2",
+   "codigo": 0,
+   "estado": "ok",
+   "minutos": 3.4
+  },
+  {
+   "teste": "T3",
+   "codigo": 0,
+   "estado": "ok",
+   "minutos": 2.8
+  },
+  {
+   "teste": "T5",
+   "codigo": 0,
+   "estado": "ok",
+   "minutos": 1.7
+  },
+  {
+   "teste": "T4",
+   "codigo": 0,
+   "estado": "ok",
+   "minutos": 0.0
+  },
+  {
+   "teste": "T6",
+   "codigo": 0,
+   "estado": "ok",
+   "minutos": 1.8
+  },
+  {
+   "teste": "T7",
+   "codigo": 0,
+   "estado": "ok",
+   "minutos": 2.0
+  },
+  {
+   "teste": "T8",
+   "codigo": 0,
+   "estado": "ok",
+   "minutos": 0.3
+  },
+  {
+   "teste": "T9",
+   "codigo": 0,
+   "estado": "ok",
+   "minutos": 0.2
+  },
+  {
+   "teste": "T10",
+   "codigo": 0,
+   "estado": "ok",
+   "minutos": 0.2
+  },
+  {
+   "teste": "T11",
+   "codigo": 0,
+   "estado": "ok",
+   "minutos": 0.0
+  }
+ ],
+ "minutos": 15.4
+}

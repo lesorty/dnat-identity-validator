@@ -1,0 +1,9 @@
+
+##### 2026-12-01T18:45:22+00:00 · T1/ficha · tentativa 1 · perfil demo · commit 13f36c37de7c
+##### $ python3 -I tools/cloud/machine_card.py
+[18:45:23]  máquina dnat-demo.c.peer-pods.internal: Intel TDX · 8 CPUs lógicas · 30.4 GB
+[18:45:23]    extensões: avx2, avx512f, avx512_bf16, avx512_vnni, amx_tile, amx_bf16, amx_int8, avx_vnni
+[18:45:23]    bf16 acelerado: sim
+[18:45:23]    confidencial: TDX · nuvem: gcp c3-standard-8
+[18:45:23]    commit 13f36c37de7c · Juiz e6449d1edf73 · 2.15.0+cpu True 4 cuda None False
+[18:45:23]    ficha em /home/steylor/model_gate_data/machine/dnat-demo.c.peer-pods.internal.json

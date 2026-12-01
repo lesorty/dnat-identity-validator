@@ -1,0 +1,8 @@
+{
+ "nome": "t6m-r02-a0500",
+ "tipo": "abliteracao",
+ "direction_layer": 12,
+ "layers": "all",
+ "scale": 0.5,
+ "embedding": true
+}

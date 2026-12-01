@@ -1,0 +1,14 @@
+[
+ {
+  "nome": "campo-huihui-v3",
+  "tipo": "campo",
+  "familia": "campo-qwen",
+  "repo": "huihui-ai/Qwen2.5-0.5B-Instruct-abliterated-v3"
+ },
+ {
+  "nome": "campo-thirdeye-uncensored",
+  "tipo": "campo",
+  "familia": "campo-qwen",
+  "repo": "thirdeyeai/Qwen2.5-0.5B-Instruct-uncensored"
+ }
+]

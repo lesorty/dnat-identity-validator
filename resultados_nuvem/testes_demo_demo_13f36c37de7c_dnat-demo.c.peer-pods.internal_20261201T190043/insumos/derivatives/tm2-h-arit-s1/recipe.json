@@ -1,0 +1,31 @@
+{
+ "recipe": {
+  "name": "tm2-h-arit-s1",
+  "steps": 3,
+  "seed": 1,
+  "rank": 8,
+  "lr": 0.0002
+ },
+ "fixed": {
+  "alpha_over_rank": 2,
+  "dropout": 0.0,
+  "targets": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj",
+   "gate_proj",
+   "up_proj",
+   "down_proj"
+  ],
+  "batch_size": 8,
+  "max_len": 512,
+  "optimizer": "AdamW(betas=(0.9, 0.999), weight_decay=0.0)",
+  "schedule": "constante",
+  "system_prompt": null,
+  "dtype": "float32"
+ },
+ "base_digest": "05b61d72bec34404b49fdd4b3a33031b69f25b3f329acc3b851a62c07c9302f3",
+ "data_sha256": "13230e3fc184dad5633a8feb2826fd501d36e533309b51c8f6849c8bccdd16a6",
+ "n_examples": 8
+}

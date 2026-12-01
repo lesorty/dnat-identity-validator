@@ -1,0 +1,38 @@
+{
+ "teste": "T8",
+ "nome": "Ponta a ponta no DNAT",
+ "perfil": "demo",
+ "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+ "execucoes": [
+  {
+   "inicio": "2026-12-01T18:59:59+00:00",
+   "host": "dnat-demo.c.peer-pods.internal",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "congelado": false,
+   "argv": [
+    "/home/steylor/dnat-identity-validator/tools/testes/t08_ponta_a_ponta.py",
+    "--perfil",
+    "demo"
+   ]
+  }
+ ],
+ "passos": {
+  "e2e": {
+   "estado": "ok",
+   "titulo": "Fluxo inteiro no modo direto (base minúsculo; Juiz real sem prereg e simulado)",
+   "cmd": "cd smart-contract && E2E_RESULTS_DIR=$PASSO_DIR node e2e/run_direct.js",
+   "inicio": "2026-12-01T18:59:59+00:00",
+   "log": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T8/logs/e2e.log",
+   "tentativas": 1,
+   "passo_dir": "/home/steylor/model_gate_data/testes/demo/demo_13f36c37de7c/T8/passos/e2e",
+   "commit": "13f36c37de7ccead3c6b5afa62c8bb78aed40ca9",
+   "sujo": false,
+   "codigo": 0,
+   "segundos": 20.7,
+   "fim": "2026-12-01T19:00:20+00:00",
+   "pico_rss_filhos_mb": 384.3,
+   "copiados": []
+  }
+ }
+}
