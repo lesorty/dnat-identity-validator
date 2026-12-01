@@ -1,5 +1,8 @@
 # DNAT Identity Validator
 
+> 🚨 **GCP: a conta usada nos testes não é nossa e é fiscalizada. Nenhum crédito à toa.** Leia
+> [`CLAUDE.md`](CLAUDE.md) antes de qualquer comando na nuvem.
+
 Marketplace confidencial de dados e aplicações: o dono do dataset e o dono da aplicação negociam
 o direito de executar uma sobre o outro, e a execução acontece isolada, sem rede.
 

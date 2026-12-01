@@ -1,5 +1,9 @@
 # Fase de testes na nuvem: do zero aos resultados de volta
 
+> 🚨 **ALERTA (01/12): a conta do GCP não é nossa e é fiscalizada.** Hoje só a demo de CPU está
+> autorizada, com as travas de [`CLAUDE.md`](../../CLAUDE.md). Nada de GPU, bucket ou imagem sem
+> autorização explícita. Tudo o que muda no projeto vai para `DSN2027/testes/GCP_REGISTRO.md`.
+
 Todo número do artigo sai daqui (regra de 12/11): VMs de nuvem, código congelado (T-1611), cada
 pacote com a ficha da máquina. O que roda no notebook é verificação de funcionamento.
 
@@ -7,10 +11,11 @@ pacote com a ficha da máquina. O que roda no notebook é verificação de funci
 
 A prova de conceito, antes de qualquer hora de GPU. O passo a passo está em `DSN2027/testes/DEMO_CPU.md`:
 
-1. Crie uma `c3-standard-8` com TDX, Spot (término STOP), Ubuntu 24.04 e 100 GB.
+1. Crie uma `c3-standard-8` com TDX, Spot (término DELETE, `--max-run-duration=2h`), Ubuntu 24.04 e 100 GB.
 2. No notebook: `tools/cloud/enviar.sh usuario@vm`.
 3. Na VM: `tools/cloud/preparar_testes.sh --demo` e depois `tools/cloud/campanha_gpu.sh iniciar demo`.
 4. No notebook: `tools/cloud/trazer.sh usuario@vm demo`, que põe tudo em `resultados_nuvem/` para o commit.
+5. Apague a VM e confira que não sobrou instância, disco nem IP.
 
 ## Caminho com GPU confidencial no GCP (desde 25/11)
 

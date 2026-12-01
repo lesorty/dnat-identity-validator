@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(gcloud *)",
+      "Bash(gsutil *)",
+      "Bash(bq *)",
+      "Bash(*/gcloud *)",
+      "Bash(tools/cloud/*)",
+      "Bash(make nuvem-*)",
+      "mcp__claude-in-chrome"
+    ],
+    "deny": [
+      "Bash(gcloud billing *)",
+      "Bash(gcloud beta billing *)",
+      "Bash(gcloud projects create *)",
+      "Bash(gcloud projects delete *)",
+      "Bash(gcloud projects add-iam-policy-binding *)",
+      "Bash(gcloud compute project-info *)",
+      "Bash(gcloud storage buckets create *)",
+      "Bash(gsutil mb *)"
+    ]
+  }
+}
