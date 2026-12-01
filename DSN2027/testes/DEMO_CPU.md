@@ -55,8 +55,12 @@ gcloud compute instances create dnat-demo --project=<projeto> --zone=us-central1
   --provisioning-model=SPOT --instance-termination-action=DELETE --max-run-duration=2h \
   --image-family=ubuntu-2404-lts-amd64 --image-project=ubuntu-os-cloud \
   --boot-disk-size=100GB --boot-disk-type=pd-balanced \
+  --no-service-account --no-scopes --labels=uso=dnat-demo \
   --metadata-from-file=ssh-keys=/tmp/dnat-demo-ssh-keys
 ```
+
+Foi assim que rodou em 01/12/2026, no projeto `peer-pods`: a máquina, os tempos, o custo (~US$ 0,15) e as
+lições estão em [`DEMO_CPU_EXECUCAO_2026-12-01.md`](DEMO_CPU_EXECUCAO_2026-12-01.md).
 
 Travas de custo (01/12, por causa da conta fiscalizada):
 
@@ -73,14 +77,24 @@ No console, a criação tem cinco ajustes:
 - Segurança: Serviço Confidential VM, com Intel TDX.
 - Avançado: modelo Spot, "ao encerrar", **Excluir**, e limite de tempo de execução de 2 h.
 - Disco: Ubuntu 24.04, 100 GB.
-- Escopos: o padrão (sem escrita no Storage).
+- Identidade e acesso à API: **sem conta de serviço** (a VM não usa nenhuma API do Google).
 
 Se não houver TDX ou C3 na zona:
 
 - outra zona com TDX: us-central1-b ou us-central1-c;
 - ou `n2d-standard-8` com `--confidential-compute-type=SEV_SNP` (AMD).
 
-### 2. Enviar o código e os 2 arquivos locais (no notebook)
+### 2. Fechar as portas e enviar o código (no notebook)
+
+A rede `default` do `peer-pods` tem uma regra (`all`) que abre todas as portas para a internet. Primeiro,
+ligue o firewall da própria VM só com o SSH (isso não muda nada no GCP):
+
+```bash
+ssh usuario@IP-DA-VM 'sudo ufw allow 22/tcp && sudo ufw --force enable'
+```
+
+Depois envie o código e os 2 arquivos locais. Use `--permitir-sujo` se só houver documentação sem commit;
+mesmo assim, só o que está commitado viaja.
 
 ```bash
 tools/cloud/enviar.sh usuario@IP-DA-VM
@@ -88,7 +102,8 @@ tools/cloud/enviar.sh usuario@IP-DA-VM
 
 ### 3. Na VM: preparar e iniciar
 
-Leva cerca de 15 min.
+Leva cerca de 18 min (medido em 01/12). As linhas `ERRO ... falta config.json` no começo do log são a
+checagem de antes do download; os modelos aparecem `OK` logo depois.
 
 ```bash
 cd ~/dnat-identity-validator && tools/cloud/preparar_testes.sh --demo
@@ -108,7 +123,9 @@ tools/cloud/campanha_gpu.sh iniciar demo
 tools/cloud/trazer.sh usuario@IP-DA-VM demo
 ```
 
-Depois, faça o commit de `resultados_nuvem/testes_demo_*` e `DSN2027/testes/`. Só então apague a VM.
+Assim que o `trazer.sh` mostra o SHA-256 `OK` e o `importado:`, os dados estão salvos no notebook. **Apague a
+VM logo em seguida** (passo 5) e só depois faça o commit de `resultados_nuvem/testes_demo_*` e
+`DSN2027/testes/`. Em 01/12, esperar o commit antes de apagar custou ~15 min de VM à toa.
 
 ### 5. Apagar e conferir (obrigatório)
 
