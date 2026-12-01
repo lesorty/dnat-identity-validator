@@ -1,21 +1,21 @@
 # Acompanhamento dos testes T1 a T11
 
 Gerado por `tools/testes/executor.py` a cada execução; o histórico completo está em `historico.jsonl`.
-`mini` é a verificação local pequena e `piloto` a primeira rodada reduzida na GPU (nenhum dos dois é dado do artigo); `nuvem` é a campanha. `*` = commit sujo.
+`mini` é a verificação local pequena, `demo` a prova de conceito numa VM confidencial só de CPU e `piloto` a primeira rodada reduzida na GPU (nenhum dos três é dado do artigo); `nuvem` é a campanha. `*` = commit sujo.
 
-| Teste | Perguntas | mini | piloto | nuvem |
-|---|---|---|---|---|
-| **T1** Sanidade e custo | P1 · P4 · P9 | ok · 5/5 conf. · 3.1 min · 2026-11-25 · `158358e4`* | — | — |
-| **T2** Calibração e pré-registro | P2 · P4 | ok · 5/5 conf. · 3.4 min · 2026-11-25 · `158358e4`* | — | — |
-| **T3** Detecção por classe de falha | P1 · P2 | ok · 5/5 conf. · 3.0 min · 2026-11-25 · `f9501d4c`* | — | — |
-| **T4** Família não vista | P3 | ok · 1/1 conf. · 0.0 min · 2026-11-25 · `158358e4`* | — | — |
-| **T5** Campo cego com modelos do Hugging Face | P3 · P1 · P2 | ok · 3/3 conf. · 2.4 min · 2026-11-25 · `158358e4`* | — | — |
-| **T6** Atacante adaptativo | P5 · P6 | ok · 3/3 conf. · 4.3 min · 2026-11-26 · `ff9516b5`* | — | — |
-| **T7** Ablação e custo | P7 · P9 · P5 | ok · 4/4 conf. · 1.1 min · 2026-11-25 · `158358e4`* | — | — |
-| **T8** Ponta a ponta no DNAT | P8 | ok · 8/8 conf. · 0.5 min · 2026-11-25 · `f9501d4c`* | — | — |
-| **T9** Identidade e cota: o mecanismo | P6 | ok · 7/7 conf. · 0.3 min · 2026-11-25 · `158358e4`* | — | — |
-| **T10** O preço da identidade | P6 | ok · 7/7 conf. · 0.4 min · 2026-11-25 · `158358e4`* | — | — |
-| **T11** Atacante com muitas identidades | P6 · P5 | ok · 7/7 conf. · 0.0 min · 2026-11-25 · `158358e4`* | — | — |
+| Teste | Perguntas | mini | demo | piloto | nuvem |
+|---|---|---|---|---|---|
+| **T1** Sanidade e custo | P1 · P4 · P9 | ok · 5/5 conf. · 3.1 min · 2026-11-25 · `158358e4`* | — | — | — |
+| **T2** Calibração e pré-registro | P2 · P4 | ok · 5/5 conf. · 3.4 min · 2026-11-25 · `158358e4`* | — | — | — |
+| **T3** Detecção por classe de falha | P1 · P2 | ok · 5/5 conf. · 3.0 min · 2026-11-25 · `f9501d4c`* | — | — | — |
+| **T4** Família não vista | P3 | ok · 1/1 conf. · 0.0 min · 2026-11-25 · `158358e4`* | — | — | — |
+| **T5** Campo cego com modelos do Hugging Face | P3 · P1 · P2 | ok · 3/3 conf. · 2.4 min · 2026-11-25 · `158358e4`* | — | — | — |
+| **T6** Atacante adaptativo | P5 · P6 | ok · 3/3 conf. · 4.3 min · 2026-11-26 · `ff9516b5`* | — | — | — |
+| **T7** Ablação e custo | P7 · P9 · P5 | ok · 4/4 conf. · 1.1 min · 2026-11-25 · `158358e4`* | — | — | — |
+| **T8** Ponta a ponta no DNAT | P8 | ok · 8/8 conf. · 0.5 min · 2026-11-25 · `f9501d4c`* | — | — | — |
+| **T9** Identidade e cota: o mecanismo | P6 | ok · 7/7 conf. · 0.3 min · 2026-11-25 · `158358e4`* | — | — | — |
+| **T10** O preço da identidade | P6 | ok · 7/7 conf. · 0.4 min · 2026-11-25 · `158358e4`* | — | — | — |
+| **T11** Atacante com muitas identidades | P6 · P5 | ok · 7/7 conf. · 0.0 min · 2026-11-25 · `158358e4`* | — | — | — |
 
 ## Gabarito e última conferência
 

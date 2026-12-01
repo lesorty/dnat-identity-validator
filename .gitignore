@@ -78,3 +78,7 @@ vm_runtime/output/
 
 # Pilha de desenvolvimento no ar (e2e/dev_stack.js)
 smart-contract/.dev_stack.json
+
+# Resultados dos testes trazidos da VM (tools/cloud/trazer.sh): entra TUDO no git, logs e vetores pequenos
+# inclusive, para nada se perder (01/12). O pacote já deixa de fora os arquivos > 50 MB (fora_do_pacote.json).
+!resultados_nuvem/**

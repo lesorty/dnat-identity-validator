@@ -8,6 +8,7 @@ Estado em 26/11/2026 (o piloto vem antes da campanha; o tamanho da campanha se d
 
 | Rodada | Pode rodar? | O que segura |
 |---|---|---|
+| **Demo na CPU** (01/12; `preparar_testes.sh --demo`, `campanha_gpu.sh iniciar demo`, <1 h numa c3-standard-8 TDX; não é dado; `DEMO_CPU.md`) | **Sim** | nada; é a prova de conceito para o orientador |
 | **Ensaio** (`campanha_gpu.sh iniciar ensaio`, ~30 min, não é dado; **T-1415**) | **Sim**, assim que a VM existir (T-1603) | nada no código; o ensaio é justamente a conferência da GPU |
 | **Piloto** (`campanha_gpu.sh iniciar piloto`, ~3 h de GPU, não é dado; decidido em 26/11) | **Sim**, é a **primeira** rodada (o ensaio fica opcional) | nada: prereg e bateria próprios, sem congelamento nem revisão humana; o tamanho de cada teste está em `HORAS_GPU.md` §0 |
 | **Fase 1** (T1, T9, T10, T11, T2) | **Não** | bateria final e parte secreta (**T-304**): o T1 empacota a bateria da campanha, e o T2 depende do T1; congelar o commit (`make congelar`) antes de rodar |
@@ -59,8 +60,7 @@ Para fora da VM:
 | O quê | Quando | Leva | Destino |
 |---|---|---|---|
 | Cópia para o bucket (`DNAT_BUCKET=gs://...` ao iniciar) | depois de **cada passo** e no fim de cada teste | tudo dos testes (com textos), o acompanhamento, o log do serviço e a ficha | bucket do projeto (fora do git) |
-| Pacote leve (`make testes-pacote`) | no fim da rodada (automático) | tudo, menos textos gerados e respostas dos jobs (T-211) | `make importar` → `resultados_nuvem/` → git |
-| Pacote completo (`make testes-pacote ARGS=--completo`) | no fim da rodada (automático) | também textos, respostas, referências do pai, adaptadores LoRA e log do serviço; só pesos grandes (> 50 MB) ficam de fora, porque se refazem pela receita | notebook e bucket, **fora do git** |
+| Pacote completo (`make testes-pacote`, o padrão desde 01/12) | no fim da rodada (automático) | tudo: textos, respostas, referências do pai, derivados (receitas, adaptadores), bateria, gerações do determinismo, o que os resultados citam, ficha e log do serviço; arquivos > 50 MB ficam de fora, listados com o SHA-256 em `fora_do_pacote.json` | `tools/cloud/trazer.sh usuario@vm PERFIL` → `resultados_nuvem/` → **git** |
 | Acompanhamento (`DSN2027/testes/`) | a cada teste | tabela, gabarito, última conferência, histórico | git |
 
 O disco da VM sobrevive à preempção (Spot com término STOP), mas não a apagar a VM. Por isso use o

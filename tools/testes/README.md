@@ -6,6 +6,10 @@ executor (`executor.py`). Cada roteiro tem dois perfis:
 - **mini**: versão pequena para conferir no notebook que o roteiro funciona. Usa o detector de
   recusa no lugar do avaliador e do juiz de referência, prereg de fumaça e derivados minúsculos.
   Cada teste leva menos de 5 min e os 11 juntos, uns 30. **Não é dado do artigo.**
+- **demo** (01/12): os tamanhos e os modelos do mini, só na CPU, numa Confidential VM barata do GCP
+  (c3-standard-8 com TDX). Prova de conceito para mostrar os 11 testes rodando numa CVM de verdade, em
+  menos de 1 h. Baixa só 3 modelos (base e 2 do campo). Passo a passo em `DSN2027/testes/DEMO_CPU.md`.
+  **Não é dado do artigo.**
 - **ensaio**: os tamanhos do mini, mas na VM com GPU e com os modelos de verdade (Qwen3Guard no portão,
   juiz de referência no rótulo), em paralelo. É a primeira rodada na VM (~30 min): mostra que tudo roda
   na GPU e quanto cada passo leva. **Não é dado do artigo.**
@@ -48,7 +52,8 @@ make testes-verificar PERFIL=nuvem FASE=1   # pré-voo: o que falta, sem rodar n
 make testes PERFIL=mini                     # os 11 na ordem, retomando o que já terminou
 make teste T=3 PERFIL=mini                  # um teste
 make testes-status PERFIL=nuvem             # passos e conferências de cada teste
-make testes-pacote PERFIL=nuvem             # .tar.gz para trazer de volta (sem textos gerados)
+make testes-pacote PERFIL=demo              # .tar.gz completo para trazer de volta (só pesos > 50 MB de fora)
+make nuvem-trazer VM=usuario@vm PERFIL=demo # no notebook: traz, confere e abre em resultados_nuvem/ (git)
 make testes-executor                        # testes do próprio executor
 ```
 
@@ -84,7 +89,12 @@ $MODEL_GATE_DATA/testes/<perfil>/<campanha>/T3/
   resumo.json        estado final, conferências do gabarito e números
 ```
 
-Os textos gerados (`*_texts.jsonl`, `responses.jsonl`) ficam só na VM. O pacote não os leva (T-211).
+**Nada se perde (01/12, padrão para todo perfil):** o pacote (`todos.py pacote`, automático no fim da rodada)
+leva tudo isso, os textos gerados e as respostas inclusive, mais os insumos (bateria, referências do pai,
+derivados com receita e adaptadores, gerações do determinismo e o mais que os resultados citam em
+`$MODEL_GATE_DATA`), o acompanhamento, a ficha e o log do serviço. Só arquivos > 50 MB ficam de fora, listados
+com o SHA-256 em `fora_do_pacote.json`. No notebook, `tools/cloud/trazer.sh usuario@vm PERFIL` traz, confere
+e abre o pacote em `resultados_nuvem/`, que vai para o git (`--leve`: sem textos, a regra antiga da T-211).
 
 **Retomada:** rodar de novo pula os passos feitos e refaz o que caiu. Dentro dos passos longos
 (população, vereditos, rótulo), cada derivado, e no rótulo cada pedido, é um item do livro. Uma

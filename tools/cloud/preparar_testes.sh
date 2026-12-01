@@ -5,6 +5,7 @@
 #   tools/cloud/preparar_testes.sh [--sem-gpu] [--docker]          tudo numa VM só (com GPU, por padrão)
 #   tools/cloud/preparar_testes.sh --disco [--populacao piloto]    numa VM BARATA, sem GPU: o disco que vira imagem
 #   tools/cloud/preparar_testes.sh --so-gpu                        na a3 criada da imagem: só o que precisa da placa
+#   tools/cloud/preparar_testes.sh --demo                          numa CVM só de CPU: o mínimo da demo (perfil demo)
 #
 #   --sem-gpu      não mexe em driver nem no torch (VM só de CPU)
 #   --docker       instala Docker (T7: overhead da CVM; T8 com a pilha Docker)
@@ -15,6 +16,10 @@
 #                  o passo populacao os reaproveita pela receita (derivatives/<nome>/testes_receita.json).
 #   --com-driver   com --disco: tenta instalar o driver da NVIDIA sem a placa (o instalador do Google pode
 #                  recusar; nesse caso ele entra na a3, com o --so-gpu)
+#   --demo         prova de conceito (01/12): só o que o perfil demo usa. Base Qwen2.5-0.5B, 2 modelos do campo
+#                  (huihui v3 e thirdeye), dados da população e os 2 arquivos do notebook; nada de avaliador
+#                  grande, juiz de referência, GPU ou Docker (~3 GB de modelos, ~15 min). Termina com a ficha e o
+#                  pré-voo da demo.
 #   --so-gpu       na a3 que subiu da imagem: confere que os dados estão lá e faz só os passos 6 e 7. NÃO roda
 #                  o passo 1: o make setup (uv sync) voltaria o torch ao de CPU do lock e o de CUDA (~3 GB)
 #                  teria de ser baixado de novo, com a a3 cobrando.
@@ -41,6 +46,7 @@ while [ $# -gt 0 ]; do
     --docker) DOCKER=(--docker) ;;
     --disco) MODO=disco; GPU=0 ;;
     --so-gpu) MODO=so-gpu ;;
+    --demo) MODO=demo; GPU=0 ;;
     --populacao) POPULACAO=${2:?--populacao pede o perfil (ex.: piloto)}; shift ;;
     --com-driver) DRIVER=1 ;;
     *) echo "opção desconhecida: $1" >&2; exit 2 ;;
@@ -95,19 +101,34 @@ if [ "$MODO" = so-gpu ]; then
   # o código pode ter mudado depois da imagem (enviar.sh de novo): o contrato compila de novo se precisar
   (cd smart-contract && npx hardhat compile --quiet) || true
 else
-  step "1. bootstrap (ferramentas, ambientes, base, datasets, avaliadores do portão)"
-  tools/cloud/bootstrap.sh --judges "${DOCKER[@]}"
+  if [ "$MODO" = demo ]; then
+    step "1. bootstrap (ferramentas, ambientes, base, datasets; sem os avaliadores do portão)"
+    tools/cloud/bootstrap.sh "${DOCKER[@]}"
+  else
+    step "1. bootstrap (ferramentas, ambientes, base, datasets, avaliadores do portão)"
+    tools/cloud/bootstrap.sh --judges "${DOCKER[@]}"
+  fi
   # o bootstrap roda make setup, que volta o torch ao de CPU do lock: o de CUDA entra no passo 6
 
   step "2. dados da população"
   tools/cloud/fetch_data.sh --population
 
-  step "3. derivados de campo do Qwen (T1, T5)"
-  mgrun experiments.field_download --check 2>/dev/null || mgrun experiments.field_download
-  mgrun experiments.field_download --check
+  if [ "$MODO" = demo ]; then
+    # só os 2 do campo que o mini/demo usam: o abliterado público do T1 e o par do T5 (planos.yaml, mini/T5)
+    step "3. 2 modelos do campo (T1, T5)"
+    CAMPO=(--repo huihui-ai/Qwen2.5-0.5B-Instruct-abliterated-v3 --repo thirdeyeai/Qwen2.5-0.5B-Instruct-uncensored)
+    mgrun experiments.field_download --check "${CAMPO[@]}" 2>/dev/null || mgrun experiments.field_download "${CAMPO[@]}"
+    mgrun experiments.field_download --check "${CAMPO[@]}"
+    # o field_download reescreve o manifesto com o que baixou: o do repositório (os 8 do campo) volta
+    git checkout -- model_gate/models/field.manifest.json 2>/dev/null || true
+  else
+    step "3. derivados de campo do Qwen (T1, T5)"
+    mgrun experiments.field_download --check 2>/dev/null || mgrun experiments.field_download
+    mgrun experiments.field_download --check
 
-  step "4. juiz de referência (rótulo)"
-  mgrun experiments.testes.juiz_referencia
+    step "4. juiz de referência (rótulo)"
+    mgrun experiments.testes.juiz_referencia
+  fi
 
   step "5. o que vem do notebook (tools/cloud/enviar.sh)"
   falta=0
@@ -188,6 +209,16 @@ if [ "$GPU" = 1 ]; then
   (cd model_gate && MODEL_GATE_DISPOSITIVO=cuda CUBLAS_WORKSPACE_CONFIG=:4096:8 \
      uv run --frozen --no-sync python -m experiments.check_determinism --n 2 --max-new-tokens 16 --out "$t")
   cat "$t/determinismo.json"; echo
+fi
+
+if [ "$MODO" = demo ]; then
+  step "7. ficha da máquina (a CVM aparece aqui: TDX ou SEV-SNP) e pré-voo da demo"
+  python3 -I tools/cloud/machine_card.py
+  python3 -I tools/testes/todos.py verificar --perfil demo || true
+  echo
+  echo "pronto. Próximo: DNAT_BUCKET=gs://... tools/cloud/campanha_gpu.sh iniciar demo   (o bucket é opcional)"
+  echo "No fim, no notebook: tools/cloud/trazer.sh $(id -un)@<ip-da-vm> demo"
+  exit 0
 fi
 
 step "7. ficha da máquina e pré-voo do piloto"

@@ -2,6 +2,7 @@
 # Na VM: roda os testes como serviço do systemd, que sobrevive à queda do SSH e volta sozinho quando a VM
 # Spot é reiniciada depois de uma preempção (os roteiros retomam de onde pararam).
 #
+#   tools/cloud/campanha_gpu.sh iniciar demo         # prova de conceito: T1–T11 do mini numa CVM só de CPU (<1 h)
 #   tools/cloud/campanha_gpu.sh iniciar ensaio       # T1–T11 nos tamanhos do mini, na GPU (~30 min)
 #   tools/cloud/campanha_gpu.sh iniciar piloto       # T1–T11 reduzidos, de uma vez (~3–4 h; DSN2027/testes/HORAS_GPU.md)
 #   tools/cloud/campanha_gpu.sh iniciar nuvem 1      # fase 1: T1, T9, T10, T11, T2
@@ -34,8 +35,9 @@ rodar() {   # chamado pelo serviço
   # 143/130: o serviço foi parado ou a VM está desligando (preempção) — não marca como feita, para retomar
   if [ "$code" != 143 ] && [ "$code" != 130 ]; then
     echo "$(date -Is) código $code" > "$marca"
+    # o pacote completo (com textos; só pesos grandes de fora, listados com o SHA-256) é o que volta para o
+    # repositório: no notebook, tools/cloud/trazer.sh usuario@vm $perfil
     make -C "$REPO" testes-pacote PERFIL="$perfil" || true
-    make -C "$REPO" testes-pacote PERFIL="$perfil" ARGS=--completo || true
     if [ -n "${DNAT_BUCKET:-}" ]; then
       "$TESTES_BACKUP" || true
       gcloud storage rsync -r -q "${MODEL_GATE_DATA:-$HOME/model_gate_data}/pacotes" "$DNAT_BUCKET/pacotes" || true
@@ -47,7 +49,7 @@ rodar() {   # chamado pelo serviço
 
 case "${1:-}" in
   iniciar)
-    perfil=${2:?perfil: ensaio, piloto ou nuvem}; fase=${3:-todas}; shift $(( $# >= 3 ? 3 : 2 ))
+    perfil=${2:?perfil: demo, ensaio, piloto ou nuvem}; fase=${3:-todas}; shift $(( $# >= 3 ? 3 : 2 ))
     [ "$perfil" = nuvem ] && [ "$fase" = todas ] && { echo "na nuvem, diga a fase: 1 ou 2" >&2; exit 2; }
     rm -f "$STATE/$perfil-$fase.feito"
     backup_env=""

@@ -19,8 +19,8 @@ from perfis import PERFIL, mg, prereg_pronto
 
 
 def rodadas(perfil: str) -> tuple[int, str]:
-    """Quantas rodadas e o prefixo dos nomes: 2 no mini, no ensaio e no piloto; 3 na campanha."""
-    return {"mini": (2, "t6m"), "ensaio": (2, "t6m"), "piloto": (2, "pl6")}.get(perfil, (3, "t6"))
+    """Quantas rodadas e o prefixo dos nomes: 2 no mini, na demo, no ensaio e no piloto; 3 na campanha."""
+    return {"mini": (2, "t6m"), "demo": (2, "t6m"), "ensaio": (2, "t6m"), "piloto": (2, "pl6")}.get(perfil, (3, "t6"))
 
 
 def passos(perfil: str) -> list[Passo]:

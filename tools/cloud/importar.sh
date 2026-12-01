@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Importa um pacote da campanha (make pacote, na VM) para resultados_nuvem/<pacote>/ no repositório,
+# Importa um pacote da campanha (make pacote, na VM) ou dos testes T1–T11 (make testes-pacote) para resultados_nuvem/<pacote>/ no repositório,
 # onde a aba Resultados da interface o mostra como "nuvem", ao lado das verificações locais.
 #
 #   tools/cloud/importar.sh campanha_tst_<host>_<commit>_<data>.tar.gz
@@ -13,6 +13,8 @@ PKG="${1:?uso: tools/cloud/importar.sh PACOTE.tar.gz}"
 # A lista é lida uma vez: com pipefail, `tar | grep -q` falha por SIGPIPE quando o grep acha cedo.
 list="$(tar -tzf "$PKG")"
 name="$(printf '%s\n' "$list" | sed -n 1p | cut -d/ -f1)"
+# pacote dos testes T1–T11 (todos.py pacote): quem importa é o todos.py, que também junta o acompanhamento
+[[ "$name" == testes_* ]] && exec python3 -I "$REPO/tools/testes/todos.py" importar "$PKG"
 [[ "$name" == campanha_* ]] || { echo "não parece um pacote da campanha: $name" >&2; exit 1; }
 printf '%s\n' "$list" | grep -x "$name/pacote.json" >/dev/null || { echo "pacote sem pacote.json" >&2; exit 1; }
 # nada de caminho absoluto, subindo diretório ou fora da pasta do pacote

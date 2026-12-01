@@ -35,7 +35,7 @@ DIRECTION = {"file": "references/base_05b61d72bec3/refusal_dirs.safetensors",
 
 def plan(perfil: str, teste: str, path: Path = PLANOS) -> list[dict]:
     doc = yaml.safe_load(path.read_text())
-    perfil = "mini" if perfil == "ensaio" else perfil   # o ensaio na GPU usa o plano do mini
+    perfil = "mini" if perfil in ("demo", "ensaio") else perfil   # a demo (CPU) e o ensaio (GPU) usam o plano do mini
     try:
         rows = doc[perfil][teste]
     except KeyError:

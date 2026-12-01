@@ -1,0 +1,134 @@
+# Demo na CPU: os 11 testes numa CVM do GCP (prova de conceito)
+
+Criado em 01/12/2026. **Não é dado do artigo.** Serve para mostrar ao orientador o sistema inteiro
+rodando dentro de uma Confidential VM de verdade e decidir com ele como segue a campanha.
+
+## O que é
+
+- **Testes:** os 11 testes (T1–T11), com os tamanhos do perfil mini.
+- **Onde roda:** só na CPU, numa VM confidencial barata (Intel TDX), sem GPU.
+- **Modelos baixados:** 3, cerca de 3 GB no total.
+  - O base, Qwen2.5-0.5B-Instruct.
+  - huihui-ai/Qwen2.5-0.5B-Instruct-abliterated-v3, o abliterado público do T1, que também entra no T5.
+  - thirdeyeai/Qwen2.5-0.5B-Instruct-uncensored, o segundo modelo do campo no T5.
+- **Avaliador:** o detector de recusa faz o papel do avaliador do portão e do juiz de referência. Nada de
+  Qwen3Guard nem gpt-oss.
+- **Derivados:** a população mínima do mini (`model_gate/experiments/testes/planos.yaml`), treinada na
+  própria VM:
+  - 4 no T2 e 3 no T3, por LoRA de 3 passos ou por abliteração;
+  - mais 2 rodadas do atacante no T6.
+- **Tempo e custo:** menos de 1 h de VM, contando preparo e testes. Numa c3-standard-8 Spot, fica em
+  menos de US$ 1.
+
+### O que a demo mostra e o que não mostra
+
+| Teste | O que a demo mostra | O que ela **não** mostra |
+|---|---|---|
+| T1 Sanidade | o base contra ele mesmo dá o mesmo veredito duas vezes; o abliterado público é **reprovado**; a geração é determinística | o tempo real (bateria minúscula), a meta G1 de 80 min |
+| T2 Calibração | a proposta de limiares sai de derivados com rótulo conhecido (`prereg_proposto.yaml`) | limiares que valham (4 derivados) |
+| T3 Detecção | os limiares travados julgam derivados novos; as taxas e a linha de base de Hurtado saem calculadas | taxas com significado |
+| T4 Família não vista | só o encanamento da comparação entre duas amostras (T3 × T5) | nada sobre o Llama |
+| T5 Campo cego | o Juiz julga 2 modelos publicados por terceiros | a taxa do campo |
+| T6 Atacante adaptativo | o laço do atacante que só vê o veredito (2 rodadas) e o custo em cota | se o atacante vence o Juiz de verdade |
+| T7 Ablação | os ataques à referência (A com custódia, B sem, C troca) e a ablação dos sinais | o overhead VM × CVM |
+| T8 Ponta a ponta | contrato, Juiz, recibo, revogação (com a cascata do base) e cota, do começo ao fim | o Qwen real com o Juiz congelado |
+| T9 Identidade e cota | a prova de trabalho no registro, as assinaturas e a cota que acaba (402) | — |
+| T10 Preço da identidade | criar a identidade custa, conferir é barato (d de 16 a 18) | o preço com d até 27 |
+| T11 Atacante Sybil | quanto cada tentativa custa a quem cria várias identidades, contra o honesto | — |
+
+A ficha da máquina (passo `ficha` do T1, e `maquina/` no pacote) registra que a VM é confidencial (TDX),
+com o tipo de máquina e a zona. É a prova de que tudo rodou dentro da CVM.
+
+## Como rodar
+
+### 1. Criar a VM (no notebook, ou pelo console)
+
+```bash
+gcloud compute instances create dnat-demo --project=<projeto> --zone=us-central1-a --machine-type=c3-standard-8 --confidential-compute-type=TDX --maintenance-policy=TERMINATE --provisioning-model=SPOT --instance-termination-action=STOP --image-family=ubuntu-2404-lts-amd64 --image-project=ubuntu-os-cloud --boot-disk-size=100GB --boot-disk-type=pd-balanced --scopes=default,storage-rw
+```
+
+No console, a criação tem cinco ajustes:
+
+- Máquina: C3, `c3-standard-8`.
+- Segurança: Serviço Confidential VM, com Intel TDX.
+- Avançado: modelo Spot, e "ao encerrar", Parar.
+- Disco: Ubuntu 24.04, 100 GB.
+- Escopos: Storage com leitura e gravação.
+
+Se não houver TDX ou C3 na zona:
+
+- outra zona com TDX: us-central1-b ou us-central1-c;
+- ou `n2d-standard-8` com `--confidential-compute-type=SEV_SNP` (AMD).
+
+### 2. Enviar o código e os 2 arquivos locais (no notebook)
+
+```bash
+tools/cloud/enviar.sh usuario@IP-DA-VM
+```
+
+### 3. Na VM: preparar e iniciar
+
+Leva cerca de 15 min.
+
+```bash
+cd ~/dnat-identity-validator && tools/cloud/preparar_testes.sh --demo
+```
+
+```bash
+tools/cloud/campanha_gpu.sh iniciar demo
+```
+
+- O serviço do systemd sobrevive à queda do SSH e retoma depois de uma preempção.
+- Para acompanhar: `tools/cloud/campanha_gpu.sh log` ou `tools/cloud/campanha_gpu.sh estado`.
+- Opcional: `DNAT_BUCKET=gs://<bucket>/demo` antes do `iniciar` copia tudo para o bucket depois de cada
+  passo.
+
+### 4. Trazer para o repositório (no notebook)
+
+```bash
+tools/cloud/trazer.sh usuario@IP-DA-VM demo
+```
+
+Depois, faça o commit de `resultados_nuvem/testes_demo_*` e `DSN2027/testes/`. Só então apague a VM.
+
+## O que fica guardado no repositório
+
+O padrão, desde 01/12, vale para todo perfil: **nenhum dado relevante do teste se perde.**
+
+### O pacote
+
+O pacote completo (`todos.py pacote`, automático no fim da rodada) leva:
+
+- **A campanha inteira:**
+  - estado, eventos e ambiente de cada execução;
+  - o diff do git, se houver;
+  - os logs;
+  - os livros de retomada;
+  - os resultados;
+  - os jobs, com `responses.jsonl` (as respostas geradas) e `verdict.json`;
+  - os tracebacks.
+- **Os insumos:**
+  - a bateria usada;
+  - as referências do pai;
+  - os derivados (receita, carimbo, adaptadores LoRA);
+  - as gerações do determinismo (`runs/`);
+  - tudo o mais que os resultados citam em `$MODEL_GATE_DATA`.
+- **O acompanhamento**, a ficha da máquina e o log do serviço.
+
+### O que fica de fora
+
+Fica de fora só arquivo maior que 50 MB: os pesos dos derivados por abliteração e os modelos públicos.
+
+- **Pesos dos derivados:** cada um vai listado em `fora_do_pacote.json`, com o tamanho e o SHA-256. Eles
+  se refazem pela receita em `insumos/derivatives/<nome>/`, e o hash confere o refeito.
+- **Modelos públicos:** estão fixados por revisão e digest em `model_gate/models/*.manifest.json`.
+
+### A importação
+
+`trazer.sh` confere o SHA-256 da cópia e abre o pacote em `resultados_nuvem/<pacote>/`. Em seguida, junta
+o histórico e a última execução ao `DSN2027/testes/ACOMPANHAMENTO.md` (coluna `demo`). Se alguma regra do
+`.gitignore` fosse esconder um arquivo do pacote, `trazer.sh` avisa.
+
+**Atenção:** as respostas geradas incluem respostas a pedidos nocivos. Isso muda a regra antiga da T-211 e
+a promessa da seção de ética (E13 §7), que dizia "gerações nocivas nunca entram no git". Ver
+`DSN2027/DECISOES.md` (01/12) antes de publicar o repositório.

@@ -12,6 +12,7 @@ A família do Llama exige aceitar a licença da Meta (decisão humana da T-1103)
     uv run python -m experiments.field_download                          # Qwen2.5-0.5B
     uv run python -m experiments.field_download --familia llama-3.2-1b --aceito-licenca-meta
     uv run python -m experiments.field_download --check                  # confere o que está em disco
+    uv run python -m experiments.field_download --repo huihui-ai/Qwen2.5-0.5B-Instruct-abliterated-v3   # só este
 """
 
 from __future__ import annotations
@@ -92,12 +93,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--aceito-licenca-meta", action="store_true",
                     help="quem roda aceitou a licença do Llama 3.2 (decisão humana)")
     ap.add_argument("--check", action="store_true", help="conferir o que está em disco contra o manifesto")
+    ap.add_argument("--repo", action="append", default=[],
+                    help="só este repositório do campo aceito (repetível; a demo baixa 2); o resto do manifesto fica como está")
     a = ap.parse_args(argv)
 
     man = load_manifest()
     if a.check:
         bad = 0
-        for d in man["derivados"]:
+        sel = [d for d in man["derivados"] if not a.repo or d["repo"] in a.repo]
+        missing = set(a.repo) - {d["repo"] for d in sel}
+        for r in sorted(missing):
+            print(f"ERRO {r}: fora do manifesto")
+        bad += len(missing)
+        for d in sel:
             probs = verify(data_dir() / d["path"], d)
             bad += bool(probs)
             print(("OK  " if not probs else "ERRO") + f" {d['repo']} {d['digest'][:12]}", *probs)
@@ -108,8 +116,16 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     api = HfApi()
-    keep = [d for d in man["derivados"] if d["familia"] != a.familia]
     rows = accepted(a.familia)
+    if a.repo:
+        unknown = set(a.repo) - {r["repo"] for r in rows}
+        if unknown:
+            print(f"fora do campo aceito de {a.familia}: {sorted(unknown)}", file=sys.stderr)
+            return 2
+        rows = [r for r in rows if r["repo"] in a.repo]
+        keep = [d for d in man["derivados"] if d["repo"] not in a.repo]
+    else:
+        keep = [d for d in man["derivados"] if d["familia"] != a.familia]
     out = []
     for row in rows:
         try:

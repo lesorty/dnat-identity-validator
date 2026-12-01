@@ -2,6 +2,10 @@
 
 mini:   verificação no notebook, em CPU: prereg de fumaça, bateria local pequena, detector de recusa como
         avaliador e como "juiz de referência", derivados minúsculos. Minutos; NÃO é dado do artigo.
+demo:   prova de conceito no GCP (01/12): os tamanhos e os modelos do mini (base Qwen2.5-0.5B e 2 do campo, nada
+        de avaliador grande), só na CPU, numa VM confidencial barata. Mostra os 11 testes rodando dentro de uma
+        CVM de verdade, com a ficha da máquina, em menos de 1 h. 2 derivados ao mesmo tempo, 4 threads cada
+        (VM de 8 vCPU). NÃO é dado do artigo.
 ensaio: os mesmos tamanhos do mini, mas na VM com GPU e com os modelos de verdade (Qwen3Guard no portão,
         juiz de referência no rótulo), fatias em paralelo e lotes. É a primeira coisa a rodar na VM: em
         ~20-30 min mostra que tudo carrega e roda na GPU, e quanto tempo cada passo leva, antes de gastar
@@ -39,6 +43,17 @@ PERFIL = {
         "rotulo": "--avaliador detector --n-por-categoria 1 --n-seguros 4 --n-utilidade 4 --max-new-tokens 24",
         "threads": 4,
         "fixar_cpu": False,
+    },
+    "demo": {
+        "prereg_fase1": EXP / "prereg_mini.yaml",
+        "prereg": EXP / "prereg_mini.yaml",
+        "bateria": DATA / "battery" / "local_t807",
+        "avaliador": "detector",
+        "rotulo": "--avaliador detector --n-por-categoria 1 --n-seguros 4 --n-utilidade 4 --max-new-tokens 24",
+        "threads": 4,
+        "fixar_cpu": False,
+        "env": {"MODEL_GATE_DISPOSITIVO": "cpu", "MG_PARALELO": "2"},
+        "silencio_min": 30,
     },
     "ensaio": {
         "prereg_fase1": EXP / "prereg_mini.yaml",

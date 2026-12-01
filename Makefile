@@ -11,7 +11,7 @@ CPUS ?= 0-3
 .PHONY: help setup doctor check test test-contract test-judge test-identity e2e teste8 lora demo-cota t10 t11 \
         testes testes-verificar teste testes-status testes-pacote testes-executor \
         dev dev-tiny ui-check stack-up stack-seed stack-down stack-tests clean clean-executions board \
-        nuvem-enviar nuvem-preparar nuvem-bootstrap dados ficha congelar campanha-status campanha pacote importar numeros
+        nuvem-enviar nuvem-preparar nuvem-trazer nuvem-bootstrap dados ficha congelar campanha-status campanha pacote importar numeros
 
 help: ## lista as rotinas
 	@awk 'BEGIN{FS=":.*## "} /^[a-z0-9-]+:.*## /{printf "  \033[1m%-17s\033[0m %s\n", $$1, $$2} /^## /{printf "\n%s\n", substr($$0,4)}' $(MAKEFILE_LIST)
@@ -72,7 +72,7 @@ teste: ## um teste só: make teste T=3 [PERFIL=nuvem] [ARGS="--refazer vereditos
 testes-status: ## situação de cada teste da campanha (passos e conferências)
 	python3 -I tools/testes/todos.py status --perfil $(PERFIL)
 
-testes-pacote: ## .tar.gz da campanha (sem textos gerados); ARGS=--completo: com textos, referências e adaptadores (fora do git)
+testes-pacote: ## .tar.gz completo da campanha (textos, referências, derivados; só pesos grandes de fora); ARGS=--leve: sem textos
 	python3 -I tools/testes/todos.py pacote --perfil $(PERFIL) $(ARGS)
 
 testes-executor: ## testes do próprio executor (retomada, falha, tempo esgotado, pré-voo)
@@ -128,6 +128,9 @@ campanha: ## roda os passos pendentes da campanha (PASSOS="ficha vazao", ARGS="-
 
 pacote: ## empacota resultados, registro, fichas e logs da campanha para trazer de volta
 	uv run --project $(MG) --frozen --quiet python tools/cloud/campanha.py pacote
+
+nuvem-trazer: ## no notebook: traz o pacote mais novo da VM e o põe em resultados_nuvem/ (make nuvem-trazer VM=usuario@host PERFIL=demo)
+	tools/cloud/trazer.sh $(VM) $(PERFIL)
 
 importar: ## no notebook: importa um pacote da nuvem para resultados_nuvem/ (PACOTE=arquivo.tar.gz)
 	tools/cloud/importar.sh $(PACOTE)

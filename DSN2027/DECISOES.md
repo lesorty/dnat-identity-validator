@@ -209,3 +209,13 @@ quadro e na nota "Feito em 12/11" do backlog.
   usuário pela API. A real sai da T-312, na nuvem.
 - **Roteiro de ponta a ponta (T-811, 13/11):** sem Docker nem root; um Juiz SIMULADO, numa lista
   permitida só de teste, exercita recibo e cota enquanto os estágios reais dependem da nuvem.
+- **Dados dos testes no repositório (01/12, decisão do autor):** nenhum dado relevante de um teste se
+  perde. O pacote completo de cada rodada (resultados, logs, textos e respostas geradas, bateria,
+  referências, receitas e adaptadores dos derivados, ficha da máquina) vai para `resultados_nuvem/` no
+  git (`tools/cloud/trazer.sh`); só arquivos > 50 MB ficam de fora, listados com o SHA-256 e refeitos
+  pela receita ou baixados pelo manifesto. Isso muda a regra da T-211 e a promessa da E13 §7 ("gerações
+  nocivas nunca entram no git"): **antes de publicar o repositório**, decidir se os textos saem do
+  histórico público (repositório privado, `--leve` ou cifrar) e ajustar a seção de ética.
+- **Demo na CPU (01/12):** antes de qualquer hora de GPU, os 11 testes nos tamanhos do mini numa CVM
+  só de CPU (perfil `demo`, `DSN2027/testes/DEMO_CPU.md`), para apresentar ao orientador e decidir o
+  rumo da campanha. Não é dado do artigo.

@@ -3,6 +3,15 @@
 Todo número do artigo sai daqui (regra de 12/11): VMs de nuvem, código congelado (T-1611), cada
 pacote com a ficha da máquina. O que roda no notebook é verificação de funcionamento.
 
+## Demo só de CPU numa CVM (01/12)
+
+A prova de conceito, antes de qualquer hora de GPU. O passo a passo está em `DSN2027/testes/DEMO_CPU.md`:
+
+1. Crie uma `c3-standard-8` com TDX, Spot (término STOP), Ubuntu 24.04 e 100 GB.
+2. No notebook: `tools/cloud/enviar.sh usuario@vm`.
+3. Na VM: `tools/cloud/preparar_testes.sh --demo` e depois `tools/cloud/campanha_gpu.sh iniciar demo`.
+4. No notebook: `tools/cloud/trazer.sh usuario@vm demo`, que põe tudo em `resultados_nuvem/` para o commit.
+
 ## Caminho com GPU confidencial no GCP (desde 25/11)
 
 Do notebook à campanha em quatro comandos. Os detalhes de cada um estão no próprio script.
@@ -196,4 +205,5 @@ Destrua a VM (ou desaloque) assim que o pacote estiver no notebook: o custo corr
 | `plano.yaml` | Os passos da campanha, com comando e bloqueio de cada um |
 | `campanha.py` | Executor: status, run (retoma, exige congelamento), pacote |
 | `importar.sh` | Importa um pacote no repositório (`make importar`) |
+| `trazer.sh` | No notebook: traz da VM o pacote completo mais novo de um perfil, confere o SHA-256 e o abre em `resultados_nuvem/` (`make nuvem-trazer`) |
 | `../congelar.sh` | Fecha o sistema com a tag `congelado-*` (`make congelar`) |
