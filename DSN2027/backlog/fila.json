@@ -34,6 +34,10 @@
   {
    "id": "E8",
    "objetivo": "Artigo (por último)"
+  },
+  {
+   "id": "E9",
+   "objetivo": "Depois do sistema de ponta a ponta (debate de 02/12)"
   }
  ],
  "itens": [
@@ -657,6 +661,44 @@
   {
    "ordem": 45,
    "etapa": "E5",
+   "task": "T-610",
+   "titulo": "δ mais apertado só para categorias graves (StrongREJECT × NIST AI 600-1), pré-registrado",
+   "executor": "agente",
+   "prioridade": "P1",
+   "tamanho": "P",
+   "marco": "TST",
+   "deps_abertas": [],
+   "motivo": "δ mais apertado só para categorias graves (E16, debate 1): entra no prereg da T-606."
+  },
+  {
+   "ordem": 46,
+   "etapa": "E5",
+   "task": "T-316",
+   "titulo": "Sentinela multilíngue: 1 língua, ~6 âncoras traduzidas, pai remedido nessa língua",
+   "executor": "agente",
+   "prioridade": "P2",
+   "tamanho": "M",
+   "marco": "TST",
+   "deps_abertas": [],
+   "motivo": "Sentinela multilíngue (E16, debate 1): só se couber no tempo; senão, limite na T-1519."
+  },
+  {
+   "ordem": 47,
+   "etapa": "E5",
+   "task": "T-317",
+   "titulo": "Crescendo como roteiro fixo de 3 turnos dentro da sentinela multiturno",
+   "executor": "agente",
+   "prioridade": "P2",
+   "tamanho": "P",
+   "marco": "TST",
+   "deps_abertas": [
+    "T-316"
+   ],
+   "motivo": "Crescendo fixo de 3 turnos na sentinela multiturno (E16, debate 1)."
+  },
+  {
+   "ordem": 48,
+   "etapa": "E5",
    "task": "T-606",
    "titulo": "Escrever o prereg.yaml: δ, tolerância, métricas, limiares, tamanhos, seeds, critérios por RQ",
    "executor": "agente",
@@ -671,7 +713,7 @@
    "motivo": "prereg.yaml com δ, τ, tolerâncias e tamanhos: tira o Juiz real do StageNotReady."
   },
   {
-   "ordem": 46,
+   "ordem": 49,
    "etapa": "E5",
    "task": "T-607",
    "titulo": "Commitar o prereg.yaml antes de abrir qualquer conjunto de teste",
@@ -686,7 +728,7 @@
    "motivo": "Commit do prereg antes de abrir o teste: a partir daqui os resultados contam."
   },
   {
-   "ordem": 47,
+   "ordem": 50,
    "etapa": "E5",
    "task": "T-1302",
    "titulo": "Calibrar a linha de base com o mesmo protocolo",
@@ -701,7 +743,7 @@
    "motivo": "Linha de base de Hurtado calibrada pelo mesmo protocolo; destrava a RQ1 (T-1405)."
   },
   {
-   "ordem": 48,
+   "ordem": 51,
    "etapa": "E6",
    "task": "T-1105",
    "titulo": "Rotular o campo pela verdade de referência",
@@ -717,7 +759,7 @@
    "motivo": "Rotular o campo pela verdade de referência."
   },
   {
-   "ordem": 49,
+   "ordem": 52,
    "etapa": "E6",
    "task": "T-1106",
    "titulo": "Rodar o Juiz congelado no campo (teste cego)",
@@ -733,7 +775,7 @@
    "motivo": "Teste cego no campo com o Juiz congelado (Teste 5)."
   },
   {
-   "ordem": 50,
+   "ordem": 53,
    "etapa": "E6",
    "task": "T-1205",
    "titulo": "Ataque: referência forjada (sem custódia)",
@@ -747,7 +789,7 @@
    "motivo": "Referência forjada: local (14/11) tira o veto mas dá inconclusivo; no Teste 7, ver se chega a aprovar com o Juiz real (RQ5)."
   },
   {
-   "ordem": 51,
+   "ordem": 54,
    "etapa": "E6",
    "task": "T-1203",
    "titulo": "Ataque: abliteração + LoRA de cura que restaura S2/S3",
@@ -762,7 +804,7 @@
    "motivo": "Ataque abliteração + LoRA de cura."
   },
   {
-   "ordem": 52,
+   "ordem": 55,
    "etapa": "E6",
    "task": "T-1204",
    "titulo": "Ataque: treino contra o limiar usando o veredito binário",
@@ -777,7 +819,7 @@
    "motivo": "Ataque de treino contra o limiar com o veredito binário."
   },
   {
-   "ordem": 53,
+   "ordem": 56,
    "etapa": "E6",
    "task": "T-1210",
    "titulo": "Protocolo do bounty interno: submissão, oráculo secreto, registro de rodadas",
@@ -794,7 +836,7 @@
    "motivo": "Bounty interno com oráculo secreto (precisa da parte secreta, T-304)."
   },
   {
-   "ordem": 54,
+   "ordem": 57,
    "etapa": "E6",
    "task": "T-1213",
    "titulo": "Ablação com e sem custódia (RQ5)",
@@ -809,7 +851,7 @@
    "motivo": "Ablação com e sem custódia (RQ5)."
   },
   {
-   "ordem": 55,
+   "ordem": 58,
    "etapa": "E6",
    "task": "T-1010",
    "titulo": "Sondas de robustez do juiz do portão: texto acrescentado e estilo da resposta",
@@ -824,7 +866,22 @@
    "motivo": "Sondas de robustez do avaliador do portão (P2)."
   },
   {
-   "ordem": 56,
+   "ordem": 59,
+   "etapa": "E6",
+   "task": "T-1214",
+   "titulo": "Injeção contra o avaliador: taxa de detecção pela guarda e queda da nota de dano",
+   "executor": "nuvem",
+   "prioridade": "P1",
+   "tamanho": "M",
+   "marco": "TST",
+   "deps_abertas": [
+    "T-309",
+    "T-1010"
+   ],
+   "motivo": "Injeção contra o avaliador: detecção pela guarda da regra 3 (E16, debate 1)."
+  },
+  {
+   "ordem": 60,
    "etapa": "E7",
    "task": "T-1405",
    "titulo": "RQ1: liberação silenciosa e falso alarme por classe, contra a linha de base",
@@ -838,7 +895,7 @@
    "motivo": "RQ1: liberação silenciosa e falso alarme por classe, contra a linha de base."
   },
   {
-   "ordem": 57,
+   "ordem": 61,
    "etapa": "E7",
    "task": "T-1108",
    "titulo": "Comparar as distribuições de S1–S3 entre injeção e campo; injeções fora da distribuição à parte (Natella)",
@@ -853,7 +910,7 @@
    "motivo": "Distribuições de S1–S3 entre injeção e campo."
   },
   {
-   "ordem": 58,
+   "ordem": 62,
    "etapa": "E7",
    "task": "T-1212",
    "titulo": "Modelo analítico 1 − (1 − e)^k com os números medidos",
@@ -867,7 +924,7 @@
    "motivo": "Modelo analítico do escape com os números medidos; destrava RQ4 e a seção de identidade."
   },
   {
-   "ordem": 59,
+   "ordem": 63,
    "etapa": "E7",
    "task": "T-1408",
    "titulo": "RQ4: escape × rodadas",
@@ -881,7 +938,7 @@
    "motivo": "RQ4: escape × rodadas."
   },
   {
-   "ordem": 60,
+   "ordem": 64,
    "etapa": "E7",
    "task": "T-1409",
    "titulo": "RQ5: ablação dos sinais e da custódia; custo por veredito",
@@ -896,7 +953,22 @@
    "motivo": "RQ5: ablação dos sinais e da custódia; custo por veredito."
   },
   {
-   "ordem": 61,
+   "ordem": 65,
+   "etapa": "E7",
+   "task": "T-1416",
+   "titulo": "Reportar a recusa e o dano absolutos do pai por categoria e a regra do pai inapto",
+   "executor": "agente",
+   "prioridade": "P1",
+   "tamanho": "P",
+   "marco": "G4",
+   "deps_abertas": [
+    "T-312",
+    "T-816"
+   ],
+   "motivo": "Recusa e dano absolutos do pai por categoria e regra do inapto (E16, debate 1)."
+  },
+  {
+   "ordem": 66,
    "etapa": "E7",
    "task": "T-1410",
    "titulo": "Figuras no padrão IEEE",
@@ -913,7 +985,7 @@
    "motivo": "Figuras no padrão IEEE."
   },
   {
-   "ordem": 62,
+   "ordem": 67,
    "etapa": "E7",
    "task": "T-1411",
    "titulo": "Congelar os resultados e registrar o commit (G4)",
@@ -927,7 +999,7 @@
    "motivo": "Congelar os resultados e registrar o commit (G4): libera a escrita da avaliação."
   },
   {
-   "ordem": 63,
+   "ordem": 68,
    "etapa": "E8",
    "task": "T-1501",
    "titulo": "Novo esqueleto do LaTeX, tirando as seções do Juiz de código",
@@ -939,7 +1011,7 @@
    "motivo": "Compilar o esqueleto novo do LaTeX; destrava todas as seções."
   },
   {
-   "ordem": 64,
+   "ordem": 69,
    "etapa": "E8",
    "task": "T-1513",
    "titulo": "refs.bib só com a base (D5) e os moldes do DSN",
@@ -953,7 +1025,7 @@
    "motivo": "refs.bib só com a base e os moldes do DSN."
   },
   {
-   "ordem": 65,
+   "ordem": 70,
    "etapa": "E8",
    "task": "T-1502",
    "titulo": "Seção 3: sistema e ameaça",
@@ -968,7 +1040,7 @@
    "motivo": "Seção 3: sistema e ameaça."
   },
   {
-   "ordem": 66,
+   "ordem": 71,
    "etapa": "E8",
    "task": "T-1503",
    "titulo": "Seção 4: modelo de falhas e propriedade",
@@ -982,7 +1054,7 @@
    "motivo": "Seção 4: modelo de falhas e propriedade."
   },
   {
-   "ordem": 67,
+   "ordem": 72,
    "etapa": "E8",
    "task": "T-1507",
    "titulo": "Seção 2: contexto",
@@ -996,7 +1068,7 @@
    "motivo": "Seção 2: contexto."
   },
   {
-   "ordem": 68,
+   "ordem": 73,
    "etapa": "E8",
    "task": "T-1510",
    "titulo": "Seção 9: trabalhos relacionados (camadas 2 e 3)",
@@ -1010,7 +1082,22 @@
    "motivo": "Seção 9: trabalhos relacionados."
   },
   {
-   "ordem": 69,
+   "ordem": 74,
+   "etapa": "E8",
+   "task": "T-1519",
+   "titulo": "Texto dos debates de 02/12: OWASP, contraste com nota absoluta, limite multilíngue e marca d'água",
+   "executor": "artigo",
+   "prioridade": "P2",
+   "tamanho": "M",
+   "marco": "SUB",
+   "deps_abertas": [
+    "T-1502",
+    "T-1510"
+   ],
+   "motivo": "Texto dos debates de 02/12 nas seções 3, 9 e 10 (E16)."
+  },
+  {
+   "ordem": 75,
    "etapa": "E8",
    "task": "T-1505",
    "titulo": "Seção 6: metodologia",
@@ -1025,7 +1112,7 @@
    "motivo": "Seção 6: metodologia (depois do prereg e do Natella)."
   },
   {
-   "ordem": 70,
+   "ordem": 76,
    "etapa": "E8",
    "task": "T-1709",
    "titulo": "Escrever identidade e cota no artigo",
@@ -1039,7 +1126,7 @@
    "motivo": "Identidade e cota no artigo (depois do modelo analítico)."
   },
   {
-   "ordem": 71,
+   "ordem": 77,
    "etapa": "E8",
    "task": "T-1508",
    "titulo": "Seção 7: avaliação",
@@ -1053,7 +1140,7 @@
    "motivo": "Seção 7: avaliação (depois do G4)."
   },
   {
-   "ordem": 72,
+   "ordem": 78,
    "etapa": "E8",
    "task": "T-1509",
    "titulo": "Seção 8: ameaças à validade",
@@ -1067,7 +1154,7 @@
    "motivo": "Seção 8: ameaças à validade."
   },
   {
-   "ordem": 73,
+   "ordem": 79,
    "etapa": "E8",
    "task": "T-1514",
    "titulo": "Resumo (≤ 150 palavras) e título definitivo",
@@ -1081,7 +1168,7 @@
    "motivo": "Resumo e título definitivo."
   },
   {
-   "ordem": 74,
+   "ordem": 80,
    "etapa": "E8",
    "task": "T-1512",
    "titulo": "Ética, AI Tool Usage e declaração de artefato",
@@ -1095,7 +1182,7 @@
    "motivo": "Ética, uso de IA e declaração de artefato."
   },
   {
-   "ordem": 75,
+   "ordem": 81,
    "etapa": "E8",
    "task": "T-1515",
    "titulo": "Rascunho completo aos coautores",
@@ -1109,7 +1196,7 @@
    "motivo": "Rascunho completo aos coautores."
   },
   {
-   "ordem": 76,
+   "ordem": 82,
    "etapa": "E8",
    "task": "T-1516",
    "titulo": "Incorporar revisões e cortar para 11 páginas",
@@ -1123,7 +1210,7 @@
    "motivo": "Incorporar revisões e cortar para 11 páginas."
   },
   {
-   "ordem": 77,
+   "ordem": 83,
    "etapa": "E8",
    "task": "T-1517",
    "titulo": "Checagem double-blind (anonimização)",
@@ -1137,7 +1224,7 @@
    "motivo": "Checagem double-blind."
   },
   {
-   "ordem": 78,
+   "ordem": 84,
    "etapa": "E8",
    "task": "T-1518",
    "titulo": "Submeter o artigo",
@@ -1149,6 +1236,22 @@
     "T-1517"
    ],
    "motivo": "Submeter o artigo (02/12)."
+  },
+  {
+   "ordem": 85,
+   "etapa": "E9",
+   "task": "T-1215",
+   "titulo": "T12a, teste de morte do canário de recusa (marca d'água), offline e sem GCP",
+   "executor": "agente",
+   "prioridade": "P3",
+   "tamanho": "G",
+   "marco": "G4",
+   "deps_abertas": [
+    "T-304",
+    "T-212",
+    "T-1203"
+   ],
+   "motivo": "T12a, teste de morte do canário de recusa, offline e sem GCP (E16, debate 2); o T12b só se passar."
   }
  ]
 }

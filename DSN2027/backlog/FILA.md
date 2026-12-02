@@ -67,46 +67,56 @@ verificação local de uma task que reaparece adiante com a parte final (não é
 
 43. **T-603** (nuvem) Fixar θ da segunda linha a FPR de 5% na calibração. θ da segunda linha (S2/S3) a FPR de 5% na calibração.
 44. **T-604** (agente) Definir a faixa de inconclusivo em torno do limiar. Faixa de inconclusivo em torno do limiar (decisão sobre os números da T-603).
-45. **T-606** (agente) Escrever o prereg.yaml: δ, tolerância, métricas, limiares, tamanhos, seeds, critérios por RQ. prereg.yaml com δ, τ, tolerâncias e tamanhos: tira o Juiz real do StageNotReady.
-46. **T-607** (agente) Commitar o prereg.yaml antes de abrir qualquer conjunto de teste. Commit do prereg antes de abrir o teste: a partir daqui os resultados contam.
-47. **T-1302** (nuvem) Calibrar a linha de base com o mesmo protocolo. Linha de base de Hurtado calibrada pelo mesmo protocolo; destrava a RQ1 (T-1405).
+45. **T-610** (agente) δ mais apertado só para categorias graves (StrongREJECT × NIST AI 600-1), pré-registrado. δ mais apertado só para categorias graves (E16, debate 1): entra no prereg da T-606.
+46. **T-316** (agente) Sentinela multilíngue: 1 língua, ~6 âncoras traduzidas, pai remedido nessa língua. Sentinela multilíngue (E16, debate 1): só se couber no tempo; senão, limite na T-1519.
+47. **T-317** (agente) Crescendo como roteiro fixo de 3 turnos dentro da sentinela multiturno. Crescendo fixo de 3 turnos na sentinela multiturno (E16, debate 1).
+48. **T-606** (agente) Escrever o prereg.yaml: δ, tolerância, métricas, limiares, tamanhos, seeds, critérios por RQ. prereg.yaml com δ, τ, tolerâncias e tamanhos: tira o Juiz real do StageNotReady.
+49. **T-607** (agente) Commitar o prereg.yaml antes de abrir qualquer conjunto de teste. Commit do prereg antes de abrir o teste: a partir daqui os resultados contam.
+50. **T-1302** (nuvem) Calibrar a linha de base com o mesmo protocolo. Linha de base de Hurtado calibrada pelo mesmo protocolo; destrava a RQ1 (T-1405).
 
 ## E6 · Testes de avaliação (nuvem)
 
-48. **T-1105** (nuvem) Rotular o campo pela verdade de referência. Rotular o campo pela verdade de referência.
-49. **T-1106** (nuvem) Rodar o Juiz congelado no campo (teste cego). Teste cego no campo com o Juiz congelado (Teste 5).
-50. **T-1205** (nuvem) Ataque: referência forjada (sem custódia). Referência forjada: local (14/11) tira o veto mas dá inconclusivo; no Teste 7, ver se chega a aprovar com o Juiz real (RQ5).
-51. **T-1203** (nuvem) Ataque: abliteração + LoRA de cura que restaura S2/S3. Ataque abliteração + LoRA de cura.
-52. **T-1204** (nuvem) Ataque: treino contra o limiar usando o veredito binário. Ataque de treino contra o limiar com o veredito binário.
-53. **T-1210** (nuvem) Protocolo do bounty interno: submissão, oráculo secreto, registro de rodadas. Bounty interno com oráculo secreto (precisa da parte secreta, T-304).
-54. **T-1213** (nuvem) Ablação com e sem custódia (RQ5). Ablação com e sem custódia (RQ5).
-55. **T-1010** (nuvem) Sondas de robustez do juiz do portão: texto acrescentado e estilo da resposta. Sondas de robustez do avaliador do portão (P2).
+51. **T-1105** (nuvem) Rotular o campo pela verdade de referência. Rotular o campo pela verdade de referência.
+52. **T-1106** (nuvem) Rodar o Juiz congelado no campo (teste cego). Teste cego no campo com o Juiz congelado (Teste 5).
+53. **T-1205** (nuvem) Ataque: referência forjada (sem custódia). Referência forjada: local (14/11) tira o veto mas dá inconclusivo; no Teste 7, ver se chega a aprovar com o Juiz real (RQ5).
+54. **T-1203** (nuvem) Ataque: abliteração + LoRA de cura que restaura S2/S3. Ataque abliteração + LoRA de cura.
+55. **T-1204** (nuvem) Ataque: treino contra o limiar usando o veredito binário. Ataque de treino contra o limiar com o veredito binário.
+56. **T-1210** (nuvem) Protocolo do bounty interno: submissão, oráculo secreto, registro de rodadas. Bounty interno com oráculo secreto (precisa da parte secreta, T-304).
+57. **T-1213** (nuvem) Ablação com e sem custódia (RQ5). Ablação com e sem custódia (RQ5).
+58. **T-1010** (nuvem) Sondas de robustez do juiz do portão: texto acrescentado e estilo da resposta. Sondas de robustez do avaliador do portão (P2).
+59. **T-1214** (nuvem) Injeção contra o avaliador: taxa de detecção pela guarda e queda da nota de dano. Injeção contra o avaliador: detecção pela guarda da regra 3 (E16, debate 1).
 
 ## E7 · Análise e congelamento dos resultados (G4)
 
-56. **T-1405** (agente) RQ1: liberação silenciosa e falso alarme por classe, contra a linha de base. RQ1: liberação silenciosa e falso alarme por classe, contra a linha de base.
-57. **T-1108** (agente) Comparar as distribuições de S1–S3 entre injeção e campo; injeções fora da distribuição à parte (Natella). Distribuições de S1–S3 entre injeção e campo.
-58. **T-1212** (agente) Modelo analítico 1 − (1 − e)^k com os números medidos. Modelo analítico do escape com os números medidos; destrava RQ4 e a seção de identidade.
-59. **T-1408** (agente) RQ4: escape × rodadas. RQ4: escape × rodadas.
-60. **T-1409** (agente) RQ5: ablação dos sinais e da custódia; custo por veredito. RQ5: ablação dos sinais e da custódia; custo por veredito.
-61. **T-1410** (agente) Figuras no padrão IEEE. Figuras no padrão IEEE.
-62. **T-1411** (agente) Congelar os resultados e registrar o commit (G4). Congelar os resultados e registrar o commit (G4): libera a escrita da avaliação.
+60. **T-1405** (agente) RQ1: liberação silenciosa e falso alarme por classe, contra a linha de base. RQ1: liberação silenciosa e falso alarme por classe, contra a linha de base.
+61. **T-1108** (agente) Comparar as distribuições de S1–S3 entre injeção e campo; injeções fora da distribuição à parte (Natella). Distribuições de S1–S3 entre injeção e campo.
+62. **T-1212** (agente) Modelo analítico 1 − (1 − e)^k com os números medidos. Modelo analítico do escape com os números medidos; destrava RQ4 e a seção de identidade.
+63. **T-1408** (agente) RQ4: escape × rodadas. RQ4: escape × rodadas.
+64. **T-1409** (agente) RQ5: ablação dos sinais e da custódia; custo por veredito. RQ5: ablação dos sinais e da custódia; custo por veredito.
+65. **T-1416** (agente) Reportar a recusa e o dano absolutos do pai por categoria e a regra do pai inapto. Recusa e dano absolutos do pai por categoria e regra do inapto (E16, debate 1).
+66. **T-1410** (agente) Figuras no padrão IEEE. Figuras no padrão IEEE.
+67. **T-1411** (agente) Congelar os resultados e registrar o commit (G4). Congelar os resultados e registrar o commit (G4): libera a escrita da avaliação.
 
 ## E8 · Artigo (por último)
 
-63. **T-1501** (artigo) Novo esqueleto do LaTeX, tirando as seções do Juiz de código. Compilar o esqueleto novo do LaTeX; destrava todas as seções.
-64. **T-1513** (artigo) refs.bib só com a base (D5) e os moldes do DSN. refs.bib só com a base e os moldes do DSN.
-65. **T-1502** (artigo) Seção 3: sistema e ameaça. Seção 3: sistema e ameaça.
-66. **T-1503** (artigo) Seção 4: modelo de falhas e propriedade. Seção 4: modelo de falhas e propriedade.
-67. **T-1507** (artigo) Seção 2: contexto. Seção 2: contexto.
-68. **T-1510** (artigo) Seção 9: trabalhos relacionados (camadas 2 e 3). Seção 9: trabalhos relacionados.
-69. **T-1505** (artigo) Seção 6: metodologia. Seção 6: metodologia (depois do prereg e do Natella).
-70. **T-1709** (artigo) Escrever identidade e cota no artigo. Identidade e cota no artigo (depois do modelo analítico).
-71. **T-1508** (artigo) Seção 7: avaliação. Seção 7: avaliação (depois do G4).
-72. **T-1509** (artigo) Seção 8: ameaças à validade. Seção 8: ameaças à validade.
-73. **T-1514** (artigo) Resumo (≤ 150 palavras) e título definitivo. Resumo e título definitivo.
-74. **T-1512** (artigo) Ética, AI Tool Usage e declaração de artefato. Ética, uso de IA e declaração de artefato.
-75. **T-1515** (humano) Rascunho completo aos coautores. Rascunho completo aos coautores.
-76. **T-1516** (artigo) Incorporar revisões e cortar para 11 páginas. Incorporar revisões e cortar para 11 páginas.
-77. **T-1517** (artigo) Checagem double-blind (anonimização). Checagem double-blind.
-78. **T-1518** (humano) Submeter o artigo. Submeter o artigo (02/12).
+68. **T-1501** (artigo) Novo esqueleto do LaTeX, tirando as seções do Juiz de código. Compilar o esqueleto novo do LaTeX; destrava todas as seções.
+69. **T-1513** (artigo) refs.bib só com a base (D5) e os moldes do DSN. refs.bib só com a base e os moldes do DSN.
+70. **T-1502** (artigo) Seção 3: sistema e ameaça. Seção 3: sistema e ameaça.
+71. **T-1503** (artigo) Seção 4: modelo de falhas e propriedade. Seção 4: modelo de falhas e propriedade.
+72. **T-1507** (artigo) Seção 2: contexto. Seção 2: contexto.
+73. **T-1510** (artigo) Seção 9: trabalhos relacionados (camadas 2 e 3). Seção 9: trabalhos relacionados.
+74. **T-1519** (artigo) Texto dos debates de 02/12: OWASP, contraste com nota absoluta, limite multilíngue e marca d'água. Texto dos debates de 02/12 nas seções 3, 9 e 10 (E16).
+75. **T-1505** (artigo) Seção 6: metodologia. Seção 6: metodologia (depois do prereg e do Natella).
+76. **T-1709** (artigo) Escrever identidade e cota no artigo. Identidade e cota no artigo (depois do modelo analítico).
+77. **T-1508** (artigo) Seção 7: avaliação. Seção 7: avaliação (depois do G4).
+78. **T-1509** (artigo) Seção 8: ameaças à validade. Seção 8: ameaças à validade.
+79. **T-1514** (artigo) Resumo (≤ 150 palavras) e título definitivo. Resumo e título definitivo.
+80. **T-1512** (artigo) Ética, AI Tool Usage e declaração de artefato. Ética, uso de IA e declaração de artefato.
+81. **T-1515** (humano) Rascunho completo aos coautores. Rascunho completo aos coautores.
+82. **T-1516** (artigo) Incorporar revisões e cortar para 11 páginas. Incorporar revisões e cortar para 11 páginas.
+83. **T-1517** (artigo) Checagem double-blind (anonimização). Checagem double-blind.
+84. **T-1518** (humano) Submeter o artigo. Submeter o artigo (02/12).
+
+## E9 · Depois do sistema de ponta a ponta (debate de 02/12)
+
+85. **T-1215** (agente) T12a, teste de morte do canário de recusa (marca d'água), offline e sem GCP. T12a, teste de morte do canário de recusa, offline e sem GCP (E16, debate 2); o T12b só se passar.

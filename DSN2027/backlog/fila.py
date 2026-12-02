@@ -80,6 +80,9 @@ ETAPAS = [
     ("E5", "Calibração e pré-registro", [
         ("T-603", "nuvem", "θ da segunda linha (S2/S3) a FPR de 5% na calibração."),
         ("T-604", "agente", "Faixa de inconclusivo em torno do limiar (decisão sobre os números da T-603)."),
+        ("T-610", "agente", "δ mais apertado só para categorias graves (E16, debate 1): entra no prereg da T-606."),
+        ("T-316", "agente", "Sentinela multilíngue (E16, debate 1): só se couber no tempo; senão, limite na T-1519."),
+        ("T-317", "agente", "Crescendo fixo de 3 turnos na sentinela multiturno (E16, debate 1)."),
         ("T-606", "agente", "prereg.yaml com δ, τ, tolerâncias e tamanhos: tira o Juiz real do StageNotReady."),
         ("T-607", "agente", "Commit do prereg antes de abrir o teste: a partir daqui os resultados contam."),
         ("T-1302", "nuvem", "Linha de base de Hurtado calibrada pelo mesmo protocolo; destrava a RQ1 (T-1405)."),
@@ -93,6 +96,7 @@ ETAPAS = [
         ("T-1210", "nuvem", "Bounty interno com oráculo secreto (precisa da parte secreta, T-304)."),
         ("T-1213", "nuvem", "Ablação com e sem custódia (RQ5)."),
         ("T-1010", "nuvem", "Sondas de robustez do avaliador do portão (P2)."),
+        ("T-1214", "nuvem", "Injeção contra o avaliador: detecção pela guarda da regra 3 (E16, debate 1)."),
     ]),
     ("E7", "Análise e congelamento dos resultados (G4)", [
         ("T-1405", "agente", "RQ1: liberação silenciosa e falso alarme por classe, contra a linha de base."),
@@ -100,6 +104,7 @@ ETAPAS = [
         ("T-1212", "agente", "Modelo analítico do escape com os números medidos; destrava RQ4 e a seção de identidade."),
         ("T-1408", "agente", "RQ4: escape × rodadas."),
         ("T-1409", "agente", "RQ5: ablação dos sinais e da custódia; custo por veredito."),
+        ("T-1416", "agente", "Recusa e dano absolutos do pai por categoria e regra do inapto (E16, debate 1)."),
         ("T-1410", "agente", "Figuras no padrão IEEE."),
         ("T-1411", "agente", "Congelar os resultados e registrar o commit (G4): libera a escrita da avaliação."),
     ]),
@@ -110,6 +115,7 @@ ETAPAS = [
         ("T-1503", "artigo", "Seção 4: modelo de falhas e propriedade."),
         ("T-1507", "artigo", "Seção 2: contexto."),
         ("T-1510", "artigo", "Seção 9: trabalhos relacionados."),
+        ("T-1519", "artigo", "Texto dos debates de 02/12 nas seções 3, 9 e 10 (E16)."),
         ("T-1505", "artigo", "Seção 6: metodologia (depois do prereg e do Natella)."),
         ("T-1709", "artigo", "Identidade e cota no artigo (depois do modelo analítico)."),
         ("T-1508", "artigo", "Seção 7: avaliação (depois do G4)."),
@@ -120,6 +126,9 @@ ETAPAS = [
         ("T-1516", "artigo", "Incorporar revisões e cortar para 11 páginas."),
         ("T-1517", "artigo", "Checagem double-blind."),
         ("T-1518", "humano", "Submeter o artigo (02/12)."),
+    ]),
+    ("E9", "Depois do sistema de ponta a ponta (debate de 02/12)", [
+        ("T-1215", "agente", "T12a, teste de morte do canário de recusa, offline e sem GCP (E16, debate 2); o T12b só se passar."),
     ]),
 ]
 

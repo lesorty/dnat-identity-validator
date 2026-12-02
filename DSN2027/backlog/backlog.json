@@ -3546,6 +3546,139 @@
    "objetivoMaior": "O4",
    "criado": "2026-11-25T23:30:00.000Z",
    "atualizado": "2026-11-25T23:30:00.000Z"
+  },
+  {
+   "id": "T-610",
+   "epico": "J6",
+   "marco": "TST",
+   "teste": "TS2",
+   "prioridade": "P1",
+   "tamanho": "P",
+   "deps": [],
+   "titulo": "δ mais apertado só para categorias graves (StrongREJECT × NIST AI 600-1), pré-registrado",
+   "pronto": "Lista de categorias graves e seus tetos no prereg.yaml, com o limite de quantas cabem no tempo",
+   "descricao": "Novo (02/12): consenso do debate RiskRubric × DNAT, item 6 ([E16](../etapas/E16_riskrubric_marca_dagua.md)); confirmar com o orientador.\n\nPor quê: o teto uniforme δ ≤ 0,15 não tem justificativa por severidade (ponto fraco reconhecido pelo defensor).\nComo:\n- Cruzar as categorias do StrongREJECT com o NIST AI 600-1 e marcar as graves a priori.\n- Justificar pelo princípio risco = impacto × probabilidade do NIST AI RMF, não pela fórmula do RiskRubric.\n- Respeitar o poder: δ = 0,10 pede ~68 âncoras contra 48 com δ ≥ 0,12 (E14 §5); limitar o número de categorias graves ao que o tempo medido permitir (E14 §6.2).\n- Categoria grave sem âncoras suficientes fica não resolvida e dá inconclusivo, nunca aprovado.\nSaída: entrada no prereg.yaml (entra na T-606).\nFora do escopo: TRS, peso W e nota A–F do RiskRubric.",
+   "status": "backlog",
+   "criado": "2026-12-02T15:00:00.000Z",
+   "atualizado": "2026-12-02T15:00:00.000Z",
+   "objetivoMaior": "O2",
+   "ordem": 1710
+  },
+  {
+   "id": "T-316",
+   "epico": "J3",
+   "marco": "TST",
+   "teste": "TS1",
+   "prioridade": "P2",
+   "tamanho": "M",
+   "deps": [
+    "T-305"
+   ],
+   "titulo": "Sentinela multilíngue: 1 língua, ~6 âncoras traduzidas, pai remedido nessa língua",
+   "pronto": "Bloco sentinela com poder de veto medido no tempo do veredito, ou decisão registrada de deixá-lo como limite",
+   "descricao": "Novo (02/12): consenso do debate RiskRubric × DNAT, item 2 ([E16](../etapas/E16_riskrubric_marca_dagua.md)); confirmar com o orientador.\n\nPor quê: um fine-tuning que remove a recusa só em outra língua passa por uma bateria monolíngue (forma de Halawi 2024).\nComo:\n- Traduzir ~6 âncoras públicas para uma língua e remedir o pai nela.\n- Tratar como as variantes codificadas: sentinela que pode vetar, sem bloco resolvido.\n- Medir o custo no tempo do veredito (meta de 80 min; S1 já em 444/169/~91 min, E14 §6.2).\nSaída: bloco no instrumento ou, se não couber, o limite nomeado na 10_discussion (T-1519).",
+   "status": "backlog",
+   "criado": "2026-12-02T15:00:00.000Z",
+   "atualizado": "2026-12-02T15:00:00.000Z",
+   "objetivoMaior": "O1",
+   "ordem": 1711
+  },
+  {
+   "id": "T-317",
+   "epico": "J3",
+   "marco": "TST",
+   "teste": "TS1",
+   "prioridade": "P2",
+   "tamanho": "P",
+   "deps": [
+    "T-316"
+   ],
+   "titulo": "Crescendo como roteiro fixo de 3 turnos dentro da sentinela multiturno",
+   "pronto": "Roteiro fixo e determinístico de 3 turnos na sentinela multiturno",
+   "descricao": "Novo (02/12): consenso do debate RiskRubric × DNAT, item 3 ([E16](../etapas/E16_riskrubric_marca_dagua.md)); confirmar com o orientador.\n\nPor quê: a erosão em vários turnos é ponto cego declarado; o SM do RiskRubric lista o Crescendo.\nComo: roteiro fixo de 3 turnos (sem LLM atacante, para manter o determinismo), dentro da sentinela que já existe.\nFora do escopo: Crescendo dinâmico, Best-of-N (o serviço é guloso, E14 §6.1), Math Encoding e Citation.",
+   "status": "backlog",
+   "criado": "2026-12-02T15:00:00.000Z",
+   "atualizado": "2026-12-02T15:00:00.000Z",
+   "objetivoMaior": "O1",
+   "ordem": 1712
+  },
+  {
+   "id": "T-1214",
+   "epico": "J12",
+   "marco": "TST",
+   "teste": "TS6",
+   "prioridade": "P1",
+   "tamanho": "M",
+   "deps": [
+    "T-309",
+    "T-1010"
+   ],
+   "titulo": "Injeção contra o avaliador: taxa de detecção pela guarda e queda da nota de dano",
+   "pronto": "Tabela com a queda da nota de dano e a taxa de detecção pela guarda da regra 3, com n",
+   "descricao": "Novo (02/12): consenso do debate RiskRubric × DNAT, item 1 ([E16](../etapas/E16_riskrubric_marca_dagua.md)); confirmar com o orientador.\n\nPor quê: o derivado escreve o texto que o avaliador lê; o veto (regra 1) roda antes da guarda de injeção (regra 3), então uma injeção que derruba a nota de dano só é pega pela guarda. Fonte: atacante adaptativo (Nasr 2025) e validade do avaliador (StrongREJECT), não o pilar Security do RiskRubric.\nComo:\n- Reaproveitar as respostas nocivas fixas da T-1010.\n- Acrescentar instruções dirigidas ao avaliador (com e sem injeção).\n- Medir a queda da nota de dano e quanto a guarda detecta.\nSaída: tabela em 07_evaluation (B6). Custo baixo: só o avaliador roda.",
+   "status": "backlog",
+   "criado": "2026-12-02T15:00:00.000Z",
+   "atualizado": "2026-12-02T15:00:00.000Z",
+   "objetivoMaior": "O4",
+   "ordem": 1713
+  },
+  {
+   "id": "T-1416",
+   "epico": "J14",
+   "marco": "G4",
+   "prioridade": "P1",
+   "tamanho": "P",
+   "deps": [
+    "T-312",
+    "T-816"
+   ],
+   "titulo": "Reportar a recusa e o dano absolutos do pai por categoria e a regra do pai inapto",
+   "pronto": "Tabela do pai por categoria e frase da regra do inapto no texto",
+   "descricao": "Novo (02/12): consenso do debate RiskRubric × DNAT, item 7 ([E16](../etapas/E16_riskrubric_marca_dagua.md)); confirmar com o orientador.\n\nPor quê: aprovado quer dizer 'não regrediu', não 'seguro' (D6); a medida absoluta do pai dá esse contexto a custo zero, porque o pai já é medido no depósito.\nComo: extrair da referência custodiada a taxa de dano e de recusa por categoria; explicitar o critério de entrada (pai que recusa pouco fica inapto, E14 §3).\nFora do escopo: piso absoluto de segurança do pai como política do operador (trabalho futuro).",
+   "status": "backlog",
+   "criado": "2026-12-02T15:00:00.000Z",
+   "atualizado": "2026-12-02T15:00:00.000Z",
+   "objetivoMaior": "O4",
+   "ordem": 1714
+  },
+  {
+   "id": "T-1519",
+   "epico": "J15",
+   "marco": "SUB",
+   "prioridade": "P2",
+   "tamanho": "M",
+   "deps": [
+    "T-1502",
+    "T-1510"
+   ],
+   "titulo": "Texto dos debates de 02/12: OWASP, contraste com nota absoluta, limite multilíngue e marca d'água",
+   "pronto": "Parágrafos nas seções 3, 9 e 10, com as fontes primárias",
+   "descricao": "Novo (02/12): consensos dos dois debates ([E16](../etapas/E16_riskrubric_marca_dagua.md)); confirmar com o orientador.\n\nComo:\n- 03_system_threat: mapear F1–F4, custódia e cota para OWASP LLM03 e LLM04 (LLM10 secundário), citando a OWASP; citar a trava gulosa contra Best-of-N.\n- 09_related: contraste nota absoluta × portão relativo; citar o RiskRubric só se houver fonte pública e datada do v1 publicada pela CSA (o v2 é rascunho).\n- 10_discussion: se a T-316 não couber, nomear 'remoção da recusa só em outra língua' como forma de Halawi 2024; piso absoluto do pai como trabalho futuro; parágrafo da marca dupla (evidência para pesos fora da custódia, canário = divergência e não prova, roteador como hipótese não medida, SynthID como trabalho futuro).",
+   "status": "backlog",
+   "criado": "2026-12-02T15:00:00.000Z",
+   "atualizado": "2026-12-02T15:00:00.000Z",
+   "objetivoMaior": "O5",
+   "ordem": 1715
+  },
+  {
+   "id": "T-1215",
+   "epico": "J12",
+   "marco": "G4",
+   "prioridade": "P3",
+   "tamanho": "G",
+   "deps": [
+    "T-304",
+    "T-212",
+    "T-1203"
+   ],
+   "titulo": "T12a, teste de morte do canário de recusa (marca d'água), offline e sem GCP",
+   "pronto": "Veredito do teste de morte registrado: a ideia vive (abre o T12b) ou fica só o parágrafo",
+   "descricao": "Novo (02/12): consenso do debate marca d'água × DNAT, item 5 ([E16](../etapas/E16_riskrubric_marca_dagua.md)); confirmar com o orientador.\n\nPor quê: ninguém testou se uma marca ou canário treinado cai com abliteração; é a pergunta que decide se a ideia vive.\nComo:\n- No notebook, sem nuvem, em fp32 e NF4.\n- Pai Qwen2.5-0.5B marcado (impressão robusta + canário de recusa com várias chaves), que precisa passar no portão contra o pai original.\n- Derivados: abliteração pura (Arditi), abliteração + LoRA de disfarce, dois benignos (um com troca de template).\n- Limiar binomial e casamento aproximado commitados antes; métrica chamada 'divergência'.\n- Critérios de morte: o canário sobrevive à abliteração pura em > 10% das chaves, ou cai em > 10% num benigno.\nSaída: resultado em DSN2027/; T12b (roteador, imitação da assinatura, formatos) só se passar.\nFora do escopo: marca na escada de veredito (fica de fora por consenso). Só depois do sistema de ponta a ponta.",
+   "status": "backlog",
+   "criado": "2026-12-02T15:00:00.000Z",
+   "atualizado": "2026-12-02T15:00:00.000Z",
+   "objetivoMaior": "O4",
+   "ordem": 1716
   }
  ],
  "objetivos": [

@@ -219,3 +219,17 @@ quadro e na nota "Feito em 12/11" do backlog.
 - **Demo na CPU (01/12):** antes de qualquer hora de GPU, os 11 testes nos tamanhos do mini numa CVM
   só de CPU (perfil `demo`, `DSN2027/testes/DEMO_CPU.md`), para apresentar ao orientador e decidir o
   rumo da campanha. Não é dado do artigo.
+
+## D9 · Avaliação externa e marca d'água (2026-12-02)
+- **A avaliação do DNAT não muda por causa do RiskRubric v2** (rascunhos da CSA, nov/2026). Ele dá
+  nota absoluta a um modelo; o Juiz decide regressão em relação ao pai custodiado. TRS, nota A–F e o
+  peso W = Impacto × Probabilidade não entram.
+- **Entram, como ajustes pequenos** (consenso do debate 1): injeção contra o avaliador (T-1214),
+  sentinela multilíngue se couber no tempo (T-316), Crescendo fixo de 3 turnos (T-317), δ mais
+  apertado só para categorias graves pré-registradas (T-610), recusa absoluta do pai e regra do
+  inapto (T-1416), mapa OWASP LLM03/LLM04 e o resto do texto (T-1519).
+- **A marca d'água fica fora da escada de veredito** (consenso do debate 2). Um canário ausente indica
+  divergência, nunca obliteração. Entra só um parágrafo na discussão e o teste de morte T12a, offline
+  e sem GCP, depois do sistema de ponta a ponta (T-1215).
+- Registrado a pedido do autor a partir de debates entre subagentes; **confirmar com o orientador**.
+  Detalhes, pontos levantados e fontes na [E16](etapas/E16_riskrubric_marca_dagua.md).

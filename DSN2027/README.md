@@ -64,6 +64,7 @@ nuvem (AWS, Azure, Oracle, com cartão) fica como trabalho futuro. Ver a E14 §1
 | E12 | Base teórica (A1–A5) | ✅ decidida (D5) | [E12](etapas/E12_base_teorica.md) |
 | E13 | Plano de trabalho consolidado | 📌 plano; a E14 vale sobre ele | [E13](etapas/E13_plano_trabalho.md) |
 | E14 | Especificação do Juiz (épico J1) | ✅ fechada (D6); geração única do S1 provisória, primeira medida na T-208; §18 identidade e cota (D7, 09/11) | [E14](etapas/E14_especificacao_juiz.md), [E14a](etapas/E14a_artigos_do_juiz.md) |
+| E16 | RiskRubric v2 e marca d'água: pontos fracos e dois debates entre subagentes (02/12) | 📌 registro; avaliação não muda (D9); 7 tasks novas; confirmar com o orientador | [E16](etapas/E16_riskrubric_marca_dagua.md) |
 
 A E3 (descentralização) foi concluída e **descartada** com o orientador (D3). O histórico
 completo, com o material do LADC 2026, está na tag git `ladc-2026`; o do Juiz de código e do bug
