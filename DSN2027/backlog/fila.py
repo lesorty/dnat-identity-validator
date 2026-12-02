@@ -1,4 +1,4 @@
-"""Fila de execução do board (14/11, fim do dia; verificações locais de T-414, T-1205, T-806 e campo do Qwen da T-1103 feitas): a ordem em que as tasks abertas serão pegas, por etapa.
+"""Fila de execução do board (02/12: etapa E0 com a ordem de bloqueio da D10; 14/11, fim do dia; verificações locais de T-414, T-1205, T-806 e campo do Qwen da T-1103 feitas): a ordem em que as tasks abertas serão pegas, por etapa.
 
 Gera fila.json (para consumo automático) e FILA.md (para leitura) e confere a ordem contra o
 backlog.json: toda dependência aberta de uma task tem de aparecer antes dela na fila, e toda task
@@ -27,6 +27,24 @@ HERE = Path(__file__).resolve().parent
 
 # (etapa, objetivo da etapa, [(task, executor, por que nesta posição / o que destrava)])
 ETAPAS = [
+    ("E0", "Ordem de bloqueio do ensaio com o orientador (02/12, E17 e D10): antes de tudo", [
+        ("T-1613", "humano", "Ética primeiro: dados nocivos em origin/main, com o dono, antes da reunião."),
+        ("T-1614", "humano", "Prazo do DSN de hoje: levar recomendação de alvo e cronograma, não opções."),
+        ("T-611", "agente", "M5: hoje nada aprova; a regra (b) substitui a regra 2 do combine.py."),
+        ("T-817", "agente", "C1, logo depois da M5: sem ela não há custódia nem parte secreta que valha."),
+        ("T-818", "agente", "C2: a sandbox é quem isola o usuário."),
+        ("T-819", "agente", "A5 falha fechado (uma linha)."),
+        ("T-820", "agente", "Selo antes do recibo (Q18)."),
+        ("T-821", "agente", "Correções Q30, Q15, Q45, Q10 e Q12 antes de qualquer rodada."),
+        ("T-612", "agente", "Prereg estrutural da (b) e a propriedade literal na E14."),
+        ("T-318", "agente", "Âncora pela recusa do avaliador; recontagem decide se 64 + 48 cabem."),
+        ("T-319", "agente", "Truncamento medido e regra escolhida antes."),
+        ("T-1417", "agente", "Dano basal benigno (local, CPU): escolhe a guarda 3/11 ou 4/11."),
+        ("T-1418", "agente", "Validação local da (b): portão de qualquer pedido de GPU."),
+        ("T-1615", "humano", "Onde roda a campanha: recomendação e pedido de autorização, depois da validação local."),
+        ("T-1710", "agente", "Parâmetros da identidade com o escape ≤ 0,20 por identidade."),
+        ("T-1616", "humano", "Triagem dos achados altos e médios da auditoria depois de C1, C2 e A5."),
+    ]),
     ("E1", "Decisões pedidas pelas verificações locais de 14/11", [
         ("T-816", "decisão", "Admissão do base (19/11): medição automática no depósito com estado inapto (E14 §3) ou depósito pelo operador (D8) com recusa mínima conferida; sem uma das duas, um abliterado depositado como base vira pai legítimo e a garantia relativa do Juiz fica vazia."),
         ("T-414", "decisão", "S2 sem direção válida: o procedimento fiel de Arditi (NeurIPS 2024) não acha direção de recusa no Qwen2.5-0.5B (0 de 95 candidatos) e a camada 6 não carrega a recusa; decidir o papel do S2 no veredito antes da T-1611."),
