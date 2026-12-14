@@ -4,6 +4,14 @@
 
 **Prévia em movimento:** [`roteiro_visual_previa.html`](roteiro_visual_previa.html) (também publicada como artefato no claude.ai). Mostra os 20 slides, passo a passo, e refaz cada transição.
 
+## Versão 10 (14/12/2026): ida e volta, e as peças por dentro
+
+A prévia tem **34 slides**.
+- **Ida e volta**: cada operação tem duas setas finas com rótulo, a de quem começa e a da resposta (③: “pode? (acesso + modelo)” / “✓ e os endereços”; ④: “pede o modelo (CID)” / “modelo cifrado”; ⑤: “modelo + dados + app” / “métricas”…). Depois do seu passo, as setas ficam cinza e finas. A ponta das setas tem tamanho fixo (antes crescia com a espessura da linha).
+- **CVM1 reorganizada**: API, chaves e Juiz, da esquerda para a direita. A blockchain fica acima do Juiz e o IPFS acima das chaves, e nenhuma conexão cruza outra. Depois do Juiz (⑧), o recibo vai à blockchain e o resultado volta ao usuário pelo caminho do pedido; quem usa, o dono e o auditor perguntam à blockchain se o derivado é válido.
+- **Contrato em dois slides**: S11 por que uma blockchain (blocos encadeados pelo hash, cópias que conferem; hoje, cadeia local de um nó) e S12 o que o contrato guarda, como em `DnatMarketplace.sol` (ativos, direitos de acesso, recibo do derivado, `isDerivativeUsable`).
+- **S16 o executor por dentro** (`vm_runtime/executor.py`, `start-direct.sh`, `job_vm.js`): máquina nova por ajuste, esquema fixo de saída, caixa de saída do derivado, rede entra-só, uso único.
+
 ## Versão 9 (14/12/2026): executor e Juiz como no código
 
 - O “job” virou **o executor**: uma segunda máquina confidencial, de uso único e sem rede (no código, o serviço `dnat-executor`; `jobVms` em `api-server.js`). Ele só fala com a CVM1 e é destruído antes do Juiz rodar.
