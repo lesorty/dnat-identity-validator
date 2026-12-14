@@ -4,6 +4,11 @@
 
 **Prévia em movimento:** [`roteiro_visual_previa.html`](roteiro_visual_previa.html) (também publicada como artefato no claude.ai). Mostra os 20 slides, passo a passo, e refaz cada transição.
 
+## Versão 9 (14/12/2026): executor e Juiz como no código
+
+- O “job” virou **o executor**: uma segunda máquina confidencial, de uso único e sem rede (no código, o serviço `dnat-executor`; `jobVms` em `api-server.js`). Ele só fala com a CVM1 e é destruído antes do Juiz rodar.
+- **O Juiz fica dentro da CVM1**, como no código: `api-server.js` chama `judgeDerivative` (`judge_flow.js`), que roda `model_gate.job` como processo na própria CVM1. A CVM de uso único para o Juiz, prevista na D6, ainda não existe (T-801).
+
 ## Versão 8 (14/12/2026): fluxo corrigido e o novo surgindo em cena
 
 A prévia tem **32 slides**. S5 mostra a operação inteira primeiro (a ficha percorre ①–⑧); depois o mapa se esvazia e é montado de novo. Em cada passo, as peças novas surgem uma a uma e as conexões se desenham, depois que a câmera chega.
