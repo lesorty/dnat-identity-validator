@@ -4,6 +4,12 @@
 
 **Prévia em movimento:** [`roteiro_visual_previa.html`](roteiro_visual_previa.html) (também publicada como artefato no claude.ai). Mostra os 20 slides, passo a passo, e refaz cada transição.
 
+## Versão 7 (14/12/2026): o bloco 2 segue a operação
+
+A prévia passou a ter **30 slides**. O bloco 2 acompanha a operação "pedir um ajuste": o mapa vai de ① a ⑧, um passo por slide, e as peças aparecem na ordem em que entram (a seta do passo em azul; embaixo, a frase do passo e o que vem a seguir). Quando a operação chega numa peça com slide próprio, a câmera entra nela:
+
+S5 ① pedágio · S6 ② API/CVM1 → **S7 máquinas confidenciais** · S8 ③ blockchain → **S9 contrato** · S10 ④ chaves, IPFS, job → **S11 IPFS e Merkle** · S12 ⑤ o que sai do job · S13 ⑥ Juiz → **S14 Juiz, S15–S16 por dentro, S17 referência do pai** · S18 ⑦ veredito · S19 ⑧ selo · **S20 a operação inteira de novo** (a ficha percorre ①–⑧). Depois, S21 "nunca é 100%" e o bloco 3 do pedágio (S22–S27), S28 o que levar, S29 teste você mesmo, S30 perguntas.
+
 ## Versão 6 (14/12/2026): o que mudou na prévia
 
 A prévia passou a ter **22 slides**; a numeração abaixo ainda é a da v5 (S6 Juiz, S7 máquinas, S8 IPFS…). Na prévia:
