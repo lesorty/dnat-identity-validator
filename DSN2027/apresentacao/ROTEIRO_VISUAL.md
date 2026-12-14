@@ -4,6 +4,15 @@
 
 **Prévia em movimento:** [`roteiro_visual_previa.html`](roteiro_visual_previa.html) (também publicada como artefato no claude.ai). Mostra os 20 slides, passo a passo, e refaz cada transição.
 
+## Versão 6 (14/12/2026): o que mudou na prévia
+
+A prévia passou a ter **22 slides**; a numeração abaixo ainda é a da v5 (S6 Juiz, S7 máquinas, S8 IPFS…). Na prévia:
+
+- **S5** refeito: a rede pública (blockchain e IPFS) é uma nuvem no alto, de onde o sistema busca e onde grava; a plataforma embaixo; legenda separando confidencial, comum e rede pública; a seta do job diz o que sai dele (derivado cifrado ao IPFS, só métricas ao usuário).
+- **S6 Máquinas confidenciais** vem antes do Juiz e explica como funcionam (comum × confidencial em camadas, atestação, o que não resolve). A câmera sai do S6 entrando no Juiz desenhado dentro da CVM1 (**S7**).
+- **S8 IPFS** novo: o que é e a árvore de Merkle; o **S9** fica com a referência do pai.
+- **S21 Teste você mesmo** novo: link e saída real de [`tools/demo_aula/oblitera.py`](../../tools/demo_aula/oblitera.py), que tira a recusa do Qwen2.5-0.5B só em CPU (notebook no Colab em `tools/demo_aula/oblitera.ipynb`).
+
 ## A ideia: um mapa e as caixas dele
 
 A arquitetura é **um mapa** (S4, S5 e S20). Quando a fala chega numa peça, a câmera **entra** nela: o mapa cresce em direção à caixa até ela ocupar a tela, e o conteúdo da peça aparece no lugar. O resto do sistema sai de vista, porque não importa naquele momento. Ao terminar, a câmera sai de volta ao mapa.

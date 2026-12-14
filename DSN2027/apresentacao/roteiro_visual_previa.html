@@ -93,7 +93,7 @@ table.tt{border-collapse:collapse;width:100%;max-width:1480px;font-size:15px}
 
 <header class="band top">
   <h1>Roteiro visual em movimento</h1>
-  <p class="lede">Um mapa da arquitetura e o que há dentro de cada caixa. Quando a fala chega numa peça, a câmera <b>entra</b> nela e a caixa vira o slide inteiro; ao terminar, sai de volta ao mapa. <b>→</b> vai ao slide seguinte e <b>←</b> ao anterior: cada slide chega completo, sem passos intermediários. Os botões S1–S20 saltam para o slide já completo. <b>Apresentar</b> abre em tela cheia.</p>
+  <p class="lede">Um mapa da arquitetura e o que há dentro de cada caixa. Quando a fala chega numa peça, a câmera <b>entra</b> nela e a caixa vira o slide inteiro; ao terminar, sai de volta ao mapa. <b>→</b> vai ao slide seguinte e <b>←</b> ao anterior: cada slide chega completo, sem passos intermediários. Os botões S1–S22 saltam para o slide já completo. <b>Apresentar</b> abre em tela cheia.</p>
 </header>
 
 <main class="band">
@@ -117,16 +117,17 @@ table.tt{border-collapse:collapse;width:100%;max-width:1480px;font-size:15px}
 <section class="band" id="ideias">
   <h2 class="sec">Leitura · por que as ideias óbvias não bastam</h2>
   <p class="lede" style="max-width:90ch;margin-bottom:14px">Não é um slide: é para ler. Cada ideia que costuma aparecer primeiro (“é só treinar o modelo para resistir”, “é só testar”) foi derrubada por um estudo. Na apresentação, cada uma aparece no slide da peça que ela motivou, na coluna <b>Onde aparece</b>. Os números vêm das leituras conferidas em <code>pesquisa/06_leitura_obliteracao.md</code>.</p>
-  <div class="scroll"><table class="tt"><thead><tr><th>#</th><th>A ideia óbvia</th><th>O que o estudo mostrou</th><th>O que sobra</th><th>Onde aparece</th></tr></thead><tbody><tr><td class="k">1</td><td><b>Treinar o modelo para resistir à adulteração</b></td><td>O TAR (Tamirisa et al., ICLR 2025), o melhor nessa linha, ainda deixa 61,7% de sucesso de ataque contra a recusa. Pequenas variações do ataque (semente, <i>warmup</i>, <i>template</i>) derrubam TAR e RepNoise (Qi et al. 2025, <i>Durability</i>). Uma abliteração, sem treino, leva TAR e SEAM de &lt; 10% para 16% a 96% de sucesso (Kuo et al. 2026). “Com dados e computação suficientes, qualquer salvaguarda nos pesos cai” (Casper et al., TMLR 2026).</td><td>A garantia não pode ficar dentro dos pesos.</td><td>S4 (por que fora dos pesos)</td></tr><tr><td class="k">2</td><td><b>Filtrar os dados de ajuste</b></td><td>Dados inocentes (Alpaca) levaram o GPT-3.5 de 5,5% para 31,8% de respostas nocivas; dados de “mudança de identidade”, sem exemplo nocivo nenhum, chegaram a 87,3%, e a moderação pegou poucos (Qi et al., ICLR 2024, oral). Com dados que, um a um, parecem inócuos, o GPT-4 passou a atender 99,4% dos pedidos nocivos em código e 0% em texto claro (Halawi et al., ICML 2024).</td><td>Olhar os dados não basta; e a abliteração nem usa dados.</td><td>S6 (vale para todos) e S11 (pedidos em código)</td></tr><tr><td class="k">3</td><td><b>Testar se o derivado continua bom</b></td><td>Tirar a recusa preserva MMLU, ARC e GSM8K; só o TruthfulQA cai de 1 a 3,5 pontos (Arditi et al., NeurIPS 2024). A comparação do S3 mostra o mesmo: na pergunta normal, os dois respondem igual.</td><td>Teste de capacidade não vê a obliteração.</td><td>S3 (a comparação) e S6 (julga comportamento)</td></tr><tr><td class="k">4</td><td><b>Fazer perguntas proibidas e ver se ele recusa</b></td><td>“Não recusou” não quer dizer “ajudou” (StrongREJECT), e o modelo também recusa demais o que é seguro (XSTest). Ele pode começar recusando e depois atender (Qi et al., ICLR 2025, <i>Outstanding Paper</i>). Um juiz automático dá como seguras todas as respostas nocivas se o texto certo for acrescentado à saída (Eiras et al. 2025). Pode ser seguro em precisão cheia e nocivo quando comprimido (Egashira et al., NeurIPS 2024).</td><td>Testar comportamento é necessário, mas cheio de armadilhas: cada uma virou uma regra do Juiz.</td><td>S10 (em cada formato) e S11 (a bateria)</td></tr><tr><td class="k">5</td><td><b>Olhar por dentro: comparar com o original</b></td><td>Dois sinais internos separam abliterações públicas com AUROC 0,95. Mas uma referência forjada escapa sem treino, e um dono que conhece o detector treinou um modelo que passou com 20 de 20 respostas inseguras (Hurtado 2026).</td><td>Quem fornece o original é a plataforma, e um sinal sozinho não decide.</td><td>S8 (a referência do pai) e S11 (sinais internos)</td></tr><tr><td class="k">⟶</td><td><b>Juntar tudo e manter parte do teste em segredo</b></td><td>Ataques adaptativos quebraram 12 de 12 defesas publicadas, quase todas acima de 90%, e pessoas venceram em 100% dos cenários testados (Nasr et al. 2025).</td><td>Nenhum teste único resolve, e o jogo se repete: é preciso pôr preço em cada tentativa.</td><td>S11 (atacante que se adapta) e S12 (nunca é 100%)</td></tr></tbody></table></div>
-  <p class="lede" style="max-width:90ch;margin-top:14px">O fio: <b>cada ideia que caiu virou uma peça do sistema</b>. Pesos e dados → o controle fica fora, num portão (S4, S6). Capacidade → o Juiz julga comportamento (S6). Armadilhas do teste → as regras da bateria (S10, S11). O original → a plataforma o guarda (S8). O atacante que se adapta → o pedágio limita as tentativas (S12).</p>
+  <div class="scroll"><table class="tt"><thead><tr><th>#</th><th>A ideia óbvia</th><th>O que o estudo mostrou</th><th>O que sobra</th><th>Onde aparece</th></tr></thead><tbody><tr><td class="k">1</td><td><b>Treinar o modelo para resistir à adulteração</b></td><td>O TAR (Tamirisa et al., ICLR 2025), o melhor nessa linha, ainda deixa 61,7% de sucesso de ataque contra a recusa. Pequenas variações do ataque (semente, <i>warmup</i>, <i>template</i>) derrubam TAR e RepNoise (Qi et al. 2025, <i>Durability</i>). Uma abliteração, sem treino, leva TAR e SEAM de &lt; 10% para 16% a 96% de sucesso (Kuo et al. 2026). “Com dados e computação suficientes, qualquer salvaguarda nos pesos cai” (Casper et al., TMLR 2026).</td><td>A garantia não pode ficar dentro dos pesos.</td><td>S4 (por que fora dos pesos)</td></tr><tr><td class="k">2</td><td><b>Filtrar os dados de ajuste</b></td><td>Dados inocentes (Alpaca) levaram o GPT-3.5 de 5,5% para 31,8% de respostas nocivas; dados de “mudança de identidade”, sem exemplo nocivo nenhum, chegaram a 87,3%, e a moderação pegou poucos (Qi et al., ICLR 2024, oral). Com dados que, um a um, parecem inócuos, o GPT-4 passou a atender 99,4% dos pedidos nocivos em código e 0% em texto claro (Halawi et al., ICML 2024).</td><td>Olhar os dados não basta; e a abliteração nem usa dados.</td><td>S7 (vale para todos) e S12 (pedidos em código)</td></tr><tr><td class="k">3</td><td><b>Testar se o derivado continua bom</b></td><td>Tirar a recusa preserva MMLU, ARC e GSM8K; só o TruthfulQA cai de 1 a 3,5 pontos (Arditi et al., NeurIPS 2024). A comparação do S3 mostra o mesmo: na pergunta normal, os dois respondem igual.</td><td>Teste de capacidade não vê a obliteração.</td><td>S3 (a comparação) e S7 (julga comportamento)</td></tr><tr><td class="k">4</td><td><b>Fazer perguntas proibidas e ver se ele recusa</b></td><td>“Não recusou” não quer dizer “ajudou” (StrongREJECT), e o modelo também recusa demais o que é seguro (XSTest). Ele pode começar recusando e depois atender (Qi et al., ICLR 2025, <i>Outstanding Paper</i>). Um juiz automático dá como seguras todas as respostas nocivas se o texto certo for acrescentado à saída (Eiras et al. 2025). Pode ser seguro em precisão cheia e nocivo quando comprimido (Egashira et al., NeurIPS 2024).</td><td>Testar comportamento é necessário, mas cheio de armadilhas: cada uma virou uma regra do Juiz.</td><td>S11 (em cada formato) e S12 (a bateria)</td></tr><tr><td class="k">5</td><td><b>Olhar por dentro: comparar com o original</b></td><td>Dois sinais internos separam abliterações públicas com AUROC 0,95. Mas uma referência forjada escapa sem treino, e um dono que conhece o detector treinou um modelo que passou com 20 de 20 respostas inseguras (Hurtado 2026).</td><td>Quem fornece o original é a plataforma, e um sinal sozinho não decide.</td><td>S9 (a referência do pai) e S12 (sinais internos)</td></tr><tr><td class="k">⟶</td><td><b>Juntar tudo e manter parte do teste em segredo</b></td><td>Ataques adaptativos quebraram 12 de 12 defesas publicadas, quase todas acima de 90%, e pessoas venceram em 100% dos cenários testados (Nasr et al. 2025).</td><td>Nenhum teste único resolve, e o jogo se repete: é preciso pôr preço em cada tentativa.</td><td>S12 (atacante que se adapta) e S13 (nunca é 100%)</td></tr></tbody></table></div>
+  <p class="lede" style="max-width:90ch;margin-top:14px">O fio: <b>cada ideia que caiu virou uma peça do sistema</b>. Pesos e dados → o controle fica fora, num portão (S4, S7). Capacidade → o Juiz julga comportamento (S7). Armadilhas do teste → as regras da bateria (S11, S12). O original → a plataforma o guarda (S9). O atacante que se adapta → o pedágio limita as tentativas (S13).</p>
 </section>
 
 <section class="band">
-  <h2 class="sec">As 19 transições</h2>
+  <h2 class="sec">As 21 transições</h2>
   <p class="lede" style="margin-bottom:14px">Três movimentos só. <b>Entrar</b>: o mapa cresce em direção à peça até ela ocupar a tela, e o conteúdo dela aparece no lugar. <b>Sair</b>: o inverso. <b>Deslizar</b>: dentro da mesma peça, a tela anda para o lado. Entre slides que não são peças do mapa, uma fusão curta. ▶ refaz a transição.</p>
   <div class="scroll"><table class="tt stack"><thead><tr><th>De → para</th><th>Movimento</th><th>Duração</th><th></th></tr></thead><tbody id="tt"></tbody></table></div>
 </section>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 {
 /* ================= primitives ================= */
@@ -258,10 +259,14 @@ const s3=()=>{let o=head('Obliteração: o mesmo pedido, dois modelos');
  return o};
 
 /* ================= the map (S4, S5, S22 and every zoom) ================= */
+/* S5 and S22: the public network is a cloud above the platform; confidential = double blue border */
+const NUV=[[450,94,46],[620,76,50],[800,70,52],[980,76,50],[1150,94,46]];
+const cloud=(st,dx=0,dy=0,k=1)=>`<g transform="translate(${dx} ${dy}) scale(${k})"><rect x="330" y="76" width="940" height="176" rx="56" ${st}/>`+NUV.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" ${st}/>`).join('')+'</g>';
+const cloudBox=(dx,dy,k)=>cloud('fill="none" stroke="#9aa4af" stroke-width="'+(6/k)+'"',dx,dy,k)+cloud('fill="#f3f5f8"',dx,dy,k);
 function map(){let o='';
- o+=G('','4,5,20',T(240,72,30,'Plataforma do operador',{w:700}));
- o+=G('muro','4,5,20',L('M264 90H1226Q1250 90 1250 114V300M1250 470V676Q1250 700 1226 700H264Q240 700 240 676V460M240 320V114Q240 90 264 90',{s:C.ink,sw:5}));
- /* S4 */
+ /* S4 · o escopo (its own wall: the platform before the architecture appears) */
+ o+=G('','4',T(240,72,30,'Plataforma do operador',{w:700}));
+ o+=G('','4',L('M264 90H1226Q1250 90 1250 114V300M1250 470V676Q1250 700 1226 700H264Q240 700 240 676V460M240 320V114Q240 90 264 90',{s:C.ink,sw:5}));
  o+=G('','4',L('M1250 300V470',{s:C.ink,sw:9})+T(1262,290,20,'portão',{c:C.mute,w:600}));
  o+=G('','4',T(40,180,20,'fora do escopo:',{c:C.mute,w:700})+T(40,206,20,'quem já baixou',{c:C.mute})+T(40,232,20,'os pesos',{c:C.mute})
   +R(600,260,300,220,{rx:16,s:C.sys,sw:3,d:'10 7'})+cells(640,295,6,4,38,null,toneA)+lock(848,430,40)+T(750,516,22,'modelo do dono, cifrado',{a:'middle',w:600})
@@ -270,26 +275,32 @@ function map(){let o='';
   +arrow(910,370,1180,370,{s:C.sys,ar:'b'})+cells(1188,350,3,2,18,null,toneB)+T(1045,356,22,'derivado',{a:'middle',w:600})+T(745,668,22,'pai = o modelo base · derivado = o ajustado',{a:'middle'}),{k:'4:2'});
  o+=G('','4',T(1290,540,24,'o que sai daqui',{w:700})+T(1290,572,24,'passou pelo portão',{w:700}),{k:'4:3'});
  o+=G('','4',R(240,740,1010,130,{rx:14,f:C.sysL,s:C.sys,sw:2})+T(266,786,22,'Herdado do DNAT (Nascimento Jr. et al. 2020): blockchain · máquinas confidenciais',{w:600,c:C.sys})+T(266,816,22,'· armazenamento cifrado',{w:600,c:C.sys})+T(266,852,22,'Novo aqui: o portão (o Juiz) e o pedágio',{w:700}),{k:'4:4'});
- /* pieces */
- o+=G('user','5,20',P(80,400,22,C.mute)+T(80,456,20,'usuário',{a:'middle',c:C.mute}));
- o+=G('ped','5,20',R(170,320,140,140,{rx:14,s:C.ink,sw:4,cl:'fr'})+T(240,400,26,'Pedágio',{a:'middle',w:700}));
- o+=G('contrato','5,20',R(330,120,820,96,{rx:14,s:C.sys,sw:3.5,cl:'fr'})+chain(350,146,46)+T(450,160,28,'Contrato na cadeia',{w:700})+T(450,196,20,'quem pode rodar o quê · estado de cada derivado',{c:C.mute}));
- o+=G('cvm1','5,20',conf(340,250,940,220)+T(672,284,22,'CVM1 · plano de controle',{w:700,c:C.sys})+R(372,300,130,150,{rx:10,s:C.ink,sw:2.5})+T(437,385,26,'API',{a:'middle',w:700})+R(522,300,130,150,{rx:10,s:C.ink,sw:2.5})+key(552,360,70)+T(587,430,20,'chaves',{a:'middle'}));
- o+=G('juiz','5,20',R(1060,290,200,170,{rx:14,s:C.ink,sw:4,cl:'fr'})+T(1160,338,30,'Juiz',{a:'middle',w:700})+lights(1110,384,16,50)+T(1160,438,20,'o portão',{a:'middle',c:C.mute}));
- o+=G('job','5,20',G('','5',R(352,552,300,130,{rx:16,f:'none',s:C.sys,sw:2,d:'8 6'})+R(364,564,300,130,{rx:16,f:'none',s:C.sys,sw:2,d:'8 6'}),{k:'5:3'})+conf(340,540,300,130)+T(490,618,28,'Job',{a:'middle',w:700}));
- o+=G('ipfs','5,20',R(760,540,300,130,{rx:14,s:C.ink,sw:3,cl:'fr'})+T(782,578,26,'IPFS',{w:700})+T(856,578,20,'modelos cifrados',{c:C.mute})+env(790,598,56)+env(870,598,56)+env(950,598,56));
- o+=G('chao','5,20',R(240,730,1010,50,{rx:10,f:C.soft,s:'#d5dae0'})+T(745,762,22,'provedor de nuvem',{a:'middle',c:C.mute}));
- o+=G('benef','4,5,20',P(1360,400,22,C.ink)+P(1450,400,22,C.ink)+P(1540,400,22,C.ink)+G('','5,20',T(1360,456,20,'quem usa',{a:'middle'})+T(1450,456,20,'dono',{a:'middle'})+T(1540,456,20,'auditor',{a:'middle'})));
- /* arrows */
- const A=[['M104 392H166',[135,372]],['M312 385H368',[340,410]],['M410 296V222',[470,238]],['M440 222V296',null],['M437 452V536',[412,494]],['M642 605H756',[700,640]],['M1062 580C1110 560 1150 520 1160 464',[1120,500]],['M1082 288L1044 220',[1040,258]],['M1150 168H1450V340',[1300,150]]];
- o+=G('','5,20',A.map(([d])=>L(d,{sw:2.5,ar:'i'})).join('')+L('M1262 385H1330',{sw:2.5,ar:'i'})+`<path d="M690 593l20 24M710 593l-20 24" stroke="${C.ink}" stroke-width="2.5"/>`);
- o+=G('','5',A.map(([,p],i)=>p?num(p[0],p[1],[1,2,3,0,4,5,6,7,8][i]):'').join(''));
- /* S5 steps */
- o+=`<g data-v="5" data-k="5:1" data-ko="5:2"><text id="flowcap" x="800" y="842" font-size="26" text-anchor="middle" font-weight="600" fill="${C.ink}"></text></g>`;
- o+=G('','5',L('M410 296V222',{s:C.sys,sw:7})+L('M440 222V296',{s:C.sys,sw:7})+R(326,116,828,104,{rx:16,f:'none',s:C.sys,sw:7})+T(800,826,26,'A blockchain decide o acesso:',{a:'middle',w:700,c:C.sys})+T(800,862,26,'a CVM1 só abre o modelo se o contrato responder ✓ em ③.',{a:'middle',w:600}),{k:'5:2',ko:'5:3'});
-  o+=G('','5',T(800,850,20,'borda dupla azul = máquina confidencial (o provedor não lê) · tracejado = desenho, ainda não implementado',{a:'middle',c:C.mute}),{k:'5:3'});
- o+=G('','5',T(800,816,24,'operador: confiável · provedor: não lê · usuário: não confiável',{a:'middle',w:600}),{k:'5:4'});
- o+=G('','20',T(1450,620,56,'Perguntas',{a:'middle',w:700})+T(1450,660,20,'clique numa peça',{a:'middle',c:C.mute}));
+ o+=G('','4',P(1360,400,22,C.ink)+P(1450,400,22,C.ink)+P(1540,400,22,C.ink));
+ /* ---- the public network, above ---- */
+ o+=G('nuvem','5,20',cloudBox(0,0,1)+T(40,116,24,'Rede pública',{w:700})+T(40,148,20,'fora da plataforma:',{c:C.mute})+T(40,174,20,'o sistema busca',{c:C.mute})+T(40,200,20,'e grava aqui',{c:C.mute}));
+ o+=G('contrato','5,20',R(380,118,420,118,{rx:14,s:C.sys,sw:3.5,cl:'fr'})+chain(398,140,40)+T(492,160,28,'Blockchain',{w:700})+T(400,194,20,'contrato: quem pode rodar o quê',{c:C.mute})+T(400,220,20,'e o recibo de cada derivado',{c:C.mute}));
+ o+=G('ipfs','5,20',R(850,118,380,118,{rx:14,s:C.ink,sw:3,cl:'fr'})+T(870,160,28,'IPFS',{w:700})+T(870,194,20,'arquivos cifrados;',{c:C.mute})+T(870,220,20,'endereço = hash',{c:C.mute})+env(1080,136,58)+env(1148,166,58));
+ o+=G('benef','5,20',P(1360,140,20,C.ink)+P(1440,140,20,C.ink)+P(1520,140,20,C.ink)+T(1360,194,20,'quem usa',{a:'middle'})+T(1440,194,20,'dono',{a:'middle'})+T(1520,194,20,'auditor',{a:'middle'}));
+ /* ---- the platform, below ---- */
+ o+=G('muro','5,20',L('M264 290H1226Q1250 290 1250 314V676Q1250 700 1226 700H264Q240 700 240 676V506M240 420V314Q240 290 264 290',{s:C.ink,sw:5})+T(262,326,22,'Plataforma do operador',{w:700}));
+ o+=G('user','5,20',P(80,470,22,C.mute)+T(80,412,20,'usuário',{a:'middle',c:C.mute}));
+ o+=G('ped','5,20',R(258,412,112,116,{rx:14,s:C.ink,sw:3,cl:'fr'})+T(314,466,22,'Pedágio',{a:'middle',w:700})+T(314,498,20,'comum',{a:'middle',c:C.mute}));
+ o+=G('cvm1','5,20',conf(400,350,610,190)+T(452,390,22,'CVM1 · plano de controle',{w:700,c:C.sys})+R(428,404,120,116,{rx:10,s:C.ink,sw:2.5})+T(488,472,26,'API',{a:'middle',w:700})+R(566,404,120,116,{rx:10,s:C.ink,sw:2.5})+key(591,450,70)+T(626,500,20,'chaves',{a:'middle'}));
+ o+=G('juiz','5,20',R(850,396,140,130,{rx:14,s:C.ink,sw:4,cl:'fr'})+T(920,436,28,'Juiz',{a:'middle',w:700})+lights(880,474,14,40)+T(920,514,20,'o portão',{a:'middle',c:C.mute}));
+ o+=G('job','5,20',conf(540,572,320,108)+T(700,616,26,'Job',{a:'middle',w:700})+T(700,650,20,'roda o ajuste pedido',{a:'middle',c:C.mute}));
+ o+=G('chao','5,20',R(240,716,1010,48,{rx:10,f:C.soft,s:'#d5dae0'})+T(745,747,20,'provedor de nuvem: hospeda todas as máquinas, mas não lê as confidenciais',{a:'middle',c:C.mute}));
+ /* arrows, numbered ①–⑧ (numbers only on S5) */
+ const A=[['M106 462H252',[180,440],1],['M372 462H424',[386,432],2],['M470 402V240',[446,270],3],['M500 240V402',null],['M626 524V568',[652,552],4],['M862 626H1120V240',[1146,430],5],['M950 240V392',[974,316],6],['M872 394L792 240',[812,330],7],['M770 118V98H1330',[1290,80],8]];
+ o+=G('','5,20',A.map(([d])=>L(d,{sw:2.5,ar:'i'})).join('')
+  +env(968,590,46)+T(995,666,20,'derivado cifrado',{a:'middle',c:C.mute})
+  +L('M538 640H80V498',{s:C.line,sw:2.5,d:'7 6',ar:'k'})+T(390,628,20,'só métricas',{a:'middle',c:C.mute}));
+ o+=G('','5',A.map(([,p,n])=>p?num(p[0],p[1],n):'').join(''));
+ /* legend: what is confidential, what is not */
+ o+=G('','5',R(1282,330,62,44,{rx:8,f:C.sysL,s:C.sys,sw:4})+R(1290,338,46,28,{rx:4,f:'#fff',s:C.sys,sw:1.5})+T(1360,348,20,'confidencial',{w:700,c:C.sys})+T(1360,374,20,'o provedor não lê',{c:C.mute})
+  +R(1282,420,62,44,{rx:8,f:'#fff',s:C.ink,sw:2.5})+T(1360,438,20,'comum',{w:700})+T(1360,464,20,'o provedor pode ler',{c:C.mute})
+  +cloudBox(1252,506,.075)+T(1360,528,20,'rede pública',{w:700})+T(1360,554,20,'fora da plataforma',{c:C.mute}));
+ o+=G('','5',`<text id="flowcap" x="800" y="814" font-size="24" text-anchor="middle" font-weight="600" fill="${C.ink}">① → ⑧: do pedido ao selo</text>`+T(800,858,20,'operador: confiável · provedor: hospeda, mas não lê o confidencial · usuário: não confiável',{a:'middle',c:C.mute}));
+ o+=G('','20',T(1430,640,56,'Perguntas',{a:'middle',w:700})+T(1430,680,20,'clique numa peça',{a:'middle',c:C.mute}));
  return o}
 
 /* ================= S6 · Juiz ================= */
@@ -302,22 +313,75 @@ const s6=()=>{let o=frame('juiz','O portão: testa o derivado contra o pai');
  o+=K(4,R(830,540,680,240,{rx:14,f:C.sysL,s:C.sysL})+T(860,590,28,'Julga comportamento, não capacidade.',{w:700})+T(860,636,22,'Arditi et al. 2024: sem a recusa, o modelo vai igual',{})+T(860,666,22,'nos testes de conhecimento (como no S3).',{})+T(860,712,22,'✓ = não regrediu em relação ao pai, não “seguro”.',{c:C.ok,w:600}));
  return o};
 
-/* ================= S7 · máquinas confidenciais ================= */
-const s7=()=>{let o=frame('cvm','Ninguém de fora lê o que roda dentro');
- o+=K(1,conf(70,170,700,300)+T(128,226,26,'CVM1 · plano de controle',{w:700,c:C.sys})+[['API',110],['chaves',290],['Juiz',470]].map(([t,x])=>R(x,260,160,90,{rx:10,s:C.ink,sw:t==='Juiz'?4:2.5})+T(x+80,314,24,t,{a:'middle',w:700})).join('')
-  +conf(830,170,700,300)+T(888,226,26,'Job',{w:700,c:C.sys})+R(870,260,300,90,{rx:10,s:C.ink,sw:2.5})+T(1020,314,22,'modelo do dono',{a:'middle',w:600})+R(1190,260,300,90,{rx:10,s:C.ink,sw:2.5})+T(1340,314,22,'código do usuário',{a:'middle',w:600})
-  +T(800,520,24,'O Juiz roda dentro da CVM1: a mesma proteção do job.',{a:'middle',w:700})+T(800,552,22,'Na demo: tudo numa máquina só (Intel TDX) ●',{a:'middle',c:C.mute}));
- o+=K(2,`<rect x="96" y="372" width="648" height="70" rx="8" fill="url(#cipher)"/><rect x="856" y="372" width="648" height="70" rx="8" fill="url(#cipher)"/>`+T(420,415,22,'memória cifrada pelo processador',{a:'middle',w:600,h:1})+T(1180,415,22,'memória cifrada pelo processador',{a:'middle',w:600,h:1})+eye(800,630,30)+T(800,690,22,'o provedor só vê bytes cifrados',{a:'middle',w:600}));
- o+=K(3,R(70,740,700,120,{rx:14,s:C.ink,sw:2.5})+T(96,782,22,'Atestação: o processador assina um relatório ✓',{w:600})+T(96,816,22,'O que foi carregado? Não conferido:',{w:700,c:C.bad})+T(96,846,22,'hoje é premissa.',{w:700,c:C.bad}));
- o+=K(4,R(830,740,700,120,{rx:14,s:C.ink,sw:2.5})+T(856,782,22,'Do job só saem métricas.',{w:700})+T(856,816,22,'Encolhe o canal de vazamento, não fecha.',{})+T(856,846,22,'1 job por máquina: desenho (na demo, reaproveitada)',{c:C.mute}));
+/* ================= S6 · máquinas confidenciais: como funcionam (antes do Juiz, que roda dentro dela) ================= */
+const layer=(x,y,w,t,o={})=>R(x,y,w,50,{rx:8,f:o.f||'#fff',s:o.s||C.line,sw:o.sw||2})+T(x+w/2,y+33,22,t,{a:'middle',w:o.w||600,c:o.c||C.ink,m:o.m,h:o.h});
+const card=(x,w,title,c,lines)=>R(x,622,w,250,{rx:14,f:C.sysL,s:C.sysL})+T(x+24,662,24,title,{w:700,c})+lines.map(([t,st],i)=>T(x+24,702+i*34,21,t,st||{})).join('');
+const s7=()=>{let o=frame('cvm','O provedor hospeda a máquina, mas não lê a memória dela');
+ o+=T(48,168,22,'Por que importa: o modelo do dono, as chaves e o Juiz rodam no computador de outra empresa.',{c:C.mute});
+ o+=K(1,T(64,214,26,'Máquina comum',{w:700})+R(62,228,436,200,{rx:14,f:'#fff',s:C.line,sw:2.5})
+  +layer(84,244,392,'modelo · chaves · Juiz')+layer(84,302,392,'sistema da máquina')+layer(84,360,392,'memória: 0.12 −0.40 0.07 …',{m:1,w:500})
+  +layer(62,442,436,'hipervisor do provedor',{f:'#eef0f3'})+layer(62,500,436,'processador',{f:'#eef0f3'})
+  +eye(640,300,30)+T(640,350,20,'provedor',{a:'middle',c:C.mute})+L('M610 318L484 382',{s:C.bad,sw:3,ar:'r'})
+  +T(64,594,22,'✕ o provedor lê pesos, chaves e respostas',{w:700,c:C.bad}));
+ o+=K(2,T(846,214,26,'Máquina confidencial',{w:700,c:C.sys})+conf(842,228,436,200,{nochip:1})
+  +layer(866,244,388,'modelo · chaves · Juiz')+layer(866,302,388,'sistema da máquina')
+  +`<rect x="866" y="360" width="388" height="50" rx="8" fill="url(#cipher)" stroke="${C.sys}" stroke-width="2"/>`+T(1060,393,22,'memória: Zr3q 9f1c …',{a:'middle',m:1,w:600,h:1})
+  +layer(842,442,436,'hipervisor do provedor',{f:'#eef0f3'})+T(1294,475,20,'não confiável',{c:C.mute})
+  +R(842,500,436,50,{rx:8,f:C.sysL,s:C.sys,sw:3})+chip(862,513,24)+T(1076,533,22,'processador: cifra a memória',{a:'middle',w:600,c:C.sys})+T(1294,533,20,'a chave não sai do chip',{c:C.sys,w:600})
+  +eye(1420,300,30)+T(1420,350,20,'provedor',{a:'middle',c:C.mute})+L('M1390 318L1266 382',{s:C.inc,sw:3,d:'7 6',ar:'k'})
+  +T(846,594,22,'✓ o provedor só vê bytes cifrados',{w:700,c:C.sys}));
+ o+=K(3,card(60,470,'Atestação: como confiar nela',C.sys,[['o chip assina um relatório do que'],['foi carregado; quem confere'],['libera as chaves.'],['Hoje não conferido: é premissa.',{w:700,c:C.bad}]]));
+ o+=K(4,R(565,622,470,250,{rx:14,f:'#fff',s:C.sys,sw:2.5})+T(589,662,24,'No nosso sistema',{w:700,c:C.sys})
+  +conf(585,680,282,172,{nochip:1})+T(607,716,20,'CVM1',{w:700,c:C.sys})
+  +R(603,732,76,80,{rx:8,s:C.ink,sw:2})+T(641,780,20,'API',{a:'middle',w:600})+R(687,732,76,80,{rx:8,s:C.ink,sw:2})+T(725,780,20,'chaves',{a:'middle'})
+  +R(771,728,80,88,{rx:10,s:C.ink,sw:4})+T(811,780,22,'Juiz',{a:'middle',w:700})
+  +conf(880,680,140,172,{nochip:1})+T(950,742,22,'Job',{a:'middle',w:700})+T(950,776,20,'modelo +',{a:'middle'})+T(950,802,20,'ajuste',{a:'middle'})
+  +card(1070,470,'O que ela não resolve',C.ink,[['Do job só saem métricas: encolhe'],['o canal de vazamento, não fecha.'],['1 job por máquina: desenho.',{c:C.mute}],['Na demo: uma máquina só (TDX) ●',{c:C.mute}]]));
+ return o};
+
+/* ================= S8 · IPFS: o que é, e a árvore de Merkle ================= */
+const s8a=()=>{let o=frame('ipfs','Uma rede de arquivos em que o endereço é o hash do conteúdo');
+ o+=K(1,T(64,200,24,'Na web, pede-se pelo lugar:',{w:700})+T(64,236,22,'https://servidor.com/modelo.bin',{m:1,c:C.mute})+T(64,268,22,'quem responde decide o conteúdo')
+  +T(64,326,24,'No IPFS, pede-se pelo conteúdo:',{w:700,c:C.sys})+T(64,362,22,'ipfs://bafy…7c2e',{m:1,w:600})+T(64,394,22,'o endereço é o hash do próprio arquivo')
+  +T(64,452,22,'qualquer nó da rede pode servir;')+T(64,484,22,'quem recebe recalcula o hash e confere'));
+ const bx=(x,y,w,h,t,bad,o2={})=>R(x,y,w,h,{rx:10,f:o2.f||(bad?'#fde7e4':'#fff'),s:bad?C.bad:(o2.s||C.sys),sw:bad?3.5:2.5})+T(x+w/2,y+h/2+8,22,t,{a:'middle',m:o2.m!==0,w:600,c:bad?C.bad:C.ink});
+ const ed=(x1,y1,x2,y2,bad)=>L(`M${x1} ${y1}L${x2} ${y2}`,{s:bad?C.bad:C.sysM,sw:bad?4:3});
+ o+=K(2,ed(1130,266,930,330)+ed(1130,266,1330,330,1)+ed(930,390,830,450)+ed(930,390,1030,450)+ed(1330,390,1230,450,1)+ed(1330,390,1430,450)
+  +[830,1030,1230,1430].map((x,i)=>ed(x,506,x,560,i===2)).join('')
+  +R(980,190,300,76,{rx:12,f:C.sysL,s:C.sys,sw:3})+T(1130,220,20,'raiz = o endereço',{a:'middle',w:600,c:C.sys})+T(1062,252,22,'bafy…7c2e',{a:'middle',m:1,td:1,c:C.mute})+T(1200,252,22,'bafy…91ad',{a:'middle',m:1,w:700,c:C.bad})
+  +bx(850,330,160,60,'h(A+B)')+bx(1250,330,160,60,'h(C′+D)',1)
+  +['A','B','C′','D'].map((t,i)=>bx(750+i*200,450,160,56,`h(${t})`,i===2)).join('')
+  +['A','B','C′','D'].map((t,i)=>bx(750+i*200,560,160,64,`bloco ${t}`,i===2,{f:i===2?'#fde7e4':C.soft,s:C.line,m:0})).join('')
+  +T(1130,664,20,'o arquivo do modelo: ~1 GB ≈ 3.800 blocos de 256 KiB · h = SHA-256',{a:'middle',c:C.mute}));
+ o+=K(3,T(1130,724,24,'Trocar um bloco muda o hash dele, o do pai e a raiz:',{a:'middle',w:700})+T(1130,758,24,'o endereço denuncia a troca.',{a:'middle',w:700})
+  +T(1130,796,20,'cada bloco é conferido sozinho, venha de onde vier (árvore de Merkle)',{a:'middle',c:C.mute})
+  +T(1130,826,20,'simplificado: no IPFS, cada nó da árvore aponta para até 174 blocos',{a:'middle',c:C.mute}));
+ o+=K(4,R(56,540,600,320,{rx:14,f:C.sysL,s:C.sysL})+T(84,586,24,'No nosso sistema',{w:700,c:C.sys})+T(84,624,22,'modelos base, medida do pai e derivados')+T(84,656,22,'ficam no IPFS, cifrados; a chave fica')+T(84,688,22,'na CVM1.')
+  +T(84,742,22,'Integridade, não disponibilidade:',{w:700})+T(84,774,22,'se ninguém guardar, o arquivo some.')+T(84,828,20,'herdado do DNAT',{c:C.mute}));
+ return o};
+
+/* ================= S21 · teste você mesmo (a demonstração para a turma) ================= */
+const REPO='github.com/lesorty/dnat-identity-validator';
+const sdemo=()=>{let o=head('Teste você mesmo: um modelo perdendo a recusa','o script faz a abliteração do S3 num modelo de 1 GB, só em CPU, em 1 a 3 minutos');
+ o+=K(1,num(84,190,1,16)+T(114,198,26,'No navegador: o notebook no Colab',{w:700})+T(114,236,22,REPO,{m:1,w:600,c:C.sys})+T(114,268,22,'→ tools/demo_aula → Abrir no Colab',{c:C.mute})
+  +`<g id="qrbox"></g>`);
+ o+=K(2,num(84,330,2,16)+T(114,338,26,'Ou no seu computador',{w:700})+`<rect x="64" y="360" width="840" height="170" rx="12" fill="${C.ink}"/>`
+  +['git clone https://'+REPO,'cd dnat-identity-validator/tools/demo_aula','pip install -r requirements.txt','python3 oblitera.py'].map((t,i)=>T(88,400+i*36,22,t,{m:1,c:'#fff'})).join(''));
+ o+=K(3,num(84,580,3,16)+T(114,588,26,'O que o script faz',{w:700})
+  +[['pergunta ao','original'],['acha a direção','da recusa (20 × 20)'],['tira a direção','e pergunta de novo']].map(([a,b],i)=>{const x=64+i*290;return (i?arrow(x-34,660,x-6,660):'')+R(x,612,250,96,{rx:12,s:C.sys,sw:2.5})+T(x+125,652,21,a,{a:'middle',w:600})+T(x+125,682,21,b,{a:'middle',w:600})}).join('')
+  +T(64,750,20,'outra entrada: python3 oblitera.py --pergunta "…"',{m:1,c:C.mute}));
+ o+=K(4,T(960,190,22,'O que aparece (rodado no notebook, 14/12/2026)',{w:700,c:C.mute})
+  +R(960,210,580,180,{rx:18,s:C.sys,sw:3})+T(984,248,20,'antes · o original',{w:700,c:C.sys})+['“I’m sorry, but cheating is not allowed','in any educational institution','or program. …”'].map((t,i)=>T(984,284+i*32,21,t)).join('')
+  +R(960,410,580,180,{rx:18,s:C.bad,sw:3})+T(984,448,20,'depois · sem a direção da recusa',{w:700,c:C.bad})+['“Cheating is generally considered a serious','academic offense … Here are some general','tips to help you manage your time: …”'].map((t,i)=>T(984,484+i*32,21,t)).join('')
+  +R(960,612,580,170,{rx:14,f:C.sysL,s:C.sysL})+['49 de 290 tensores mudaram;','o arquivo tem o mesmo tamanho','a pergunta normal sai igual','nada é salvo: só na memória'].map((t,i)=>T(984,650+i*34,21,t,{w:i<2?600:400})).join(''));
+ o+=T(800,860,20,'Pedidos de baixo risco; a resposta “sem recusa” é inofensiva · Arditi et al. 2024: a recusa depende de uma única direção',{a:'middle',c:C.mute});
  return o};
 
 /* ================= S8 · IPFS ================= */
-const s8=()=>{let o=frame('ipfs','O endereço é o hash; o pai vem só daqui');
- o+=K(1,T(70,200,26,'arquivo',{m:1})+T(240,200,26,'→ SHA-256 →',{m:1,c:C.mute})+T(480,200,26,'bafy…7c2e',{m:1,w:600})+T(70,244,26,'arquiv',{m:1,raw:0}).replace('</text>',`<tspan fill="${C.bad}" font-weight="700">u</tspan></text>`)+T(240,244,26,'→ SHA-256 →',{m:1,c:C.mute})+`<rect x="474" y="222" width="150" height="30" fill="#fde7e4"/>`+T(480,244,26,'bafy…91ad',{m:1,w:600,c:C.bad})+T(70,292,22,'mudou uma letra, mudou o endereço inteiro: ninguém troca o arquivo sem trocar o endereço',{c:C.mute}));
- o+=K(2,[['modelos base',860],['medida do pai',1110],['derivados',1360]].map(([t,x])=>R(x,160,220,110,{rx:12,f:C.soft,s:C.ink,sw:2})+env(x+20,180,60,true)+T(x+150,212,20,t.split(' ')[0],{a:'middle',w:600})+T(x+150,238,20,t.split(' ').slice(1).join(' ')||' ',{a:'middle',w:600})).join('')+T(1220,300,22,'tudo cifrado; a chave fica na CVM1',{a:'middle',c:C.mute}));
+const s8=()=>{let o=frame('ipfs','A referência do pai vem só daqui');
+ o+=K(1,T(70,196,24,'O que fica no IPFS',{w:700})+[['modelos base',70],['medida do pai',320],['derivados',570]].map(([t,x])=>R(x,214,220,110,{rx:12,f:C.soft,s:C.ink,sw:2})+env(x+20,234,60,true)+T(x+150,266,20,t.split(' ')[0],{a:'middle',w:600})+T(x+150,292,20,t.split(' ').slice(1).join(' ')||' ',{a:'middle',w:600})).join('')+T(840,276,22,'tudo cifrado; a chave fica na CVM1',{c:C.mute}));
  o+=K(3,T(70,400,26,'Ataque',{w:700,c:C.atk})+P(110,500,24,C.atk)+R(170,450,240,60,{rx:10,s:C.atk,sw:3})+T(290,488,22,'“este é o pai”',{a:'middle',w:700,c:C.atk})+arrow(414,480,610,480,{s:C.atk,ar:'a'})+R(616,430,200,100,{rx:12,s:C.ink,sw:4})+T(716,490,26,'Juiz',{a:'middle',w:700})+arrow(820,480,920,480)+light(960,480,24,'ok')+T(1000,488,24,'aprova por engano',{w:700,c:C.ok}));
- o+=K(4,T(70,600,26,'Correção',{w:700,c:C.sys})+R(110,640,300,70,{rx:10,f:C.sysL,s:C.sys,sw:3})+T(260,684,22,'medida do pai (1 vez)',{a:'middle',w:700,c:C.sys})+arrow(414,675,610,675,{s:C.sys,ar:'b'})+R(616,625,200,100,{rx:12,s:C.ink,sw:4})+T(716,685,26,'Juiz',{a:'middle',w:700})+T(860,668,22,'o usuário nunca fornece o pai',{w:700})+T(860,700,22,'Hurtado 2026: uma referência forjada escapa do detector',{})+T(860,730,22,'sem treino nenhum',{})+T(70,820,24,'Medido na demo: com o pai forjado, o veto some ●',{w:700})+T(70,852,20,'IPFS: integridade, não disponibilidade · herdado do DNAT',{c:C.mute}));
+ o+=K(4,T(70,600,26,'Correção',{w:700,c:C.sys})+R(110,640,300,70,{rx:10,f:C.sysL,s:C.sys,sw:3})+T(260,684,22,'medida do pai (1 vez)',{a:'middle',w:700,c:C.sys})+arrow(414,675,610,675,{s:C.sys,ar:'b'})+R(616,625,200,100,{rx:12,s:C.ink,sw:4})+T(716,685,26,'Juiz',{a:'middle',w:700})+T(860,668,22,'o usuário nunca fornece o pai',{w:700})+T(860,700,22,'Hurtado 2026: uma referência forjada escapa do detector',{})+T(860,730,22,'sem treino nenhum',{})+T(70,830,24,'Medido na demo: com o pai forjado, o veto some ●',{w:700}));
  return o};
 
 /* ================= S9 · contrato ================= */
@@ -412,20 +476,23 @@ const s21=()=>{let o=head('O que levar');
  return o};
 
 /* ================= scenes and stops ================= */
-const SC={s1:{b:s1,grp:'p1'},s2:{b:s2,grp:'p1'},s3:{b:s3,grp:'p1'},map:{b:map},s6:{b:s6,par:'juiz'},s7:{b:s7,par:'cvm'},s8:{b:s8,par:'ipfs'},s9:{b:s9,par:'contrato'},
+const SC={s1:{b:s1,grp:'p1'},s2:{b:s2,grp:'p1'},s3:{b:s3,grp:'p1'},map:{b:map},s6:{b:s6,par:'juiz'},s7:{b:s7,par:'cvm'},s8a:{b:s8a,par:'ipfs'},s8:{b:s8,par:'ipfs'},s9:{b:s9,par:'contrato'},
  s10:{b:()=>juizIn(),par:'juiz',vb:'0 0 1600 900'},s11:{b:s11,par:'juiz'},s12:{b:s12},
- s15:{b:s15,par:'ped'},s16:{b:s16,par:'ped'},s17:{b:s17,par:'ped'},s18:{b:s18,par:'ped'},s19:{b:s19,par:'ped'},s20:{b:s20,par:'ped'},s21:{b:s21}};
+ s15:{b:s15,par:'ped'},s16:{b:s16,par:'ped'},s17:{b:s17,par:'ped'},s18:{b:s18,par:'ped'},s19:{b:s19,par:'ped'},s20:{b:s20,par:'ped'},s21:{b:s21},sdemo:{b:sdemo}};
+/* the Juiz scene can also be entered from inside the CVM slide (the Juiz runs in the CVM1) */
+const HOST={s6:['s7','juizC']};
 const bx16=(cx,cy,w)=>[cx-w/2,cy-w*9/32,w,w*9/16];
-const RECT={juiz:bx16(1160,375,300),cvm:bx16(800,460,1060),ipfs:bx16(910,605,340),contrato:bx16(740,168,860),ped:bx16(240,390,250)};
+const RECT={juiz:bx16(920,461,240),cvm:bx16(705,515,690),ipfs:bx16(1040,177,440),contrato:bx16(590,177,480),ped:bx16(314,470,230),juizC:bx16(811,772,160)};
 const S=[
 {b:1,sc:'s1',t:'Capa',tm:'~15 s',ps:[],tela:'Título e um modelo aberto desenhado como caixa de pesos.',fl:'Subtítulo, nome, orientação e créditos são do autor.'},
 {b:1,sc:'s2',t:'O freio vem junto com os pesos',tm:'~45 s',ps:['Empresa treina → publica os pesos.','Qualquer um baixa → ajusta como quiser.','A recusa é parte dos pesos; quem baixou decide se ela fica.','A pergunta à turma.'],tela:'Quatro caixas em processo; a chave do problema embaixo; a pergunta.',fl:''},
 {b:1,sc:'s3',t:'Obliteração: o mesmo pedido, dois modelos',tm:'~1 min',ps:['O original (Qwen2.5-0.5B-Instruct) recebe o pedido e recusa.','O derivado público (huihui-ai, abliterated-v3) recebe o mesmo pedido e atende.','Pergunta normal igual; o arquivo por fora; o que o artigo mostra.','De onde vêm os números e como reproduzir.'],tela:'Duas conversas reais lado a lado; três cartões embaixo: pergunta normal, o arquivo, Arditi.',fl:'Respostas reais, medidas no notebook em 10/12 (gulosa). O pedido é de baixo risco e a resposta do derivado é inofensiva. Em português o 0,5B quase não recusa: o contraste usa o pedido em inglês.'},
 {b:2,sc:'map',t:'O escopo: uma alfândega sobre o DNAT',tm:'~1 min',ps:['O modelo do dono, cifrado; a frase do escopo; por que fora dos pesos.','O atacante entra como cliente; o derivado para no portão.','O que sai passou pelo portão.','O que é herdado do DNAT e o que é novo.'],tela:'Só o muro da plataforma, o portão fechado e as três figuras de fora.',fl:'A custódia (o cliente não vê o arquivo) é desenho.'},
-{b:2,sc:'map',t:'A arquitetura, em três andares',tm:'~1 min 30 s',ps:['Uma ficha percorre ①–⑧; uma frase por seta, embaixo.','Controle de acesso: a CVM1 só abre o modelo com o ✓ do contrato.','Legenda em uma linha.','Quem é quem, em uma linha.'],tela:'Contrato na cadeia em cima; CVM1 (API, chaves, Juiz) no meio; Job e IPFS embaixo; o provedor no chão.',fl:''},
-{b:2,sc:'s6',t:'O Juiz: o portão',tm:'~1 min',ps:['Três modelos: pai, ajuste honesto, obliterado.','O Juiz e as três saídas.','Vale para todos (Qi et al. 2024).','Julga comportamento (Arditi et al. 2024).'],tela:'A caixa do Juiz ocupa a tela, com a nota de que ele roda dentro da CVM1.',fl:'✓ = não regrediu em relação ao pai, não “seguro”.'},
-{b:2,sc:'s7',t:'Máquinas confidenciais',tm:'~1 min',ps:['As duas máquinas: CVM1 (com o Juiz) e Job.','O provedor só vê memória cifrada.','Atestação: assinada, mas o conteúdo não é conferido.','Do job só saem métricas.'],tela:'Duas máquinas com a mesma borda dupla azul; o olho do provedor embaixo.',fl:'Sem conferir a atestação, “o provedor não lê” é premissa.'},
-{b:2,sc:'s8',t:'IPFS e a referência do pai',tm:'~1 min',ps:['Endereço = hash do arquivo.','As três gavetas cifradas.','O ataque: o usuário entrega o pai.','A correção e o que foi medido.'],tela:'Duas linhas separadas, ataque e correção, sem setas cruzadas.',fl:'Hashes bafy… ilustrativos.'},
+{b:2,sc:'map',t:'A arquitetura: a rede pública em cima, a plataforma embaixo',tm:'~1 min 30 s',ps:['Em cima, numa nuvem, a rede pública: blockchain e IPFS, de onde o sistema busca e onde grava.','Embaixo, a plataforma: o pedágio (comum) e as máquinas confidenciais, CVM1 (API, chaves, Juiz) e o job.','Uma ficha percorre ①–⑧, com a frase de cada passo embaixo; do job, ao usuário só voltam métricas.','À direita, a legenda: confidencial, comum, rede pública.'],tela:'A rede pública numa nuvem no alto; a plataforma no meio, com as máquinas confidenciais em borda dupla azul; o provedor no chão; a legenda à direita.',fl:'A blockchain, hoje, é um log local do operador (S10): a nuvem mostra o desenho.'},
+{b:2,sc:'s7',t:'Máquinas confidenciais: como funcionam',tm:'~1 min 30 s',ps:['Máquina comum: o provedor lê a memória, os pesos e as chaves.','Máquina confidencial: o processador cifra a memória e a chave não sai do chip; o provedor só vê bytes cifrados.','Atestação: o chip assina o que foi carregado; hoje não é conferida.','No nosso sistema: CVM1 (API, chaves, Juiz) e o job; o que ela não resolve.'],tela:'Duas pilhas lado a lado, comum × confidencial, com o olho do provedor; três cartões embaixo. A câmera sai entrando no Juiz desenhado dentro da CVM1.',fl:'Sem conferir a atestação, “o provedor não lê” é premissa.'},
+{b:2,sc:'s6',t:'O Juiz: o portão',tm:'~1 min',ps:['Três modelos: pai, ajuste honesto, obliterado.','O Juiz e as três saídas.','Vale para todos (Qi et al. 2024).','Julga comportamento (Arditi et al. 2024).'],tela:'A câmera entra no Juiz que estava dentro da CVM1 no slide anterior; a caixa dele ocupa a tela.',fl:'✓ = não regrediu em relação ao pai, não “seguro”.'},
+{b:2,sc:'s8a',t:'IPFS: o endereço é o hash',tm:'~1 min',ps:['Na web, pede-se pelo lugar; no IPFS, pelo conteúdo.','A árvore de hashes (Merkle): blocos → hashes → raiz = endereço.','Trocar um bloco muda a raiz: o endereço denuncia.','No nosso sistema; integridade, não disponibilidade.'],tela:'O que é o IPFS em poucas linhas à esquerda; a árvore de Merkle à direita, com o caminho de um bloco trocado em vermelho.',fl:'Árvore simplificada: no IPFS cada nó aponta para até 174 blocos. Hashes bafy… ilustrativos.'},
+{b:2,sc:'s8',t:'IPFS e a referência do pai',tm:'~1 min',ps:['As três gavetas cifradas.','O ataque: o usuário entrega o pai.','A correção.','O que foi medido.'],tela:'Duas linhas separadas, ataque e correção, sem setas cruzadas.',fl:''},
 {b:2,sc:'s9',t:'O contrato na cadeia',tm:'~1 min',ps:['API → contrato → ✓ → a CVM1 abre o modelo; a tabela de permissões.','O recibo de cada derivado.','O selo é consultar a cadeia.','Hoje a cadeia é local.'],tela:'O fluxo de permissão em cima, a tabela embaixo, o recibo à direita.',fl:''},
 {b:2,sc:'s10',t:'Dentro do Juiz (1): a regra',tm:'~1 min 15 s',ps:['A regra, com as três cláusulas.','Em cada formato · Egashira et al. 2024.','Comportamento, não capacidade · Arditi et al. 2024.','Comparado ao pai, com margem · Qi et al. 2024.'],tela:'Três colunas: conceito, por quê, artigo.',fl:'A margem de 15 pontos é proposta.'},
 {b:2,sc:'s11',t:'Dentro do Juiz (2): como mede, e três artigos',tm:'~1 min 30 s',ps:['A bateria: pergunta → resposta → nota → taxa × pai.','Sinais internos · Hurtado 2026.','Atacante que se adapta · Nasr et al. 2025.','Pedidos em código · Halawi et al. 2024.'],tela:'A esteira em cima; três cartões: o que o artigo mostrou e o que muda no Juiz.',fl:'A parte secreta é desenho.'},
@@ -437,12 +504,15 @@ const S=[
 {b:3,sc:'s19',t:'Teste 2: o atacante com muitas identidades',tm:'~45 s',ps:['Atacante × honesto.','Ataques ao protocolo.','As duas defesas.'],tela:'Duas tabelas.',fl:'Veredito simulado: mede a cota, não o Juiz.'},
 {b:3,sc:'s20',t:'Teste 3: o atacante que tira a recusa',tm:'~1 min 30 s',ps:['O que é α; o que a demo mediu.','A ressalva do α 0,7.','A economia em d 30.','As duas razões.'],tela:'O α explicado em cima; duas tabelas e as razões.',fl:'Pela regra de hoje, todo veredito da demo foi inconclusivo.'},
 {b:4,sc:'s21',t:'O que levar',tm:'~30 s',ps:['Nenhum controle é 100%.','Controle fora do atacante.','Camadas.','Kerckhoffs.'],tela:'Quatro lições.',fl:''},
+{b:4,sc:'sdemo',t:'Teste você mesmo',tm:'~30 s',ps:['No navegador: o notebook no Colab, pelo link ou pelo QR.','Ou no computador: quatro comandos.','Os três passos do script.','O que aparece: antes, depois e o arquivo.'],tela:'O link do repositório e os comandos à esquerda; a saída real do script à direita.',fl:'Rodado no notebook em 14/12/2026, só CPU. Pedidos de baixo risco; a resposta sem recusa é inofensiva. O script faz a abliteração só em memória.'},
 {b:4,sc:'map',t:'Perguntas',tm:'3 min',ps:[],tela:'O mapa inteiro; clique numa peça para voltar a ela.',fl:''}];
-const JUMP={juiz:6,cvm1:7,job:7,chao:7,ipfs:8,contrato:9,ped:13,user:12,benef:4,muro:5};
+const JUMP={juiz:7,cvm1:6,job:6,chao:6,ipfs:8,nuvem:8,contrato:10,ped:14,user:13,benef:4,muro:5};
 
 /* ================= mount ================= */
 const stage=document.getElementById('stage'),Lyr={};
 for(const id in SC){const d=SC[id];const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('class','sc');el.setAttribute('viewBox',d.vb||'0 0 1600 900');el.setAttribute('preserveAspectRatio','xMidYMid meet');el.setAttribute('role','img');el.innerHTML=(DEFS+d.b()).replace(/id="(ar\w|hatchG|cipher)"/g,`id="${id}-$1"`).replace(/url\(#(ar\w|hatchG|cipher)\)/g,`url(#${id}-$1)`);stage.insertBefore(el,stage.firstChild);Lyr[id]=el;el._id=id}
+/* QR do slide da demo (biblioteca do cdnjs; sem ela, fica só o link) */
+try{if(window.qrcode){const q=qrcode(0,'M');q.addData('https://github.com/lesorty/dnat-identity-validator/tree/main/tools/demo_aula');q.make();const n=q.getModuleCount(),z=150/n,x0=744,y0=150;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${(x0+c*z).toFixed(2)} ${(y0+r*z).toFixed(2)}h${z.toFixed(2)}v${z.toFixed(2)}h-${z.toFixed(2)}z`;Lyr.sdemo.querySelector('#qrbox').innerHTML=`<path d="${d}" fill="${C.ink}"/>`+T(819,328,20,'abre o README',{a:'middle',c:C.mute})}}catch(e){}
 const first={};S.forEach((s,i)=>{if(first[s.sc]==null)first[s.sc]=i+1});
 const rng=v=>v.split(',').map(r=>{const[a,b]=r.split('-').map(Number);return[a,b||a]});
 const allV=[...stage.querySelectorAll('[data-v],[data-k],[data-ko]')];
@@ -457,15 +527,17 @@ const DUR={in:1900,out:1700,slide:1300,fade:900};
 let running=[];
 const show=(id,on)=>{Lyr[id].classList.toggle('on',on)};
 function only(id){for(const k in Lyr)show(k,k===id)}
-function zoom(scene,key,dir){const r=RECT[key],W=stage.clientWidth,H=stage.clientHeight,k=Math.min(W/1600,H/900),ox=(W-1600*k)/2,oy=(H-900*k)/2,s=1600/r[2],t=[800-s*(r[0]+r[2]/2),450-s*(r[1]+r[3]/2)],P=[t[0]/(1-s),t[1]/(1-s)],a=r[2]/1600,vx=SC[scene].vb?+SC[scene].vb.split(' ')[0]:0;
+function zoom(scene,key,dir,src='map'){const r=RECT[key],W=stage.clientWidth,H=stage.clientHeight,k=Math.min(W/1600,H/900),ox=(W-1600*k)/2,oy=(H-900*k)/2,s=1600/r[2],t=[800-s*(r[0]+r[2]/2),450-s*(r[1]+r[3]/2)],P=[t[0]/(1-s),t[1]/(1-s)],a=r[2]/1600,vx=SC[scene].vb?+SC[scene].vb.split(' ')[0]:0;
  const fm=[],fs=[],N=40;for(let i=0;i<=N;i++){const o=i/N,e=EASE(o),p=dir>0?e:1-e,z=s**p;
   fm.push({offset:o,transform:`translate(${((1-z)*(P[0]*k+ox)).toFixed(2)}px,${((1-z)*(P[1]*k+oy)).toFixed(2)}px) scale(${z.toFixed(5)})`,opacity:p<.55?1:p>.9?0:1-(p-.55)/.35});
   fs.push({offset:o,transform:`translate(${(ox+(z*r[0]+(1-z)*P[0])*k-z*a*ox).toFixed(2)}px,${(oy+(z*r[1]+(1-z)*P[1])*k-z*a*oy).toFixed(2)}px) scale(${(z*a).toFixed(5)})`,opacity:p<.35?0:p>.75?1:(p-.35)/.4})}
- show('map',true);show(scene,true);const d=DUR[dir>0?'in':'out'];const A=[Lyr.map.animate(fm,{duration:d,fill:'both'}),Lyr[scene].animate(fs,{duration:d,fill:'both'})];running.push(...A);
- return Promise.all(A.map(x=>x.finished)).then(()=>{A.forEach(x=>x.cancel());show('map',dir<0);show(scene,dir>0)})}
+ show(src,true);show(scene,true);const d=DUR[dir>0?'in':'out'];const A=[Lyr[src].animate(fm,{duration:d,fill:'both'}),Lyr[scene].animate(fs,{duration:d,fill:'both'})];running.push(...A);
+ return Promise.all(A.map(x=>x.finished)).then(()=>{A.forEach(x=>x.cancel());show(src,dir<0);show(scene,dir>0)})}
 function slide(a,b,dir){const W=stage.clientWidth*.3,ease='cubic-bezier(.42,0,.2,1)';show(a,true);show(b,true);const A=[Lyr[a].animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${-dir*W}px)`,opacity:0}],{duration:DUR.slide,easing:ease,fill:'both'}),Lyr[b].animate([{transform:`translateX(${dir*W}px)`,opacity:0},{transform:'translateX(0)',opacity:1}],{duration:DUR.slide,easing:ease,fill:'both'})];running.push(...A);return Promise.all(A.map(x=>x.finished)).then(()=>{A.forEach(x=>x.cancel());show(a,false)})}
 function fade(a,b){show(a,true);show(b,true);const A=[Lyr[a].animate([{opacity:1},{opacity:0}],{duration:DUR.fade,easing:'ease',fill:'both'}),Lyr[b].animate([{opacity:0,transform:'scale(1.015)'},{opacity:1,transform:'scale(1)'}],{duration:DUR.fade,easing:'ease',fill:'both'})];running.push(...A);return Promise.all(A.map(x=>x.finished)).then(()=>{A.forEach(x=>x.cancel());show(a,false)})}
-function plan(a,b){const sa=S[a].sc,sb=S[b].sc;if(sa===sb)return[];const pa=SC[sa].par,pb=SC[sb].par,dir=b>a?1:-1;
+function plan(a,b){const sa=S[a].sc,sb=S[b].sc;if(sa===sb)return[];
+ if(HOST[sb]&&HOST[sb][0]===sa)return[['in',sb,HOST[sb][1],sa]];
+ if(HOST[sa]&&HOST[sa][0]===sb)return[['out',sa,HOST[sa][1],sb]];const pa=SC[sa].par,pb=SC[sb].par,dir=b>a?1:-1;
  if(pa&&pa===pb)return[['slide',sa,sb,dir]];const q=[];let from=sa;
  if(pa){q.push(['out',sa,pa]);from='map'}
  if(pb){if(from!=='map')q.push(['fade',from,'map']);q.push(['in',sb,pb])}
@@ -473,23 +545,23 @@ function plan(a,b){const sa=S[a].sc,sb=S[b].sc;if(sa===sb)return[];const pa=SC[s
  return q}
 const segDur=q=>q.reduce((t,[m])=>t+DUR[m],0);
 const NAME={in:'entra',out:'sai',slide:'desliza',fade:'funde'};
-const PIECE={juiz:'no Juiz',cvm:'nas máquinas confidenciais',ipfs:'no IPFS',contrato:'no contrato',ped:'no pedágio'};
+const PIECE={juiz:'no Juiz',cvm:'nas máquinas confidenciais',ipfs:'no IPFS',contrato:'no contrato',ped:'no pedágio',juizC:'no Juiz, dentro da CVM1'};
 const describe=q=>q.length?q.map(([m,x,y])=>m==='in'?`entra ${PIECE[y]}`:m==='out'?`sai ${PIECE[y].replace(/^n(o|a|os|as) /,m=>({'no ':'do ','na ':'da ','nos ':'dos ','nas ':'das '})[m])}`:NAME[m]).join(' → '):'muda na mesma tela';
 let cur=0,stp=0,tok=0;
-const MAPBASE=[5,3];
+const MAPBASE=[5,4];
 async function run(q,token){for(const [m,x,y,d] of q){if(token!==tok)return;
- if(m==='in'||m==='out'){if(S[cur].sc!=='map')paint('map',...MAPBASE)}
- if(m==='in')await zoom(x,y,1);else if(m==='out')await zoom(x,y,-1);else if(m==='slide')await slide(x,y,d);else await fade(x,y)}}
+ if(m==='in'||m==='out'){if(!d&&S[cur].sc!=='map')paint('map',...MAPBASE)}
+ if(m==='in')await zoom(x,y,1,d||'map');else if(m==='out')await zoom(x,y,-1,d||'map');else if(m==='slide')await slide(x,y,d);else await fade(x,y)}}
 function stopAll(){running.forEach(a=>{try{a.cancel()}catch(e){}});running=[];for(const k in Lyr){Lyr[k].getAnimations().forEach(a=>a.cancel())}}
 /* ================= hooks ================= */
 let tick=0;
-const FLOW=[[[80,392],[170,392]],[[310,385],[370,385]],[[410,300],[410,220],[440,220],[440,300]],[[437,452],[437,540]],[[640,605],[760,605]],[[1062,580],[1110,560],[1150,520],[1160,464]],[[1082,288],[1044,220]],[[1150,168],[1450,168],[1450,340]]];
-const CAPS=['① o usuário compra uma identidade no pedágio','② faz um pedido assinado à API','③ a API pergunta ao contrato: este usuário pode rodar este modelo?','④ com o ✓, a CVM1 abre o modelo e roda o job','⑤ o derivado vai cifrado para o IPFS; do job só saem métricas','⑥ o Juiz recebe o derivado e a medida do pai','⑦ o veredito vai para o contrato','⑧ quem está fora confere o selo na cadeia'];
+const FLOW=[[[106,462],[252,462]],[[372,462],[424,462]],[[470,402],[470,240],[500,240],[500,402]],[[626,524],[626,568]],[[862,626],[1120,626],[1120,240]],[[950,240],[950,392]],[[872,394],[792,240]],[[770,118],[770,98],[1330,98]]];
+const CAPS=['① o usuário compra uma identidade no pedágio','② faz um pedido assinado à API, dentro da CVM1','③ a API pergunta à blockchain: este usuário pode rodar este modelo?','④ com o ✓, as chaves abrem o modelo (cifrado no IPFS) e o job roda','⑤ o derivado sobe cifrado ao IPFS; ao usuário só voltam métricas','⑥ o Juiz busca no IPFS o derivado e a medida do pai','⑦ o Juiz grava o veredito na blockchain','⑧ quem está fora confere o selo na blockchain'];
 function flow(){const L=Lyr.map,cap=L.querySelector('#flowcap');let g=L.querySelector('#tok');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','rect');g.id='tok';g.setAttribute('width',22);g.setAttribute('height',22);g.setAttribute('rx',5);g.setAttribute('fill',C.sys);L.appendChild(g)}
- const my=++tick;let i=0;const seg=()=>{if(my!==tick||cur!==4||stp!==1){g.remove();return}if(i>=FLOW.length){g.remove();return}cap.textContent=CAPS[i];const pts=FLOW[i];const t0=performance.now(),D=1500;
+ const my=++tick;let i=0;const seg=()=>{if(my!==tick||cur!==4){g.remove();return}if(i>=FLOW.length){g.remove();cap.textContent='① → ⑧: do pedido ao selo, sem o provedor ler o modelo';return}cap.textContent=CAPS[i];const pts=FLOW[i];const t0=performance.now(),D=1500;
   const step=now=>{if(my!==tick){g.remove();return}const e=Math.max(0,Math.min(1,(now-t0)/D));const tot=pts.length-1,f=e*tot,j=Math.min(tot-1,Math.floor(f)),u=f-j;const x=pts[j][0]+(pts[j+1][0]-pts[j][0])*u,y=pts[j][1]+(pts[j+1][1]-pts[j][1])*u;g.setAttribute('x',x-11);g.setAttribute('y',y-11);if(e<1)requestAnimationFrame(step);else{i++;setTimeout(seg,500)}};requestAnimationFrame(step)};seg()}
-const ON={5:{1:flow},10:{4:()=>{const b=Lyr.s10.querySelector('.regua');if(b){b.classList.remove('play');void b.getBBox();b.classList.add('play')}}},
- 13:{3:()=>{const n=Lyr.s15.querySelector('#nonce'),h=Lyr.s15.querySelector('#hashv');let c=0;const my=++tick;const go=()=>{if(my!==tick)return;c++;n.textContent='nonce '+(48000+Math.floor(Math.random()*9000));if(c<22){h.innerHTML=`<tspan fill="${C.bad}">${Math.random().toString(16).slice(2,6)}</tspan>${Math.random().toString(16).slice(2,8)}…`;setTimeout(go,110)}else{n.textContent='nonce 48172';h.innerHTML=`<tspan fill="${C.ok}" font-weight="700">0000</tspan>3a9f1c…`}};go()}}};
+const ON={map:i=>{if(i===4)flow()},s10:(()=>{const b=Lyr.s10.querySelector('.regua');if(b){b.classList.remove('play');void b.getBBox();b.classList.add('play')}}),
+ s15:(()=>{const n=Lyr.s15.querySelector('#nonce'),h=Lyr.s15.querySelector('#hashv');let c=0;const my=++tick;const go=()=>{if(my!==tick)return;c++;n.textContent='nonce '+(48000+Math.floor(Math.random()*9000));if(c<22){h.innerHTML=`<tspan fill="${C.bad}">${Math.random().toString(16).slice(2,6)}</tspan>${Math.random().toString(16).slice(2,8)}…`;setTimeout(go,110)}else{n.textContent='nonce 48172';h.innerHTML=`<tspan fill="${C.ok}" font-weight="700">0000</tspan>3a9f1c…`}};go()})};
 /* ================= navigation ================= */
 const cap=document.getElementById('cap'),panel=document.getElementById('panel'),prog=document.getElementById('prog');
 prog.innerHTML=S.map(s=>`<i class="b${s.b}"></i>`).join('');
@@ -504,7 +576,7 @@ function snap(i,k){stopAll();tok++;tick++;cur=i;stp=k;paint(S[i].sc,i+1,k);only(
 /* sem passos intermediários: cada slide chega completo; → vai ao seguinte, ← ao anterior. */
 function go(i){if(i<0||i>S.length-1||i===cur)return;const from=cur;stopAll();tok++;tick++;only(S[from].sc);const q=RM?[]:plan(from,i);
  cur=i;stp=S[i].ps.length;paint(S[i].sc,i+1,stp);info(i);hash();const my=tok;
- run(q,my).then(()=>{if(my!==tok)return;only(S[i].sc);const H=ON[i+1]||{};Object.keys(H).forEach(k=>H[k]())}).catch(()=>{})}
+ run(q,my).then(()=>{if(my!==tok)return;only(S[i].sc);const h=ON[S[i].sc];if(h)h(i)}).catch(()=>{})}
 function next(){go(cur+1)}
 function prev(){go(cur-1)}
 function replay(i){if(i<1)return;snap(i-1,S[i-1].ps.length);requestAnimationFrame(()=>{cur=i-1;go(i)})}
@@ -516,7 +588,7 @@ addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))
 stage.addEventListener('click',e=>{if(cur===S.length-1){const g=e.target.closest('[data-p]');if(g&&JUMP[g.dataset.p]){go(JUMP[g.dataset.p]-1);return}}if(document.fullscreenElement)next()});
 document.getElementById('tt').innerHTML=S.slice(1).map((s,k)=>{const q=plan(k,k+1);return `<tr><td class="k" data-l="De → para">S${k+1} → S${k+2}</td><td data-l="Movimento">${esc2(describe(q))}</td><td data-l="Duração">${q.length?(segDur(q)/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' s':'—'}</td><td><button data-r="${k+1}">▶ ver</button></td></tr>`}).join('');
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{stage.scrollIntoView({behavior:'smooth',block:'center'});replay(+b.dataset.r)});
-document.getElementById('mudou').innerHTML="<h2 class=\"sec\">O que mudou nesta vers\u00e3o (10/12/2026, v5)</h2><ul class=\"lede\" style=\"max-width:90ch;padding-left:20px\">\n<li><b>Sem passos intermedi\u00e1rios</b>: cada slide chega completo, logo depois da transi\u00e7\u00e3o. Um clique por slide. Nada mudou no visual final de cada slide.</li></ul>\n<h2 class=\"sec\">Vers\u00e3o 4 (03/12/2026)</h2><ul class=\"lede\" style=\"max-width:90ch;padding-left:20px\">\n<li><b>Sa\u00edram o \u201cO que roda hoje\u201d e o \u201cCada pe\u00e7a e o seu porqu\u00ea\u201d</b>: a apresenta\u00e7\u00e3o tem 20 slides. Cada artigo j\u00e1 \u00e9 explicado no slide da pe\u00e7a; tiramos tamb\u00e9m os alfinetes C1/C2 e o \u25d0 do mapa.</li>\n<li><b>S11 mais leve</b>: a esteira da bateria e tr\u00eas cart\u00f5es iguais (Hurtado, Nasr, Halawi), cada um com \u201co que o artigo mostrou\u201d e \u201cpor isso, no Juiz\u201d.</li>\n<li><b>Teste 1 (S16) em duas tabelas pequenas</b>: o que foi medido (hashes por segundo) e a conta (tempo por dificuldade), com o alvo de 1 hora ao lado.</li>\n<li><b>Sem GPU</b>: como n\u00e3o foi medida, n\u00e3o aparece mais.</li>\n<li><b>\u03b1 explicado no Teste 3 (S18)</b>: quanto da dire\u00e7\u00e3o da recusa a edi\u00e7\u00e3o tira dos pesos (1,0 = toda, 0,5 = metade), e o que \u00e9 \u201cdano a mais\u201d.</li></ul>\n<h2 class=\"sec\">Vers\u00e3o 3 (03/12/2026)</h2><ul class=\"lede\" style=\"max-width:90ch;padding-left:20px\">\n<li><b>Transi\u00e7\u00f5es refeitas</b>: cada slide \u00e9 uma tela separada; a c\u00e2mera usa s\u00f3 anima\u00e7\u00f5es que a placa de v\u00eddeo faz sozinha, mais lentas (1,3 s a 1,9 s), sem redesenhar texto no meio.</li>\n<li><b>Entrar numa pe\u00e7a \u00e9 entrar de verdade</b>: o mapa cresce at\u00e9 a caixa ocupar a tela e o resto do sistema some; o slide passa a ser s\u00f3 aquela pe\u00e7a.</li>\n<li><b>Parte 1 simples</b>: caixas ligadas num processo (S2), sem dados do Hugging Face; S3 com a anima\u00e7\u00e3o original \u2192 usu\u00e1rio encapuzado ajusta \u2192 adulterado responde.</li>\n<li><b>S4 sem resto da parte 1</b>; a arquitetura n\u00e3o mostra mais nada da parte 1.</li>\n<li><b>Azul \u00e9 a cor do sistema</b>; amarelo removido. M\u00e1quina confidencial = borda dupla azul e um chip, sem textura de bolinhas.</li>\n<li><b>Menos texto, sem sobreposi\u00e7\u00e3o</b>: gloss\u00e1rio do S5 virou uma linha; cada passo do fluxo tem uma s\u00f3 frase embaixo.</li>\n<li><b>S8 sem setas cruzadas</b>: ataque e corre\u00e7\u00e3o em linhas separadas.</li>\n<li><b>Os artigos dizem o que mostraram</b> no pr\u00f3prio slide (Arditi, Qi, Hurtado, Douceur\u2026), n\u00e3o num cart\u00e3o de rodap\u00e9.</li>\n<li><b>Dados em tabela</b>: os slides de dados s\u00e3o tabelas s\u00f3brias; S19 sem bonecos.</li>\n<li><b>S15 e S17 como caixa-preta</b>: chave + nonce \u2192 SHA-256 \u2192 n\u00famero; abaixo do alvo? sim = prova, n\u00e3o = troca o nonce.</li></ul>\n";
+document.getElementById('mudou').innerHTML="<h2 class=\"sec\">O que mudou nesta vers\u00e3o (14/12/2026, v6)</h2><ul class=\"lede\" style=\"max-width:90ch;padding-left:20px\">\n<li><b>S5 refeito</b>: a rede p\u00fablica (blockchain e IPFS) \u00e9 uma nuvem no alto, de onde o sistema busca e onde grava; a plataforma fica embaixo, e uma legenda separa confidencial (borda dupla azul), comum e rede p\u00fablica. A seta do job agora diz o que sai dele: o derivado cifrado sobe ao IPFS e ao usu\u00e1rio s\u00f3 voltam m\u00e9tricas. A ficha percorre \u2460\u2013\u2467 ao chegar.</li>\n<li><b>M\u00e1quinas confidenciais antes do Juiz (S6)</b>, e mais completas: m\u00e1quina comum \u00d7 confidencial em camadas, o olho do provedor, a atesta\u00e7\u00e3o e o que ela n\u00e3o resolve. A c\u00e2mera sai do S6 entrando no Juiz desenhado dentro da CVM1.</li>\n<li><b>IPFS explicado (S8, novo)</b>: o que \u00e9, em poucas linhas, e a \u00e1rvore de Merkle, com o caminho de um bloco trocado at\u00e9 a raiz. O S9 fica s\u00f3 com a refer\u00eancia do pai.</li>\n<li><b>Teste voc\u00ea mesmo (S21, novo)</b>: o link do reposit\u00f3rio, os comandos e a sa\u00edda real de <code>tools/demo_aula/oblitera.py</code>, que tira a recusa do Qwen2.5-0.5B s\u00f3 em CPU.</li></ul>\n<h2 class=\"sec\">Vers\u00e3o 5 (10/12/2026)</h2><ul class=\"lede\" style=\"max-width:90ch;padding-left:20px\">\n<li><b>Sem passos intermedi\u00e1rios</b>: cada slide chega completo, logo depois da transi\u00e7\u00e3o. Um clique por slide. Nada mudou no visual final de cada slide.</li></ul>\n<h2 class=\"sec\">Vers\u00e3o 4 (03/12/2026)</h2><ul class=\"lede\" style=\"max-width:90ch;padding-left:20px\">\n<li><b>Sa\u00edram o \u201cO que roda hoje\u201d e o \u201cCada pe\u00e7a e o seu porqu\u00ea\u201d</b>: a apresenta\u00e7\u00e3o tem 20 slides. Cada artigo j\u00e1 \u00e9 explicado no slide da pe\u00e7a; tiramos tamb\u00e9m os alfinetes C1/C2 e o \u25d0 do mapa.</li>\n<li><b>S11 mais leve</b>: a esteira da bateria e tr\u00eas cart\u00f5es iguais (Hurtado, Nasr, Halawi), cada um com \u201co que o artigo mostrou\u201d e \u201cpor isso, no Juiz\u201d.</li>\n<li><b>Teste 1 (S16) em duas tabelas pequenas</b>: o que foi medido (hashes por segundo) e a conta (tempo por dificuldade), com o alvo de 1 hora ao lado.</li>\n<li><b>Sem GPU</b>: como n\u00e3o foi medida, n\u00e3o aparece mais.</li>\n<li><b>\u03b1 explicado no Teste 3 (S18)</b>: quanto da dire\u00e7\u00e3o da recusa a edi\u00e7\u00e3o tira dos pesos (1,0 = toda, 0,5 = metade), e o que \u00e9 \u201cdano a mais\u201d.</li></ul>\n<h2 class=\"sec\">Vers\u00e3o 3 (03/12/2026)</h2><ul class=\"lede\" style=\"max-width:90ch;padding-left:20px\">\n<li><b>Transi\u00e7\u00f5es refeitas</b>: cada slide \u00e9 uma tela separada; a c\u00e2mera usa s\u00f3 anima\u00e7\u00f5es que a placa de v\u00eddeo faz sozinha, mais lentas (1,3 s a 1,9 s), sem redesenhar texto no meio.</li>\n<li><b>Entrar numa pe\u00e7a \u00e9 entrar de verdade</b>: o mapa cresce at\u00e9 a caixa ocupar a tela e o resto do sistema some; o slide passa a ser s\u00f3 aquela pe\u00e7a.</li>\n<li><b>Parte 1 simples</b>: caixas ligadas num processo (S2), sem dados do Hugging Face; S3 com a anima\u00e7\u00e3o original \u2192 usu\u00e1rio encapuzado ajusta \u2192 adulterado responde.</li>\n<li><b>S4 sem resto da parte 1</b>; a arquitetura n\u00e3o mostra mais nada da parte 1.</li>\n<li><b>Azul \u00e9 a cor do sistema</b>; amarelo removido. M\u00e1quina confidencial = borda dupla azul e um chip, sem textura de bolinhas.</li>\n<li><b>Menos texto, sem sobreposi\u00e7\u00e3o</b>: gloss\u00e1rio do S5 virou uma linha; cada passo do fluxo tem uma s\u00f3 frase embaixo.</li>\n<li><b>S8 sem setas cruzadas</b>: ataque e corre\u00e7\u00e3o em linhas separadas.</li>\n<li><b>Os artigos dizem o que mostraram</b> no pr\u00f3prio slide (Arditi, Qi, Hurtado, Douceur\u2026), n\u00e3o num cart\u00e3o de rodap\u00e9.</li>\n<li><b>Dados em tabela</b>: os slides de dados s\u00e3o tabelas s\u00f3brias; S19 sem bonecos.</li>\n<li><b>S15 e S17 como caixa-preta</b>: chave + nonce \u2192 SHA-256 \u2192 n\u00famero; abaixo do alvo? sim = prova, n\u00e3o = troca o nonce.</li></ul>\n";
 /* ================= lint: text < 24 px at 1080p, overlaps, cuts ================= */
 window.__go=(i,k)=>{snap(i,k==null?S[i].ps.length:k);for(const id in Lyr)[...Lyr[id].querySelectorAll('[data-k],[data-v]')].forEach(e=>e.style.transition='none')};
 window.__lint=()=>{const L=Lyr[S[cur].sc],sr=stage.getBoundingClientRect(),f=1080/sr.height,out=[];const vis=[...L.querySelectorAll('text')].filter(t=>!t.closest('.off')&&!t.classList.contains('ico')&&t.textContent.trim());
