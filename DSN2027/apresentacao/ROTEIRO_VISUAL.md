@@ -4,6 +4,14 @@
 
 **Prévia em movimento:** [`roteiro_visual_previa.html`](roteiro_visual_previa.html) (também publicada como artefato no claude.ai). Mostra os 20 slides, passo a passo, e refaz cada transição.
 
+## Versão 8 (14/12/2026): fluxo corrigido e o novo surgindo em cena
+
+A prévia tem **32 slides**. S5 mostra a operação inteira primeiro (a ficha percorre ①–⑧); depois o mapa se esvazia e é montado de novo. Em cada passo, as peças novas surgem uma a uma e as conexões se desenham, depois que a câmera chega.
+
+S6 ① pedágio · S7 ② uma máquina confidencial, vazia → **S8 máquinas confidenciais** · S9 dentro da CVM1: API, Juiz e chaves · S10 ③ blockchain → **S11 contrato** · S12 ④ a CVM1 busca o modelo cifrado no IPFS → **S13 IPFS e Merkle** · S14 ⑤ job (uso único, sem rede; só métricas ao usuário) · S15 ⑥ o derivado volta à CVM1, que o cifra e grava no IPFS · S16 ⑦ o Juiz recebe a medida do pai → **S17 Juiz, S18–S19 por dentro, S20 referência do pai** · S21 ⑧ veredito e selo · S22 nunca é 100% · S23–S28 pedágio · S29 o que levar · **S30–S31 teste você mesmo** (Hugging Face e como rodar; o código) · S32 perguntas.
+
+Fluxo conferido com o `ARCHITECTURE.md` (execução) e as decisões D4/D6: o job não fala com o IPFS, só com a CVM1. Diferença que ficou: a apresentação põe o Juiz dentro da CVM1 (na demo, tudo numa máquina só); a D6 o descreve como um job disparado pela CVM1.
+
 ## Versão 7 (14/12/2026): o bloco 2 segue a operação
 
 A prévia passou a ter **30 slides**. O bloco 2 acompanha a operação "pedir um ajuste": o mapa vai de ① a ⑧, um passo por slide, e as peças aparecem na ordem em que entram (a seta do passo em azul; embaixo, a frase do passo e o que vem a seguir). Quando a operação chega numa peça com slide próprio, a câmera entra nela:
