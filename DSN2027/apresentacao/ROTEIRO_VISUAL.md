@@ -4,13 +4,18 @@
 
 **Prévia em movimento:** [`roteiro_visual_previa.html`](roteiro_visual_previa.html) (também publicada como artefato no claude.ai). Mostra os 20 slides, passo a passo, e refaz cada transição.
 
+## Versão 12 (15/12/2026): o pedágio dentro da CVM1
+
+- **O pedágio está dentro da CVM1**, como no código: o registro de identidades e o livro de cotas são parte da API da CVM1 (`identity.js`, em `/api/identity`), e o `RequestVerifier` confere a assinatura de cada pedido. No mapa, ele é a primeira caixa da CVM1, à esquerda da API; os slides do pedágio ganharam a moldura de máquina confidencial.
+- **Nova ordem do começo**: S6 ① (surge a CVM1 só com o pedágio; chave + prova → identidade) → S7 máquinas confidenciais → S8 o plano de controle (API, chaves, Juiz) → S9 ② (pedido assinado → pedágio confere → API).
+- A legenda perdeu o “comum”: nenhuma peça do mapa é comum agora.
+
 ## Versão 11 (15/12/2026): o mapa só acumula
 
 - **S5 é só a arquitetura**: todas as peças e a legenda, sem setas nem a ficha percorrendo o pedido. Depois o mapa se esvazia e é montado de novo, na ordem em que o pedido usa cada peça.
 - **Ida, depois volta**: a seta de quem começa se desenha primeiro e ganha o seu rótulo; só então vem a resposta.
 - **Nada some e volta**: cada seta é uma peça só, que aparece no seu passo e fica. No passo seguinte ela passa de azul para cinza, sem ser redesenhada (antes, a azul sumia e uma cinza nova era desenhada no lugar). Os números dos passos também ficam.
 - **① sem pagamento**: o usuário manda a chave pública e a prova de trabalho e recebe a identidade, com uma cota; o custo é processamento (`identity.js`, no molde do Hashcash).
-- Em aberto: no código, o pedágio (registro de identidades) roda dentro da CVM1, na mesma API; o mapa ainda o desenha como uma caixa comum na entrada.
 
 ## Versão 10 (14/12/2026): ida e volta, e as peças por dentro
 
