@@ -4,6 +4,14 @@
 
 **Prévia em movimento:** [`roteiro_visual_previa.html`](roteiro_visual_previa.html) (também publicada como artefato no claude.ai). Mostra os 20 slides, passo a passo, e refaz cada transição.
 
+## Versão 11 (15/12/2026): o mapa só acumula
+
+- **S5 é só a arquitetura**: todas as peças e a legenda, sem setas nem a ficha percorrendo o pedido. Depois o mapa se esvazia e é montado de novo, na ordem em que o pedido usa cada peça.
+- **Ida, depois volta**: a seta de quem começa se desenha primeiro e ganha o seu rótulo; só então vem a resposta.
+- **Nada some e volta**: cada seta é uma peça só, que aparece no seu passo e fica. No passo seguinte ela passa de azul para cinza, sem ser redesenhada (antes, a azul sumia e uma cinza nova era desenhada no lugar). Os números dos passos também ficam.
+- **① sem pagamento**: o usuário manda a chave pública e a prova de trabalho e recebe a identidade, com uma cota; o custo é processamento (`identity.js`, no molde do Hashcash).
+- Em aberto: no código, o pedágio (registro de identidades) roda dentro da CVM1, na mesma API; o mapa ainda o desenha como uma caixa comum na entrada.
+
 ## Versão 10 (14/12/2026): ida e volta, e as peças por dentro
 
 A prévia tem **34 slides**.
