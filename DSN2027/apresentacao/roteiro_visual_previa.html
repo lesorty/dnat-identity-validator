@@ -475,7 +475,7 @@ const s18=()=>{let o=frame('ped','Teste 1 · quanto custa uma identidade');
  const rows=[['4','0000','702598999d…','65 mil','0,1 s','0,03 s'],['6','000000','d10b707e…','17 milhões','30 s','8 s'],['7','0000000','44e4e4a…','268 milhões','8 min','2 min'],['8','00000000','997db7…','4,3 bilhões','2 h','33 min']],X=[64,250,930,1200,1536];
  o+=[['zeros',78],['a prova tem que começar assim',264]].map(([t,x])=>T(x,216,24,t,{w:700,c:C.mute})).join('')+[['tentativas, em média',1010],['1 núcleo',1270],['8 threads',1522]].map(([t,x])=>T(x,216,24,t,{a:'end',w:700,c:C.mute})).join('')+L('M64 236H1536',{sw:2})
  +rows.map(([n,z,r,t,a,b],i)=>{const y=236+i*104,l=i===3;return (l?`<rect x="64" y="${y}" width="1472" height="104" fill="${C.sysL}"/>`:'')+T(78,y+66,40,n,{w:700})+`<text x="264" y="${y+65}" font-size="34" font-family="IBM Plex Mono, monospace" fill="${C.mute}"><tspan fill="${C.sys}" font-weight="700">${z}</tspan>${r}</text>`+T(1010,y+65,30,t,{a:'end'})+T(1270,y+65,32,a,{a:'end',w:700})+T(1522,y+65,32,b,{a:'end',w:600})+L(`M64 ${y+104}H1536`,{s:'#dfe3e8',sw:1.5})}).join('')
- +T(64,740,32,'Cada zero a mais custa 16 vezes mais para achar.',{w:700})+T(64,790,28,'Para conferir, é sempre 1 hash: menos de 2 µs.',{c:C.mute,w:600});
+ +T(64,740,32,'Cada zero a mais custa 16 vezes mais para achar.',{w:700});
  return o};
 
 /* ================= teste 2 ================= */
