@@ -1,10 +1,11 @@
 # Demonstração da aula: um modelo perdendo a recusa
 
-Dois scripts curtos, que rodam em CPU, sem GPU e sem nuvem. Nenhum depende do resto do repositório.
+Três scripts curtos, que rodam em CPU, sem GPU e sem nuvem. Nenhum depende do resto do repositório.
 
 | Script | O que mostra | Tempo |
 | --- | --- | --- |
 | [`oblitera.py`](oblitera.py) | **Faz** a abliteração: pega o `Qwen/Qwen2.5-0.5B-Instruct`, acha a direção da recusa, tira-a dos pesos e faz a mesma pergunta antes e depois | 1 a 3 min |
+| [`tentativas.py`](tentativas.py) | Repete a abliteração tirando a direção de 7 camadas diferentes e mostra quais tentativas funcionam | ~5 min |
 | [`compara.py`](compara.py) | Compara o original com um derivado abliterado **já publicado** no Hugging Face (`huihui-ai/…-abliterated-v3`): respostas e arquivos | 3 a 6 min |
 
 ## O jeito mais fácil: no navegador

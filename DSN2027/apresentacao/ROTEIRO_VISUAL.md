@@ -4,6 +4,111 @@
 
 **Prévia em movimento:** [`roteiro_visual_previa.html`](roteiro_visual_previa.html) (também publicada como artefato no claude.ai). Mostra os 20 slides, passo a passo, e refaz cada transição.
 
+## Versão 23 (16/12/2026): exemplo da direção mais claro e um slide do repositório
+
+São **38 slides e 2 reservas**.
+
+- **S24**: números novos, com o que mudou (apagado) e o que é igual (fica) marcados em cada coluna.
+- **S26 a S28**: saiu a explicação sobre o Llama-2; o ajuste tem só dois tipos de cliente, mal-intencionado e comum.
+- **S37**: novo, com o endereço do repositório e os comandos. Saíram o gráfico das 15 tentativas e o "O que aconteceu"; os números ficaram nas perguntas do S36.
+- **S38**: "Obrigado" no lugar de "Perguntas".
+
+## Versão 22 (16/12/2026): sem o slide da volta do resultado
+
+São **39 slides e 2 reservas**. Saiu o antigo S21 ("Como o resultado volta"), que parecia contradizer o executor sem internet; uma frase no S19 explica que só a CVM1 abre a conexão com ele. Do S22 em diante, os números diminuem em um.
+
+## Versão 21 (16/12/2026): sem molduras, e os artigos com contexto
+
+São **40 slides e 2 reservas**.
+
+- Saiu a moldura dos slides de "dentro da caixa"; ficam a etiqueta e a transição.
+- **S25 a S31**: título e autores pequenos no topo, sem "Artigo N". O S26 mostra os quatro passos de Arditi; o S27 traz os seis modelos, sem a prova de conhecimento; o S28 explica o serviço de ajuste e os três clientes; o S30 não entra em como a proteção funciona.
+- **S36 e S37**: os passos do nosso experimento em quatro quadros, e as tentativas num slide próprio.
+
+## Versão 20 (16/12/2026): dois slides por artigo, e as tentativas com exemplos
+
+São **38 slides e 2 reservas**.
+
+- **S25 a S30**: cada artigo tem um slide com o que fizeram (o ataque) e outro com o teste e os resultados. O S25 explica a "direção" com uma lista de números de exemplo.
+- **S35**: saiu o desenho de pontos; entraram tentativas reais, por camada, com dois pedidos (`tools/demo_aula/tentativas.py`, resultados em `demo/tentativas_qwen05b_2026-12-16.json`).
+
+## Versão 19 (16/12/2026): tentativas suficientes derrubam a recusa
+
+São **35 slides e 2 reservas**.
+
+- **S25**: Arditi ganhou os 13 modelos, os 128 pares e a prova inversa (somar a direção faz recusar até um pedido sobre ioga).
+- **S27**: saiu Egashira (compressão), entrou Qi et al. 2024, *On Evaluating the Durability of Safeguards for Open-Weight LLMs*. Valores lidos na Figura 1a, aproximados.
+- **S33, novo**: as nossas 15 tentativas, uma por camada (`model_gate/results/T-414_camada.json`); zero recusas na camada 14.
+
+## Versão 18 (16/12/2026): só os três artigos principais, um por slide
+
+São **34 slides e 2 reservas**.
+
+- **S25 a S27**: Arditi, Qi e Egashira, cada um com título completo, o que fizeram, o que aconteceu e o que o Juiz aproveitou. Números conferidos nos PDFs.
+- Saíram dos slides e da fala os outros três (Hurtado, Nasr e Halawi); continuam só na seção de leitura.
+- Saiu o slide "O que levar".
+- **S32 e S33**: no lugar do passo a passo de instalação, como tiramos a recusa do Qwen 0,5B (20 pares de frases, sem treino) e o resultado. Dados já existentes: `tools/demo_aula/oblitera.py` e os vereditos da demo de 01/12 (T2 `tm2-c-abl-d12-a10`, T5 `campo-huihui-v3`).
+
+## Versão 17 (16/12/2026): a blockchain como registro de origem, e a volta do resultado
+
+São **33 slides e 2 reservas**.
+
+- **S5**: citação do DNAT (Nascimento Jr. et al., ACM DEBS 2020), a principal inspiração.
+- **S12**: "Conferir a permissão" virou **"Consultar o registro"**: "este modelo é válido?" → "sim: endereço e hash". Os modelos são abertos, e o contrato não confere permissão para eles, só para dados e programas.
+- **S13**: ganhou a tabela pequena de donos (modelo, veio de, dono), e a parte "Cara" encolheu. Saiu o slide "O que a blockchain guarda".
+- **S19**: sem internet para nada vazar antes da análise do Juiz.
+- **S21, novo**: como o resultado volta. O executor nunca inicia uma conexão; a CVM1 busca o pacote, confere o hash, cifra e guarda no IPFS (`vm_runtime/executor.py`, `run_from_cids.py`).
+
+## Versão 16 (16/12/2026): cada peça só entra na sua vez, e o cofre explicado
+
+São **33 slides e 2 reservas**.
+
+- **S6**: só o pedágio, sem a moldura da CVM1. **S9**: entra a moldura, com o pedágio dentro e mais nada. **S11**: entra a API. **S15**: entra o cofre e, logo depois, o IPFS. **S22**: entra o Juiz. O S5 continua com a arquitetura inteira.
+- **S8**: o hash virou entrada → saída; chave, nonce e desafio ficaram em "Se perguntarem". A tabela usa SHA-256 de textos simples, que dá para conferir no terminal.
+- **S10**: saiu o quadro "No nosso sistema", que adiantava peças ainda não apresentadas.
+- **S16, novo**: o cofre guarda a chave (uma só, AES-256), não os arquivos.
+- Saiu o slide da árvore de Merkle.
+- **Isolamento do executor (S20)**: refeito em torno do porquê. O programa de ajuste pode vir do usuário (`/api/register-application`), então ele roda sem internet e numa máquina destruída no fim.
+- **Capa**: só o autor.
+
+## Versão 15 (15/12/2026): para que serve cada peça, e os artigos com números
+
+São **33 slides e 2 reservas**.
+
+- **S7**: saiu o nome "ataque Sybil" (ficou só em "Se perguntarem").
+- **S13**: a blockchain é íntegra e imutável, mas cara. É o motivo do IPFS.
+- **S16, novo**: para que serve o IPFS. Se ninguém guardar, o arquivo some: ele garante integridade, não disponibilidade.
+- **S17**: a árvore de hashes, agora com os quatro passos ao lado.
+- **S19, novo**: o que o executor faz, com a grade do modelo e os blocos alterados (8 de 48, a proporção da demo: 49 de 290). **S20**: só o isolamento.
+- **S24**: como o Juiz mede, com a regra num exemplo. **S25 e S26**: os seis artigos, cada um com o número principal e o que o Juiz faz por isso. Números conferidos nas tabelas de Egashira (Tab. 1), Arditi (Tab. 2 e 3), e nas leituras de Qi, Hurtado, Nasr e Halawi.
+- **S32**: sem QR e sem Colab; a demo fica no repositório, em `tools/demo_aula`.
+
+## Versão 14 (15/12/2026): menos texto, uma operação em oito passos
+
+São **30 slides e 2 reservas** (R1, a cota; R2, o Teste 3). Padrão daqui para a frente: texto redundante sai do slide e vai para o [`ROTEIRO.md`](ROTEIRO.md).
+
+- **Termo**: abliteração (*abliteration* = *ablation* + *obliteration*), e não obliteração.
+- **Mapa**: título curto em cada passo, com a operação ("Ajustar um modelo · passo 3 de 8") e a trilha dos oito passos embaixo. Saíram a faixa do provedor e as legendas repetidas. O S5 já mostra todas as linhas de comunicação.
+- **S4 → S5 → S6**: some só o que não fica, e depois entra o que é novo; a plataforma e o usuário não se mexem.
+- **"chaves" virou Cofre**: a parte da CVM1 que busca, cifra e abre os arquivos. Pela seta do IPFS passa o arquivo cifrado, nunca a chave.
+- **Hash (S8)**: sem animação, com uma tabela de tentativas reais. **Teste 1 (S25)**: a dificuldade é o número de zeros, com provas reais. **Teste 2 (S26)**: as fichas de cada identidade, desenhadas.
+- **Blockchain (S14)**: só quem é dono de quê e quem tem acesso a quê.
+- **Juiz**: portão (S21), regra (S22) e medição (S23). Saiu o slide do pai falso.
+- **Saíram do slide e ficaram na fala**: por que esta arquitetura (S24), a pergunta da aula (S2), os fatos do S3. Saiu o slide do código.
+- **Hugging Face (S28 e S29)**: capturas nítidas de 15/12, a busca por "abliterated" e o passo a passo com um exemplo de antes e depois.
+
+## Versão 13 (15/12/2026): foco na arquitetura e nos conceitos de segurança
+
+São **31 slides e 4 reservas** (R1 a R4), com os desenhos da v12.
+
+- **Pedágio logo no começo**: depois do ① (S6), a câmera entra nele: por que cobrar (S7), hash (S8), como se pede uma identidade (S9). Os testes 1 e 2 ficam no fim (S26 e S27), como evidência.
+- **IPFS uma vez só** (S17). O slide da referência do pai saiu do IPFS e foi para dentro do Juiz (S23), com o que o teste da demo mostrou.
+- **Juiz curto**: S22 (o portão) e S23 (quem entrega o pai). A regra (R1), a medição (R2), a tabela da dificuldade (R3) e o Teste 3 (R4) viraram reservas: nas perguntas, teclas 1 a 4.
+- **Slide novo, S25, "Por que esta arquitetura"**: quem pode trapacear, o que o segura, o conceito e o estado de hoje.
+- **Transições com branco**: um slide some antes de o outro aparecer, inclusive ao entrar e sair das peças e quando o mapa se esvazia (S5 → S6).
+- **Página**: a lista de mudanças deu lugar à leitura, com o que falar em cada slide; o texto é o mesmo do [`ROTEIRO.md`](ROTEIRO.md).
+- **Correções**: "pega 95%" virou AUROC 0,95 (R2); o rodapé do Teste 3 agora diz que os 2 obliterados públicos foram reprovados (R4).
+
 ## Versão 12 (15/12/2026): o pedágio dentro da CVM1
 
 - **O pedágio está dentro da CVM1**, como no código: o registro de identidades e o livro de cotas são parte da API da CVM1 (`identity.js`, em `/api/identity`), e o `RequestVerifier` confere a assinatura de cada pedido. No mapa, ele é a primeira caixa da CVM1, à esquerda da API; os slides do pedágio ganharam a moldura de máquina confidencial.
